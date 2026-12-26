@@ -1,0 +1,62 @@
+[
+  {
+    "test_function": "generalization_tests/tests/verl/067_test_efficient_entropy_backward_kernel_d_weight.py::test_efficient_entropy_backward_kernel_d_weight",
+    "file": "generalization_tests/tests/verl/067_test_efficient_entropy_backward_kernel_d_weight.py",
+    "kernels": [
+      "efficient_entropy_backward_kernel_d_weight"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1263"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1263",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 30,
+    "notes": "切片 lce_cuda.py 实际行 L1293-L1409（分配 #L1263 仅为锚点）；本 commit 上游 launcher 未调用该 kernel，grid 按签名构造；autotune 单配置不变；bf16/fp16、reduction none/mean/sum、rank 0/1、含尾行尾列；d_logits 舍入到输出 dtype 后与 golden 同步舍入比较，容差 bf16 (2e-2,1e-3) / fp16 (1e-2,5e-4)。未实跑（本机无加速器）。"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/068_test_efficient_entropy_backward_kernel_general_d_logits.py::test_efficient_entropy_backward_kernel_general_d_logits",
+    "file": "generalization_tests/tests/verl/068_test_efficient_entropy_backward_kernel_general_d_logits.py",
+    "kernels": [
+      "efficient_entropy_backward_kernel_general_d_logits"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1384"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1384",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 35,
+    "notes": "切片 L853-L905（_selected_logprob_grad）与 L1413-L1608；固定 USE_TMA=False、BLOCK_SIZE_K=32；softcap 分支依赖 triton.language.extra.cuda.libdevice；覆盖 bias+bias 梯度、softcap、topk 1/3、reduction mean/none/sum、rank 0/1、两个 M 块；d_logits 容差 (1e-2,1e-5)，d_bias (1e-4,1e-5)。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/069_test_efficient_entropy_triton_kernel_epilogue_tp.py::test_efficient_entropy_triton_kernel_epilogue_tp",
+    "file": "generalization_tests/tests/verl/069_test_efficient_entropy_triton_kernel_epilogue_tp.py",
+    "kernels": [
+      "efficient_entropy_triton_kernel_epilogue_tp"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L496"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L496",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "切片 L507-L580；单进程逐 rank 循环 + torch amax/求和模拟 TP all-reduce（world_size 1/2）；num_splits 3/65/1（65 > BLOCK_SIZE_N=64）；maximum 精确比较，accumulate/entropy_b 容差 (1e-4,1e-4)。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/070_test_efficient_entropy_triton_epilogue_tp_update.py::test_efficient_entropy_triton_epilogue_tp_update",
+    "file": "generalization_tests/tests/verl/070_test_efficient_entropy_triton_epilogue_tp_update.py",
+    "kernels": [
+      "efficient_entropy_triton_epilogue_tp_update"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L572"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L572",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "切片 L390-L411（_store_selected_logprobs）与 L583-L627；模拟 TP world_size 1/2；topk 1/3、reduction none/mean/sum；kernel 非幂等（原位归一化 entropy_b，reduction none 时 log p 原位写回 _logprobs），测试先用 clone 输入预热 autotune 缓存再测；容差 (1e-4,1e-4)。未实跑。"
+  }
+]

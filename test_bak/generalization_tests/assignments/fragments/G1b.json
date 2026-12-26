@@ -1,0 +1,62 @@
+[
+  {
+    "test_function": "generalization_tests/tests/vllm/005_test__qsa_sparse_paged_gqa_splitk_kernel.py::test_qsa_sparse_paged_gqa_splitk_kernel",
+    "file": "generalization_tests/tests/vllm/005_test__qsa_sparse_paged_gqa_splitk_kernel.py",
+    "kernels": [
+      "_qsa_sparse_paged_gqa_splitk_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa.py#L75"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa.py#L75",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 22,
+    "notes": "kernel 实际位于 qsa.py L92-L304；文件内同时照搬 _maybe_dequant、qsa_selected_tokens/qsa_selection_count（qsa_indexer.py）及 split-K merge helper _qsa_merge_splitk_kernel。按 case 显式传入合法 (BLOCK_N=16, num_splits<=num_tiles, num_warps=4) 以替代 _select_config 自动选择，launch_pdl=False，数学语义不变。变体覆盖 bf16 单 split tail/padding、bf16 多 split 非 pow2 group_size=24 + head_dim=64、fp8-e4m3 scaled 多 kv_head（sm<89 skip）。输出 bf16，容差 rtol=atol=2e-2（golden 复现 fp32 softmax 与 P 低精度舍入）。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/006_test__qsa_sparse_paged_decode_kernel.py::test_qsa_sparse_paged_decode_kernel",
+    "file": "generalization_tests/tests/vllm/006_test__qsa_sparse_paged_decode_kernel.py",
+    "kernels": [
+      "_qsa_sparse_paged_decode_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py#L124"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py#L124",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 26,
+    "notes": "kernel 实际位于 qsa_fp8.py L150-L380；文件内同时照搬 _e4m3_pairs_to_fp16、qsa_selected_tokens/qsa_selection_count（qsa_indexer.py）及 split-K merge helper _qsa_merge_splitk_kernel（qsa.py）。按 case 显式传入合法 (BLOCK_N, num_splits, num_warps, num_stages, fused_slots) 替代 _select_decode_config；non-fused 模式 slots 由 PyTorch 按 slot pass 语义在 host 构造（slot pass 由 007 覆盖）。依赖 PTX cvt.rn.f16x2.e4m3x2，sm<89 或 torch 无 float8_e4m3fn 时 skip。变体覆盖 fused 单 pass（k_scale/v_scale 非 1）、外部 slots + split-K（非 pow2 group_size=24, num_tiles=2）、fused + head_dim=64 多 kv_head + padding 行。输出 bf16，容差 rtol=atol=2e-2。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/007_test__qsa_physical_slots_kernel.py::test_qsa_physical_slots_kernel",
+    "file": "generalization_tests/tests/vllm/007_test__qsa_physical_slots_kernel.py",
+    "kernels": [
+      "_qsa_physical_slots_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py#L29"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py#L29",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 12,
+    "notes": "kernel 实际位于 qsa_fp8.py L43-L107；文件内同时照搬 qsa_selected_tokens（qsa_indexer.py）。BLOCK 按变体取 8/32/64 以在极小 shape 上覆盖多 column-block program（上游固定 1024，仅 tiling 变化不改变语义），launch_pdl=False。变体覆盖 tail/padding 列、position=-1 行、无效物理页 -1、越界 logical_page/block id、非 pow2 PAGE_SIZE=5。输出 int32 slot 元数据，golden 逐列精确计算，rtol=atol=0 精确比较。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/056_test__silu_mul_kernel.py::test_silu_mul_kernel",
+    "file": "generalization_tests/tests/vllm/056_test__silu_mul_kernel.py",
+    "kernels": [
+      "_silu_mul_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/beam/nvidia/activation.py#L11"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/beam/nvidia/activation.py#L11",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 12,
+    "notes": "kernel 与 launcher beam_silu_mul 逐行照搬，仅把 vllm.triton_utils.tldevice 替换为 triton.language.extra.libdevice 并改为 CUDA-only 设备选择。变体覆盖 fp32 非 pow2 width=15 单 program+tail、fp16 width=513 多 program（1026 输出，2 元素尾）、bf16 width=1024 恰好整块边界。容差 fp32 1e-4、fp16 1e-3、bf16 1e-2（fp32 计算仅最后按输入 dtype 舍入）。"
+  }
+]

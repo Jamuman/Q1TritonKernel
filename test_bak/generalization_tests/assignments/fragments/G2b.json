@@ -1,0 +1,77 @@
+[
+  {
+    "test_function": "generalization_tests/tests/vllm/014_test__markov_step_kernel.py::test_markov_step_kernel",
+    "file": "generalization_tests/tests/vllm/014_test__markov_step_kernel.py",
+    "kernels": [
+      "_markov_step_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/specialized_decode/drafter/markov.py#L125"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/specialized_decode/drafter/markov.py#L125",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 25,
+    "notes": "照搬 _markov_step_kernel 及同文件 helper (_add_rn/_gumbel_key/murmur3_*/spec_step_seed/draft_logits_row) 与 _markov_select_kernel；VB 从 256 缩到 64/128 适配小词表，其余启动参数与 FusedMarkov.run 一致。覆盖 STEP=0/1、vocab=96 尾部、RANK=16/32/64、bf16/fp32 base、temp=0 与非 0、NOISE=True 预计算噪声、row_mapping 分片 cache（含 -1）、USE_FP64、行 mask。golden 用 torch 复现 murmur3/Gumbel/FP32 dot；tl.dot 求和顺序差异 -> bf16 容差 rtol=2e-2/atol=3e-2(cache)、1e-1(out_max)，fp32 1e-4/1e-3；选中 token 用 golden key 距最大值容差内判定（bf16 0.1/fp32 1e-3）。kernel 含 PTX add.rn.f32，仅 CUDA。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/015_test__markov_shard_step_kernel.py::test_markov_shard_step_kernel",
+    "file": "generalization_tests/tests/vllm/015_test__markov_shard_step_kernel.py",
+    "kernels": [
+      "_markov_shard_step_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/specialized_decode/drafter/markov.py#L585"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/specialized_decode/drafter/markov.py#L585",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 25,
+    "notes": "照搬 _markov_shard_step_kernel 及同文件 helper (_add_rn/_gumbel_key/murmur3_*/spec_step_seed)；单 rank 启动，VB 缩到 64/128，其余参数与 ShardedMarkov.run 单步一致。覆盖 STEP=0/1、voff 偏移、vs 尾部、VB=128 多 tile、RANK=16/32、bf16/fp32 base、temp=0 与非 0、无效请求行(idx=-1)、NOISE=True 预计算噪声(全局 token id hash)。未包含跨 rank 的 local/global select 与 cache scatter 阶段。容差同 014（bf16 2e-2/3e-2、out_max 1e-1；fp32 1e-4/1e-3）。kernel 含 PTX add.rn.f32，仅 CUDA。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/016_test__kda_recoverssm_verify_kernel.py::test_kda_recoverssm_verify_kernel",
+    "file": "generalization_tests/tests/vllm/016_test__kda_recoverssm_verify_kernel.py",
+    "kernels": [
+      "_kda_recoverssm_verify_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/recoverssm.py#L64"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/recoverssm.py#L64",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "照搬 _kda_gate/_kda_recurrent_step/_kda_recoverssm_verify_kernel；launcher 提取 kda_recoverssm_verify 的启动逻辑（grid/BK/BV/num_warps/num_stages 不变），用显式 cache 张量替代 KDARecoverSSMRecords dataclass。覆盖 fp32/bf16、K=16/32/48/64、V=32/40/64/96、H=1/2/3、batch 1-3、spec_query_len 1-4、query_len 短于窗口与为 0、null_block(0)、USE_LOWER_BOUND True/False。golden fp32 递推；tl.rsqrt/exp/log 与 torch 的 ulp 差异 -> out/corr rtol=atol=1e-4（bf16 输出 out 用 2e-2），kg cache 逐位相等。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/024_test__fused_indexer_q_rope_quant_kernel.py::test_fused_indexer_q_rope_quant_kernel",
+    "file": "generalization_tests/tests/vllm/024_test__fused_indexer_q_rope_quant_kernel.py",
+    "kernels": [
+      "_fused_indexer_q_rope_quant_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4/nvidia/indexer_fusion.py#L18"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/hy_v4/nvidia/indexer_fusion.py#L18",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "照搬 _fused_indexer_q_rope_quant_kernel 与 fused_indexer_q_rope_quant 启动参数（num_warps=1, enable_fp_fusion=False）；fp8 dtype 固定为 CUDA 的 torch.float8_e4m3fn，fp8_min/max 取 finfo。覆盖 is_neox True/False、tokens 1/3/5/7、heads 1/2/3/4、positions 含 0/max_pos-1/重复、不同 softmax_scale/head_scale、不同 q 幅度（不同 q_scale 指数）。weights_out rtol=1e-4/atol=1e-6 精确校验 q_scale；q_fp8 反量化比较 rtol=0.13（e4m3fn 3 位尾数 1 ulp=2^-3）、atol=2^-9*scale。仅 CUDA（源码断言 is_cuda）。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/025_test__k_norm_rope.py::test_k_norm_rope",
+    "file": "generalization_tests/tests/vllm/025_test__k_norm_rope.py",
+    "kernels": [
+      "_k_norm_rope"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4/nvidia/indexer_fusion.py#L168"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/hy_v4/nvidia/indexer_fusion.py#L168",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "照搬 _k_norm_rope 与 fused_indexer_k_norm_rope 启动参数（grid cdiv(M,4), enable_fp_fusion=False），LayerNorm 模块改为直接传 weight/bias/eps 张量。覆盖 NEOX True/False、tokens 1/5/7/8（含尾块与整块）、positions 含 0/max_pos-1/重复、eps 1e-6/1e-5、恒等与随机 weight/bias、k dtype bf16 与 fp16。内部 fp32 计算经一次舍入输出 -> bf16 rtol=atol=2e-2、fp16 1e-2。未实跑。"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "test_function": "generalization_tests/tests/liger/075_test__fused_ce_tvd_forward_kernel.py::test_fused_ce_tvd_forward_kernel",
+    "file": "generalization_tests/tests/liger/075_test__fused_ce_tvd_forward_kernel.py",
+    "kernels": [
+      "_fused_ce_tvd_forward_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/fused_ce_tvd.py#L46"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/fused_ce_tvd.py#L46",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 15,
+    "notes": "Launcher copies upstream fused_ce_tvd_forward; device_context replaced by a minimal backend guard. Variants: fp32 V=300 tail + ignored row, fp16 V=128 row-strided student, bf16 V=77 with ignore_index=-1. Tolerance 1e-4/1e-4 (fp32 outputs)."
+  },
+  {
+    "test_function": "generalization_tests/tests/liger/076_test__fused_ce_tvd_backward_kernel.py::test_fused_ce_tvd_backward_kernel",
+    "file": "generalization_tests/tests/liger/076_test__fused_ce_tvd_backward_kernel.py",
+    "kernels": [
+      "_fused_ce_tvd_backward_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/fused_ce_tvd.py#L152"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/fused_ce_tvd.py#L152",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 15,
+    "notes": "Saved intermediates (ce, lse, lse, sigma) recomputed in pure torch fp32 (target_nll softplus form) instead of running the autograd Function. Tolerance fp32 1e-4, fp16 1e-2/1e-3, bf16 3e-2/5e-3 (gradient stored in input dtype)."
+  },
+  {
+    "test_function": "generalization_tests/tests/liger/077_test__swiglu_kernel_forward.py::test_swiglu_kernel_forward",
+    "file": "generalization_tests/tests/liger/077_test__swiglu_kernel_forward.py",
+    "kernels": [
+      "_swiglu_kernel_forward"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/mlp.py#L81"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/mlp.py#L81",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 25,
+    "notes": "32-config autotune reduced to 2 (key unchanged). Requires triton.tools.tensor_descriptor (TMA): skips when unavailable; path is CUDA-centric and may not compile on NPU. fp32 not covered. Tolerance fp16 1e-2, bf16 5e-3."
+  },
+  {
+    "test_function": "generalization_tests/tests/liger/078_test__swiglu_kernel_forward_inference.py::test_swiglu_kernel_forward_inference",
+    "file": "generalization_tests/tests/liger/078_test__swiglu_kernel_forward_inference.py",
+    "kernels": [
+      "_swiglu_kernel_forward_inference"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/mlp.py#L175"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/mlp.py#L175",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 25,
+    "notes": "32-config autotune reduced to 2 (key unchanged). Requires triton.tools.tensor_descriptor (TMA): skips when unavailable; path is CUDA-centric and may not compile on NPU. fp32 not covered. Tolerance fp16 1e-2, bf16 5e-3."
+  },
+  {
+    "test_function": "generalization_tests/tests/liger/079_test__swiglu_fused_gate_up_forward_kernel.py::test_swiglu_fused_gate_up_forward_kernel",
+    "file": "generalization_tests/tests/liger/079_test__swiglu_fused_gate_up_forward_kernel.py",
+    "kernels": [
+      "_swiglu_fused_gate_up_forward_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/swiglu.py#L325"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/swiglu.py#L325",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "Launcher copies upstream swiglu_fused_gate_up_forward; calculate_settings/silu/is_hip sliced verbatim. Variants: fp16 ffn256, bf16 ffn100 tail, fp32 3-D ffn195 tail. Tolerance fp32 1e-4, fp16 1e-2, bf16 5e-3."
+  },
+  {
+    "test_function": "generalization_tests/tests/liger/080_test__swiglu_fused_gate_up_backward_kernel.py::test_swiglu_fused_gate_up_backward_kernel",
+    "file": "generalization_tests/tests/liger/080_test__swiglu_fused_gate_up_backward_kernel.py",
+    "kernels": [
+      "_swiglu_fused_gate_up_backward_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/swiglu.py#L347"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/swiglu.py#L347",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "Launcher copies upstream swiglu_fused_gate_up_backward; saved y and dc given directly. Variants: fp16 out-of-place, bf16 in-place tail, fp32 3-D in-place tail. Tolerance fp32 1e-4, fp16 1e-2, bf16 5e-3."
+  }
+]

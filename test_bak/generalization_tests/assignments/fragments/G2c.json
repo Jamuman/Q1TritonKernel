@@ -1,0 +1,107 @@
+[
+  {
+    "test_function": "generalization_tests/tests/vllm/017_test__quantize_query_kernel.py::test_quantize_query_kernel",
+    "file": "generalization_tests/tests/vllm/017_test__quantize_query_kernel.py",
+    "kernels": [
+      "_quantize_query_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L130"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L130",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "逐行切片 kernel+helper+_rope_arguments；tldevice=triton.language.extra.libdevice。scale 经权重精确验证；FP8 编码>=99% 逐位相等，其余 1 LSB 容差(libdevice 与 torch ulp 差异)。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/018_test__pool_quantize_write_kernel.py::test_pool_quantize_write_kernel",
+    "file": "generalization_tests/tests/vllm/018_test__pool_quantize_write_kernel.py",
+    "kernels": [
+      "_pool_quantize_write_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L199"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L199",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 25,
+    "notes": "逐行切片 kernel+helper+_rope_arguments；scale 字节与非写入区域精确比较，FP8 编码>=99% 逐位相等，其余 1 LSB 容差(libdevice 与 torch ulp 差异)。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/019_test__expand_groups_kernel.py::test_expand_groups_kernel",
+    "file": "generalization_tests/tests/vllm/019_test__expand_groups_kernel.py",
+    "kernels": [
+      "_expand_groups_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L427"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L427",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "候选 group 索引按上游 [rows,count] int32/32 字节行距布局直接构造(不依赖 SparseIndexerTopk)；输出精确比较。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/020_test__group_prefix.py::test_group_prefix",
+    "file": "generalization_tests/tests/vllm/020_test__group_prefix.py",
+    "kernels": [
+      "_group_prefix"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L13"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L13",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 12,
+    "notes": "int32 前缀和输出精确比较。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/021_test__gather_groups.py::test_gather_groups",
+    "file": "generalization_tests/tests/vllm/021_test__gather_groups.py",
+    "kernels": [
+      "_gather_groups"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L25"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L25",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 18,
+    "notes": "prefix(Ends) 由 torch 按同一公式计算；含 bf16 Keys 变体(假设 kernel 支持，经隐式类型提升)。精确比较。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/022_test__query_metadata.py::test_query_metadata",
+    "file": "generalization_tests/tests/vllm/022_test__query_metadata.py",
+    "kernels": [
+      "_query_metadata"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L118"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L118",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "元数据与 token_table 精确比较。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/023_test__write_tails.py::test_write_tails",
+    "file": "generalization_tests/tests/vllm/023_test__write_tails.py",
+    "kernels": [
+      "_write_tails"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L169"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L169",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "纯拷贝输出精确比较。未实跑。"
+  }
+]

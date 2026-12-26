@@ -1,0 +1,62 @@
+[
+  {
+    "test_function": "generalization_tests/tests/vllm/001_test__qsa_mqa_paged_uniform_kernel.py::test_qsa_mqa_paged_uniform_kernel",
+    "file": "generalization_tests/tests/vllm/001_test__qsa_mqa_paged_uniform_kernel.py",
+    "kernels": [
+      "_qsa_mqa_paged_uniform_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L20"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L20",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 23,
+    "notes": "切片 qsa_indexer.py L17 常量 + L20-L114；launch_pdl=False、num_warps=2、STAGES=2；bf16/fp16 输入、fp32 输出，rtol/atol=1e-3（仅累加顺序差异）；未写入位置用哨兵值校验 store mask；tl.dot 的 N 维在所有变体中 >=16；fp8 cache 未覆盖；未实跑"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/002_test__qsa_mqa_paged_prefill_kernel.py::test_qsa_mqa_paged_prefill_kernel",
+    "file": "generalization_tests/tests/vllm/002_test__qsa_mqa_paged_prefill_kernel.py",
+    "kernels": [
+      "_qsa_mqa_paged_prefill_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L112"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L117",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 23,
+    "notes": "分配锚点 L112 位于上一个 kernel 内部，克隆 commit 上本 kernel 装饰器实际起始于 L117，切片 L117-L232；启动参数取上游非 SM100 安全默认 TILE_R=32/STAGES=2/num_warps=8/BLOCK_N=64/K_TILES=16；bf16/fp16，rtol/atol=1e-3；覆盖空 request、query_offset 分块、qsl 基址非 0、strided 输入；fp8 与 SM100 专用 TILE_R=64 配置未覆盖；未实跑"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/003_test__expand_qsa_indices_kernel.py::test_expand_qsa_indices_kernel",
+    "file": "generalization_tests/tests/vllm/003_test__expand_qsa_indices_kernel.py",
+    "kernels": [
+      "_expand_qsa_indices_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L223"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_nvfp4.py#L381",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 12,
+    "notes": "分配的源码位置 qsa_indexer.py#L223 在克隆 commit 上不包含 _expand_qsa_indices_kernel；kernel 实际定义于 nvidia/ops/qsa_nvfp4.py L381-L419，并切片其依赖的同仓 helper（qsa_selection_count/qsa_selected_tokens/qsa_selection_width，qsa_indexer.py L235-L286）；source_urls 沿用分配值；launch_pdl=False、num_warps=4、COLUMN_BLOCK=256；int32 索引输出精确比较；变体 1 含一行在展开位置放置 -1 的防御性边界；未实跑"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/004_test__build_qsa_metadata_kernel.py::test_build_qsa_metadata_kernel",
+    "file": "generalization_tests/tests/vllm/004_test__build_qsa_metadata_kernel.py",
+    "kernels": [
+      "_build_qsa_metadata_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/common/qsa_indexer.py#L210"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/qwen4_exp/common/qsa_indexer.py#L208",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 22,
+    "notes": "分配锚点 L210 位于装饰器内，装饰器实际起始于 L208，切片 L208-L398；launch_pdl=False、num_warps=4、TOKEN_BLOCK_SIZE=128、WORK_BLOCK_SIZE=256；launcher 仅保留最小启动逻辑（以 tensor 参数替代 vllm 的 CommonAttentionMetadata）；整数元数据输出精确比较；覆盖环形缓冲分支与压缩缓存分支（含 k_work_metadata）；未实跑"
+  }
+]

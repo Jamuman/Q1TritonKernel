@@ -1,0 +1,24 @@
+[
+    {
+        "module": "vllm_ascend.ops.triton.hy_v4_flash.attention_ops",
+        "replace": [
+            [
+                "from vllm.config import CUDAGraphMode\n",
+                "from q1kernels._support.config import CUDAGraphMode\n"
+            ],
+            [
+                "from vllm.forward_context import get_forward_context, is_forward_context_available\n",
+                "from q1kernels._support.forward_context import get_forward_context, is_forward_context_available\n"
+            ]
+        ]
+    },
+    {
+        "module": "vllm_ascend.ops.triton.hy_v4_flash.encode_indexpool_fp8",
+        "replace": [
+            [
+                "from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize\n",
+                "from q1kernels._support.indexpool_ops import fwht_quantize\n"
+            ]
+        ]
+    }
+]

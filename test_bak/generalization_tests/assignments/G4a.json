@@ -1,0 +1,201 @@
+{
+  "group": "G4a",
+  "device": "cuda",
+  "budget_seconds": 160,
+  "cases": [
+    {
+      "case_id": "045",
+      "file": "generalization_tests/tests/vllm/045_test__direct_scores.py",
+      "test_function": "test_direct_scores",
+      "nodeid": "generalization_tests/tests/vllm/045_test__direct_scores.py::test_direct_scores",
+      "kernels": [
+        "_direct_scores"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_indexer_scores.py#L13"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/step5/common/ops/sparse_indexer_scores.py#L13"
+      ],
+      "table_entries": [
+        20
+      ],
+      "cat": "CSA-Indexer",
+      "desc": "FP8 index keys 直接打分（含 tl.dot）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\step5\\common\\ops\\sparse_indexer_scores.py#L13"
+      ]
+    },
+    {
+      "case_id": "046",
+      "file": "generalization_tests/tests/vllm/046_test__paged_scores_sm90.py",
+      "test_function": "test_paged_scores_sm90",
+      "nodeid": "generalization_tests/tests/vllm/046_test__paged_scores_sm90.py::test_paged_scores_sm90",
+      "kernels": [
+        "_paged_scores_sm90"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_indexer_scores.py#L195"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/step5/common/ops/sparse_indexer_scores.py#L195"
+      ],
+      "table_entries": [
+        20
+      ],
+      "cat": "CSA-Indexer",
+      "desc": "paged summary keys 打分（SM90 路径）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\step5\\common\\ops\\sparse_indexer_scores.py#L195"
+      ]
+    },
+    {
+      "case_id": "047",
+      "file": "generalization_tests/tests/vllm/047_test__stable_topk_regions.py",
+      "test_function": "test_stable_topk_regions",
+      "nodeid": "generalization_tests/tests/vllm/047_test__stable_topk_regions.py::test_stable_topk_regions",
+      "kernels": [
+        "_stable_topk_regions"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_indexer.py#L493"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/step5/common/ops/sparse_indexer.py#L493"
+      ],
+      "table_entries": [
+        21
+      ],
+      "cat": "CSA-Indexer",
+      "desc": "稳定排序的 region top-k 选择",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\step5\\common\\ops\\sparse_indexer.py#L493"
+      ]
+    },
+    {
+      "case_id": "048",
+      "file": "generalization_tests/tests/vllm/048_test__sparse_decode_split.py",
+      "test_function": "test_sparse_decode_split",
+      "nodeid": "generalization_tests/tests/vllm/048_test__sparse_decode_split.py::test_sparse_decode_split",
+      "kernels": [
+        "_sparse_decode_split"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_decode_attention.py#L24"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/step5/common/ops/sparse_decode_attention.py#L24"
+      ],
+      "table_entries": [
+        22
+      ],
+      "cat": "CSA-Attn",
+      "desc": "按 region 直接读 paged KV 的 split 解码（免 gather）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\step5\\common\\ops\\sparse_decode_attention.py#L24"
+      ]
+    },
+    {
+      "case_id": "049",
+      "file": "generalization_tests/tests/vllm/049_test__update_decode.py",
+      "test_function": "test_update_decode",
+      "nodeid": "generalization_tests/tests/vllm/049_test__update_decode.py::test_update_decode",
+      "kernels": [
+        "_update_decode"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/summary_update.py#L104"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/step5/common/ops/summary_update.py#L104"
+      ],
+      "table_entries": [
+        23
+      ],
+      "cat": "CSA-Summary",
+      "desc": "decode 步 region 摘要在线 softmax 更新",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\step5\\common\\ops\\summary_update.py#L104"
+      ]
+    },
+    {
+      "case_id": "050",
+      "file": "generalization_tests/tests/vllm/050_test__update_verify.py",
+      "test_function": "test_update_verify",
+      "nodeid": "generalization_tests/tests/vllm/050_test__update_verify.py::test_update_verify",
+      "kernels": [
+        "_update_verify"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/summary_update.py#L163"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/step5/common/ops/summary_update.py#L163"
+      ],
+      "table_entries": [
+        23
+      ],
+      "cat": "CSA-Summary",
+      "desc": "投机解码 verify 步摘要更新",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\step5\\common\\ops\\summary_update.py#L163"
+      ]
+    },
+    {
+      "case_id": "051",
+      "file": "generalization_tests/tests/vllm/051_test__update_prefill.py",
+      "test_function": "test_update_prefill",
+      "nodeid": "generalization_tests/tests/vllm/051_test__update_prefill.py::test_update_prefill",
+      "kernels": [
+        "_update_prefill"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/summary_update.py#L286"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/step5/common/ops/summary_update.py#L286"
+      ],
+      "table_entries": [
+        23
+      ],
+      "cat": "CSA-Summary",
+      "desc": "prefill 步摘要更新（八行一压缩）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\step5\\common\\ops\\summary_update.py#L286"
+      ]
+    },
+    {
+      "case_id": "052",
+      "file": "generalization_tests/tests/vllm/052_test__joint_prepare.py",
+      "test_function": "test_joint_prepare",
+      "nodeid": "generalization_tests/tests/vllm/052_test__joint_prepare.py::test_joint_prepare",
+      "kernels": [
+        "_joint_prepare"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/nvidia/ops/qkv_indexer_norm_rope.py#L136"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/step5/nvidia/ops/qkv_indexer_norm_rope.py#L136"
+      ],
+      "table_entries": [
+        24
+      ],
+      "cat": "Step5-Prologue",
+      "desc": "attention QKV 与 indexer Q/K 联合准备（一次 launch）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\step5\\nvidia\\ops\\qkv_indexer_norm_rope.py#L136"
+      ]
+    }
+  ],
+  "test_function_count": 8,
+  "kernels_covered": 8
+}

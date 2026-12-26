@@ -1,0 +1,92 @@
+[
+  {
+    "test_function": "generalization_tests/tests/vllm/008_test__indexer_k_norm_quant_insert_kernel.py::test_indexer_k_norm_quant_insert_kernel",
+    "file": "generalization_tests/tests/vllm/008_test__indexer_k_norm_quant_insert_kernel.py",
+    "kernels": [
+      "_indexer_k_norm_quant_insert_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L83"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L83",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "indexer key 的 LayerNorm + UE8M0 per-token FP8(e4m3fn) 量化 + cache 插入，第二 program 把 topk 行填 -1。覆盖 HEAD_DIM 64/128、非 2 的幂 topk（TOPK_BLOCK 尾部 mask）、k dtype bf16/fp16、负 slot、slot_mapping 短于 num_tokens、k padding 行、topk buffer 多余行不被改写、strided page-view cache。本地 launcher 固定 MX_SCALE=False（fp32 scale cache 布局）；FP8 字节按反量化比较并允许 1 个 fp8 ULP（rtol=0.14，atol=scale*2^-9），scale 为 2 的幂精确比较。仅 CUDA。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/009_test__indexer_q_quant_fold_weights_kernel.py::test_indexer_q_quant_fold_weights_kernel",
+    "file": "generalization_tests/tests/vllm/009_test__indexer_q_quant_fold_weights_kernel.py",
+    "kernels": [
+      "_indexer_q_quant_fold_weights_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L179"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L179",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "index_q [T, H, D] 的 per-head UE8M0 FP8(e4m3fn) 量化，scale = 2^ceil(log2(max(amax, 1e-10) / 448))，并把 scale 与 weight_scale 折进权重。覆盖 padded_num_heads > H 与 H == P、H 非 2 的幂、head_dim 64/128、dtype bf16/fp16/fp32、strided q、极小幅值触发 AMAX_FLOOR。FP8 按反量化比较并允许 1 个 fp8 ULP（rtol=0.14，atol=scale*2^-9）；权重 rtol=1e-4 + 相对 atol。仅 CUDA。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/010_test__dsa_fused_prologue_kernel.py::test_dsa_fused_prologue_kernel",
+    "file": "generalization_tests/tests/vllm/010_test__dsa_fused_prologue_kernel.py",
+    "kernels": [
+      "_dsa_fused_prologue_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L265"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L265",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 24,
+    "notes": "grid=(num_tokens, 4)：index key 的 LayerNorm + FP8 插入、kv_a RMSNorm + fp8_ds_mla 插入（fp8 值 + 每 128 宽 tile 的 fp32 scale + bf16 k_pe）、q_a RMSNorm、topk 行填 -1。覆盖非 2 的幂 Q_DIM（Q_BLOCK 尾部 mask）、KV_DIM 128/256（NUM_TILES 1/2）、ROPE_DIM 32/64、INDEX_DIM 64/128、topk 7/16/3、bf16/fp32 激活与权重、负 slot、slot_mapping 短于 num_tokens、strided page-view mla_cache。本地 launcher 固定 USE_PDL=False 与 MX_SCALE=False；RMSNorm 输出用 dtype 容差（bf16 2e-2，fp32 1e-4），FP8 允许 1 个 fp8 ULP（rtol=0.14，atol=scale*2^-9），scale 与 bf16 k_pe 精确比较，未写入字节保持哨兵值。kernel 使用 tl.extra.cuda（USE_PDL 分支，测试中关闭）。仅 CUDA。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/011_test__mxfp4_k_norm_quant_insert_kernel.py::test_mxfp4_k_norm_quant_insert_kernel",
+    "file": "generalization_tests/tests/vllm/011_test__mxfp4_k_norm_quant_insert_kernel.py",
+    "kernels": [
+      "_mxfp4_k_norm_quant_insert_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L118"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L118",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "indexer key 的 LayerNorm + MXFP4（32 宽 block 的 ue8m0 scale + E2M1 RTNE 饱和量化，两值打包 1 字节）cache 插入，第二 program 把 topk 行填 -1。覆盖 HEAD_DIM 64/128（2/4 个 scale block）、k dtype bf16/fp16/fp32、非 2 的幂 topk、负 slot、slot_mapping 短于 num_tokens、k padding 行、topk buffer 多余行不被改写、strided page-view cache。打包 E2M1 nibble 允许相邻 1 个 code，ue8m0/topk 精确比较，未写入字节保持哨兵值。MXFP4_BLOCK_SIZE=32 与 indexer_cache_entry_bytes 本地内联；kernel 含 PTX cvt.rn.satfinite.e2m1x2.f32 inline asm，仅 CUDA。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/012_test__mxfp4_q_quant_kernel.py::test_mxfp4_q_quant_kernel",
+    "file": "generalization_tests/tests/vllm/012_test__mxfp4_q_quant_kernel.py",
+    "kernels": [
+      "_mxfp4_q_quant_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L211"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L211",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "index_q [T, H, D]（head_dim == 128）的 MXFP4 量化（ue8m0 打包进 q_scale int32）并把 index_weights 乘 weight_scale。覆盖 P > H 与 P == H、H 非 2 的幂（EVEN_HEADS=False 的 mask 分支）、小 token 数（hb=2）与 T=128（H=6 触发 mask）、bf16/fp16 输入、strided q、不同 weight_scale。打包 nibble 与 ue8m0 预期逐位一致（比较仍允许相邻 1 个 E2M1 code 与 ±0），weights rtol=1e-4 + 相对 atol，padded heads 精确为 0。kernel 含 PTX cvt.rn.satfinite.e2m1x2.f32 inline asm，仅 CUDA。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/013_test__mxfp4_fused_prologue_kernel.py::test_mxfp4_fused_prologue_kernel",
+    "file": "generalization_tests/tests/vllm/013_test__mxfp4_fused_prologue_kernel.py",
+    "kernels": [
+      "_mxfp4_fused_prologue_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L317"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L317",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 24,
+    "notes": "grid=(num_tokens, 4)：program 0 为 indexer key 的 LayerNorm + MXFP4 cache 插入，program 1-3 调用上游 _dsa_fused_prologue_kernel（kv/q RMSNorm、fp8_ds_mla 插入、topk 行填 -1；其 FP8 index 插入因 num_index_slots=0 不执行）。照搬 dsa_indexer_mxfp4.py 的 _mxfp4_k_insert/_mxfp4_quant/_fp32x2_to_fp4x2 与 dsa_indexer.py 的 _dsa_fused_prologue_kernel/_index_k_insert/_ue8m0_scale/_fill_topk/_rms_norm_row（及仅 MX_SCALE=True 才引用的 pack_ue8m0_x4）。覆盖非 2 的幂 Q_DIM、INDEX_DIM 64/128、KV_DIM 128/256、ROPE_DIM 32/64、topk 7/16/3 与 topk buffer 多余行、bf16/fp32 激活与权重、index_k bf16/fp32/fp16、负 slot、slot_mapping 短于 num_tokens、strided page-view 的 mla_cache 与 index_cache。本地 launcher 固定 USE_PDL=False、_USE_FNUZ=False、FP8_MAX=448，MXFP4_BLOCK_SIZE=32 与 indexer_cache_entry_bytes 本地内联；RMSNorm 输出用 dtype 容差（bf16 2e-2，fp32 1e-4），mla fp8 值反量化比较允许 1 个 fp8 ULP（rtol=0.14，atol=scale*2^-9），MXFP4 nibble 允许相邻 1 个 E2M1 code，ue8m0/topk/tile scale/bf16 k_pe 精确比较，未写入字节保持哨兵值。kernel 含 PTX cvt.rn.satfinite.e2m1x2.f32 inline asm，仅 CUDA。未实跑。"
+  }
+]

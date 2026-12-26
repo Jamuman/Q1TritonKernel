@@ -1,0 +1,177 @@
+{
+  "group": "G3c",
+  "device": "any",
+  "budget_seconds": 140,
+  "cases": [
+    {
+      "case_id": "038",
+      "file": "generalization_tests/tests/fla/038_test_chunk_gdn2_fwd_kernel_wy.py",
+      "test_function": "test_chunk_gdn2_fwd_kernel_wy",
+      "nodeid": "generalization_tests/tests/fla/038_test_chunk_gdn2_fwd_kernel_wy.py::test_chunk_gdn2_fwd_kernel_wy",
+      "kernels": [
+        "chunk_gdn2_fwd_kernel_wy"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_wy.py#L52"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_fwd_wy.py#L52"
+      ],
+      "table_entries": [
+        15
+      ],
+      "cat": "GDN2-WY",
+      "desc": "WY 表示前向",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\flash-linear-attention\\fla\\ops\\gdn2\\chunk_fwd_wy.py#L52"
+      ]
+    },
+    {
+      "case_id": "039",
+      "file": "generalization_tests/tests/fla/039_test_chunk_gdn2_fwd_kernel_inter_solve.py",
+      "test_function": "test_chunk_gdn2_fwd_kernel_inter_solve",
+      "nodeid": "generalization_tests/tests/fla/039_test_chunk_gdn2_fwd_kernel_inter_solve.py::test_chunk_gdn2_fwd_kernel_inter_solve",
+      "kernels": [
+        "chunk_gdn2_fwd_kernel_inter_solve"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_intra.py#L152"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_fwd_intra.py#L152"
+      ],
+      "table_entries": [
+        16
+      ],
+      "cat": "GDN2-Chunk",
+      "desc": "chunk 间状态求解（融合版）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\flash-linear-attention\\fla\\ops\\gdn2\\chunk_fwd_intra.py#L152"
+      ]
+    },
+    {
+      "case_id": "040",
+      "file": "generalization_tests/tests/fla/040_test_chunk_gdn2_fwd_kernel_intra_sub_chunk.py",
+      "test_function": "test_chunk_gdn2_fwd_kernel_intra_sub_chunk",
+      "nodeid": "generalization_tests/tests/fla/040_test_chunk_gdn2_fwd_kernel_intra_sub_chunk.py::test_chunk_gdn2_fwd_kernel_intra_sub_chunk",
+      "kernels": [
+        "chunk_gdn2_fwd_kernel_intra_sub_chunk"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_intra.py#L36"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_fwd_intra.py#L36"
+      ],
+      "table_entries": [
+        16
+      ],
+      "cat": "GDN2-Chunk",
+      "desc": "子 chunk 内前向",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\flash-linear-attention\\fla\\ops\\gdn2\\chunk_fwd_intra.py#L36"
+      ]
+    },
+    {
+      "case_id": "041",
+      "file": "generalization_tests/tests/fla/041_test_chunk_gdn2_fwd_kernel_intra_token_parallel.py",
+      "test_function": "test_chunk_gdn2_fwd_kernel_intra_token_parallel",
+      "nodeid": "generalization_tests/tests/fla/041_test_chunk_gdn2_fwd_kernel_intra_token_parallel.py::test_chunk_gdn2_fwd_kernel_intra_token_parallel",
+      "kernels": [
+        "chunk_gdn2_fwd_kernel_intra_token_parallel"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_intra.py#L419"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_fwd_intra.py#L419"
+      ],
+      "table_entries": [
+        16
+      ],
+      "cat": "GDN2-Chunk",
+      "desc": "token 级并行 intra 前向",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\flash-linear-attention\\fla\\ops\\gdn2\\chunk_fwd_intra.py#L419"
+      ]
+    },
+    {
+      "case_id": "042",
+      "file": "generalization_tests/tests/fla/042_test_chunk_gdn2_bwd_kernel_wy_dqkg.py",
+      "test_function": "test_chunk_gdn2_bwd_kernel_wy_dqkg",
+      "nodeid": "generalization_tests/tests/fla/042_test_chunk_gdn2_bwd_kernel_wy_dqkg.py::test_chunk_gdn2_bwd_kernel_wy_dqkg",
+      "kernels": [
+        "chunk_gdn2_bwd_kernel_wy_dqkg"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_bwd_wy.py#L40"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_bwd_wy.py#L40"
+      ],
+      "table_entries": [
+        17
+      ],
+      "cat": "GDN2-WY",
+      "desc": "WY 反向 dq/k/g 融合",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\flash-linear-attention\\fla\\ops\\gdn2\\chunk_bwd_wy.py#L40"
+      ]
+    },
+    {
+      "case_id": "043",
+      "file": "generalization_tests/tests/fla/043_test_chunk_gdn2_bwd_kernel_intra.py",
+      "test_function": "test_chunk_gdn2_bwd_kernel_intra",
+      "nodeid": "generalization_tests/tests/fla/043_test_chunk_gdn2_bwd_kernel_intra.py::test_chunk_gdn2_bwd_kernel_intra",
+      "kernels": [
+        "chunk_gdn2_bwd_kernel_intra"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_bwd_intra.py#L35"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_bwd_intra.py#L35"
+      ],
+      "table_entries": [
+        18
+      ],
+      "cat": "GDN2-Chunk",
+      "desc": "intra 反向",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\flash-linear-attention\\fla\\ops\\gdn2\\chunk_bwd_intra.py#L35"
+      ]
+    },
+    {
+      "case_id": "044",
+      "file": "generalization_tests/tests/fla/044_test_fused_recurrent_gdn2_fwd_kernel.py",
+      "test_function": "test_fused_recurrent_gdn2_fwd_kernel",
+      "nodeid": "generalization_tests/tests/fla/044_test_fused_recurrent_gdn2_fwd_kernel.py::test_fused_recurrent_gdn2_fwd_kernel",
+      "kernels": [
+        "fused_recurrent_gdn2_fwd_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/fused_recurrent.py#L62"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gdn2/fused_recurrent.py#L62"
+      ],
+      "table_entries": [
+        19
+      ],
+      "cat": "GDN2-Decode",
+      "desc": "递归解码前向",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\flash-linear-attention\\fla\\ops\\gdn2\\fused_recurrent.py#L62"
+      ]
+    }
+  ],
+  "test_function_count": 7,
+  "kernels_covered": 7
+}

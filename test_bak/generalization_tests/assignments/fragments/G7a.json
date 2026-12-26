@@ -1,0 +1,77 @@
+[
+  {
+    "test_function": "generalization_tests/tests/vllm_ascend/088_test__pack_qsa_group_indices_and_store_kv_kernel.py::test_pack_qsa_group_indices_and_store_kv_kernel",
+    "file": "generalization_tests/tests/vllm_ascend/088_test__pack_qsa_group_indices_and_store_kv_kernel.py",
+    "kernels": [
+      "_pack_qsa_group_indices_and_store_kv_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L860"
+    ],
+    "local_source": "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L860",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "kernel 切片自源码 L859-L977（@triton.jit，无 autotune）；launcher 照搬 pack_qsa_group_indices_npu 的 fused K/V 分支最小启动逻辑，不 import 上游包。变体覆盖 COMPRESS_RATIO/BLOCK_TOPK/KV_WIDTH/PAGE_SIZE 变化、KV dtype bf16/fp16/fp32、slot int64/int32、2D/3D 单头 K/V、strided sequence_lengths/block_indices/K/V、int64 source_row_map（含 -1/越界项）、slot -1/越界跳过、token_to_req=-1 的 padding 行、store 行数多于或少于 selection 行数。输出为索引拷贝与位拷贝，精确比较 rtol=atol=0，未放宽容差；K/V cache 预填哨兵 7.0 校验未写入位置不变。kernel 未使用 Ascend 专有 Triton 特性。假设：block_indices/token_to_req/query_positions/sequence_lengths 为 int32，slot 取 -1 或越界表示跳过写入（源码显式 mask），slot 在有效项内唯一。未实跑（本机无 NPU，golden 仅经纯 Python 逐行复算交叉检查）；3 个变体各需一次 JIT，首次编译耗时可能接近 20s 上限。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm_ascend/089_test__compress_qsa_groups_norm_mrope_store_kernel.py::test_compress_qsa_groups_norm_mrope_store_kernel",
+    "file": "generalization_tests/tests/vllm_ascend/089_test__compress_qsa_groups_norm_mrope_store_kernel.py",
+    "kernels": [
+      "_compress_qsa_groups_norm_mrope_store_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L981"
+    ],
+    "local_source": "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L981",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "kernel 由 assemble_case.py 按源码 L980-L1273 切片，无 autotune；BLOCK_M 固定 16（上游注释 BLOCK_M=1 的 IR 不被 Ascend lowering 支持）；上游 launcher 仅支持 BF16/head_dim=128/ratio=4，dtype 不切换；未使用 Ascend 专有 Triton 特性。3 个变体覆盖 rope_cache 有/无（LOAD_ROPE_POSITIONS）、source_row_map 有/无（USE_SOURCE_ROW_MAP）、state ring 溢出、strided raw_keys、双页 cache、尾块掩码、padding 行、非法 owner 写 0、越界 slot 不写；state_size/page_size/norm_eps 随变体变化。golden 纯 torch 逐行复算，未写入槽位的哨兵值精确比较；BF16 容差 rtol=atol=1e-2（归约顺序差只造成末位舍入差，严于规范默认 3e-2）。未实跑（本机无 NPU、无 torch，golden 仅做静态核对）。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm_ascend/090_test__gdn_recoverssm_verify_kernel.py::test_gdn_recoverssm_verify_kernel",
+    "file": "generalization_tests/tests/vllm_ascend/090_test__gdn_recoverssm_verify_kernel.py",
+    "kernels": [
+      "_gdn_recoverssm_verify_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/gdn/gdn_recoverssm_verify.py#L16"
+    ],
+    "local_source": "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/gdn/gdn_recoverssm_verify.py#L16",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "kernel 与常量由脚本切片 (L10-L12, L15-L171); launcher 取上游最小启动逻辑 (去掉 is_950, value tile 显式传入, 含 A5 大 tile BV=128 路径), 无 autotune, 未用 Ascend 专有 Triton 特性。变体: bf16 K/V 均非整块 + 空请求 + null block; fp32 整块 tile + 关 L2 norm; K 整块 + V 非整块 + BV=128。golden 为纯 torch float64; fp32 容差 rtol 1e-3/atol 1e-4 (递归 reduction + exp/log/sigmoid/rsqrt), bf16 out rtol 1e-2/atol 1e-3; replay 只比较 kernel 写入位置, 其余须保持 NaN 预填, checkpoint 须不变。未覆盖 K 非整块且 V 整块的 mask 分支。未实跑 (本机无加速器, 本地无 torch 无法预跑 golden)。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm_ascend/091_test__score_paged_pool.py::test_score_paged_pool",
+    "file": "generalization_tests/tests/vllm_ascend/091_test__score_paged_pool.py",
+    "kernels": [
+      "_score_paged_pool"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/indexpool_scores.py#L71"
+    ],
+    "local_source": "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/hy_v4_flash/indexpool_scores.py#L71",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "kernel/launcher 逐行切片自 indexpool_scores.py（_score_paged_pool、_score_query_block、write_pool_scores），pool_key_addresses 取自 indexpool_cache.py，INDEX_DIM 取自 attention_geometry.py；multibuffer 为 triton-ascend 启动参数。覆盖 GROUP_MAJOR 生产路径（6x16x128、RATIO=4、BUDGET=511）与查询优先布局（FP32/RATIO=2；BF16+FP32 weights/RATIO=8 极小规模）。假设 weights 为正、query 小幅度随机；fp32 变体输入取 BF16 可精确表示的值。输出含语义允许的 -inf，用 isnan 检查；容差 FP32 默认 rtol=atol=1e-4。3 个变体 constexpr 不同，需 3 次 JIT。未实跑（本机无 NPU）。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm_ascend/092_test__expand_paged_indexer_groups.py::test_expand_paged_indexer_groups",
+    "file": "generalization_tests/tests/vllm_ascend/092_test__expand_paged_indexer_groups.py",
+    "kernels": [
+      "_expand_paged_indexer_groups"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/select_indexpool.py#L371"
+    ],
+    "local_source": "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/hy_v4_flash/select_indexpool.py#L371",
+    "variants": 4,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "kernel 切片 select_indexpool.py L418-L446（分配 #L371 仅为锚点），常量 RATIO/BUDGET 切自 attention_geometry.py L50/L53；launcher 照搬上游 paged_indexer_candidates 启动参数（num_warps=4），BUDGET/RATIO 参数化为 constexpr 变体（ratio=4/511 生产配置、4/5、2/7、8/1）。ordered 按契约直接构造（升序 group id + SENTINEL 填充），未经过 _mask_paged_indexer_groups；visible int32，含 -1 padding 行及转置非连续视图。输出为 int64 索引，精确比较（rtol=atol=0）。kernel 未使用 Ascend 专有 Triton 特性。4 组 constexpr 配置首次 JIT 编译合计可能接近 20s。本机无 NPU，未实跑，仅 assemble OK + py_compile 通过。"
+  }
+]

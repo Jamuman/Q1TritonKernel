@@ -1,0 +1,105 @@
+{
+  "group": "G1a",
+  "device": "cuda",
+  "budget_seconds": 80,
+  "cases": [
+    {
+      "case_id": "001",
+      "file": "generalization_tests/tests/vllm/001_test__qsa_mqa_paged_uniform_kernel.py",
+      "test_function": "test_qsa_mqa_paged_uniform_kernel",
+      "nodeid": "generalization_tests/tests/vllm/001_test__qsa_mqa_paged_uniform_kernel.py::test_qsa_mqa_paged_uniform_kernel",
+      "kernels": [
+        "_qsa_mqa_paged_uniform_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L20"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L20"
+      ],
+      "table_entries": [
+        1
+      ],
+      "cat": "QSA-Indexer",
+      "desc": "Decode 侧 paged MQA：对压缩 key block 打分",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\qwen4_exp\\nvidia\\ops\\qsa_indexer.py#L20"
+      ]
+    },
+    {
+      "case_id": "002",
+      "file": "generalization_tests/tests/vllm/002_test__qsa_mqa_paged_prefill_kernel.py",
+      "test_function": "test_qsa_mqa_paged_prefill_kernel",
+      "nodeid": "generalization_tests/tests/vllm/002_test__qsa_mqa_paged_prefill_kernel.py::test_qsa_mqa_paged_prefill_kernel",
+      "kernels": [
+        "_qsa_mqa_paged_prefill_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L112"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L112"
+      ],
+      "table_entries": [
+        1
+      ],
+      "cat": "QSA-Indexer",
+      "desc": "Prefill 侧 paged MQA indexer 打分",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\qwen4_exp\\nvidia\\ops\\qsa_indexer.py#L112"
+      ]
+    },
+    {
+      "case_id": "003",
+      "file": "generalization_tests/tests/vllm/003_test__expand_qsa_indices_kernel.py",
+      "test_function": "test_expand_qsa_indices_kernel",
+      "nodeid": "generalization_tests/tests/vllm/003_test__expand_qsa_indices_kernel.py::test_expand_qsa_indices_kernel",
+      "kernels": [
+        "_expand_qsa_indices_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L223"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L223"
+      ],
+      "table_entries": [
+        1
+      ],
+      "cat": "QSA-Indexer",
+      "desc": "将选中的 micro-block 展开为 token 级索引",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\qwen4_exp\\nvidia\\ops\\qsa_indexer.py#L223"
+      ]
+    },
+    {
+      "case_id": "004",
+      "file": "generalization_tests/tests/vllm/004_test__build_qsa_metadata_kernel.py",
+      "test_function": "test_build_qsa_metadata_kernel",
+      "nodeid": "generalization_tests/tests/vllm/004_test__build_qsa_metadata_kernel.py::test_build_qsa_metadata_kernel",
+      "kernels": [
+        "_build_qsa_metadata_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/common/qsa_indexer.py#L210"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/qwen4_exp/common/qsa_indexer.py#L210"
+      ],
+      "table_entries": [
+        2
+      ],
+      "cat": "QSA-Indexer",
+      "desc": "构造 QSA 请求/槽位/block table 元数据",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\qwen4_exp\\common\\qsa_indexer.py#L210"
+      ]
+    }
+  ],
+  "test_function_count": 4,
+  "kernels_covered": 4
+}

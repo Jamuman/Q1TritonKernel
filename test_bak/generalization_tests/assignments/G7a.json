@@ -1,0 +1,129 @@
+{
+  "group": "G7a",
+  "device": "npu",
+  "budget_seconds": 100,
+  "cases": [
+    {
+      "case_id": "085",
+      "file": "generalization_tests/tests/vllm_ascend/088_test__pack_qsa_group_indices_and_store_kv_kernel.py",
+      "test_function": "test_pack_qsa_group_indices_and_store_kv_kernel",
+      "nodeid": "generalization_tests/tests/vllm_ascend/088_test__pack_qsa_group_indices_and_store_kv_kernel.py::test_pack_qsa_group_indices_and_store_kv_kernel",
+      "kernels": [
+        "_pack_qsa_group_indices_and_store_kv_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L860"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L860"
+      ],
+      "table_entries": [
+        38
+      ],
+      "cat": "QSA-Attn",
+      "desc": "QSA 压缩块索引打包 + KV 行写入融合（NPU 版）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm-ascend\\vllm_ascend\\ops\\triton\\qwen4_exp\\qsa.py#L860"
+      ]
+    },
+    {
+      "case_id": "086",
+      "file": "generalization_tests/tests/vllm_ascend/089_test__compress_qsa_groups_norm_mrope_store_kernel.py",
+      "test_function": "test_compress_qsa_groups_norm_mrope_store_kernel",
+      "nodeid": "generalization_tests/tests/vllm_ascend/089_test__compress_qsa_groups_norm_mrope_store_kernel.py::test_compress_qsa_groups_norm_mrope_store_kernel",
+      "kernels": [
+        "_compress_qsa_groups_norm_mrope_store_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L981"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L981"
+      ],
+      "table_entries": [
+        38
+      ],
+      "cat": "QSA-Attn",
+      "desc": "group 压缩 + Gemma RMSNorm + M-RoPE + 写 cache 四合一",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm-ascend\\vllm_ascend\\ops\\triton\\qwen4_exp\\qsa.py#L981"
+      ]
+    },
+    {
+      "case_id": "087",
+      "file": "generalization_tests/tests/vllm_ascend/090_test__gdn_recoverssm_verify_kernel.py",
+      "test_function": "test_gdn_recoverssm_verify_kernel",
+      "nodeid": "generalization_tests/tests/vllm_ascend/090_test__gdn_recoverssm_verify_kernel.py::test_gdn_recoverssm_verify_kernel",
+      "kernels": [
+        "_gdn_recoverssm_verify_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/gdn/gdn_recoverssm_verify.py#L16"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/gdn/gdn_recoverssm_verify.py#L16"
+      ],
+      "table_entries": [
+        39
+      ],
+      "cat": "RecoverSSM",
+      "desc": "GDN 状态重放 + 草稿 token 验证",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm-ascend\\vllm_ascend\\ops\\triton\\gdn\\gdn_recoverssm_verify.py#L16"
+      ]
+    },
+    {
+      "case_id": "088",
+      "file": "generalization_tests/tests/vllm_ascend/091_test__score_paged_pool.py",
+      "test_function": "test_score_paged_pool",
+      "nodeid": "generalization_tests/tests/vllm_ascend/091_test__score_paged_pool.py::test_score_paged_pool",
+      "kernels": [
+        "_score_paged_pool"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/indexpool_scores.py#L71"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/hy_v4_flash/indexpool_scores.py#L71"
+      ],
+      "table_entries": [
+        40
+      ],
+      "cat": "IndexPool",
+      "desc": "paged pool 分块打分（indexer 主路径）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm-ascend\\vllm_ascend\\ops\\triton\\hy_v4_flash\\indexpool_scores.py#L71"
+      ]
+    },
+    {
+      "case_id": "089",
+      "file": "generalization_tests/tests/vllm_ascend/092_test__expand_paged_indexer_groups.py",
+      "test_function": "test_expand_paged_indexer_groups",
+      "nodeid": "generalization_tests/tests/vllm_ascend/092_test__expand_paged_indexer_groups.py::test_expand_paged_indexer_groups",
+      "kernels": [
+        "_expand_paged_indexer_groups"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/select_indexpool.py#L371"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/hy_v4_flash/select_indexpool.py#L371"
+      ],
+      "table_entries": [
+        41
+      ],
+      "cat": "IndexPool",
+      "desc": "选中 group 按页展开为 token 级稀疏索引",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm-ascend\\vllm_ascend\\ops\\triton\\hy_v4_flash\\select_indexpool.py#L371"
+      ]
+    }
+  ],
+  "test_function_count": 5,
+  "kernels_covered": 5
+}

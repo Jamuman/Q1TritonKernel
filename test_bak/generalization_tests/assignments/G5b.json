@@ -1,0 +1,105 @@
+{
+  "group": "G5b",
+  "device": "cuda",
+  "budget_seconds": 100,
+  "cases": [
+    {
+      "case_id": "067",
+      "file": "generalization_tests/tests/verl/067_test_efficient_entropy_backward_kernel_d_weight.py",
+      "test_function": "test_efficient_entropy_backward_kernel_d_weight",
+      "nodeid": "generalization_tests/tests/verl/067_test_efficient_entropy_backward_kernel_d_weight.py::test_efficient_entropy_backward_kernel_d_weight",
+      "kernels": [
+        "efficient_entropy_backward_kernel_d_weight"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1263"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1263"
+      ],
+      "table_entries": [
+        30
+      ],
+      "cat": "RL-Entropy",
+      "desc": "熵反向 weight 梯度",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\verl\\verl\\workers\\kernel\\linear_cross_entropy\\triton\\lce_cuda.py#L1263"
+      ]
+    },
+    {
+      "case_id": "068",
+      "file": "generalization_tests/tests/verl/068_test_efficient_entropy_backward_kernel_general_d_logits.py",
+      "test_function": "test_efficient_entropy_backward_kernel_general_d_logits",
+      "nodeid": "generalization_tests/tests/verl/068_test_efficient_entropy_backward_kernel_general_d_logits.py::test_efficient_entropy_backward_kernel_general_d_logits",
+      "kernels": [
+        "efficient_entropy_backward_kernel_general_d_logits"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1384"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1384"
+      ],
+      "table_entries": [
+        30
+      ],
+      "cat": "RL-Entropy",
+      "desc": "熵反向 d_logits（通用版）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\verl\\verl\\workers\\kernel\\linear_cross_entropy\\triton\\lce_cuda.py#L1384"
+      ]
+    },
+    {
+      "case_id": "069",
+      "file": "generalization_tests/tests/verl/069_test_efficient_entropy_triton_kernel_epilogue_tp.py",
+      "test_function": "test_efficient_entropy_triton_kernel_epilogue_tp",
+      "nodeid": "generalization_tests/tests/verl/069_test_efficient_entropy_triton_kernel_epilogue_tp.py::test_efficient_entropy_triton_kernel_epilogue_tp",
+      "kernels": [
+        "efficient_entropy_triton_kernel_epilogue_tp"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L496"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L496"
+      ],
+      "table_entries": [
+        30
+      ],
+      "cat": "RL-Entropy",
+      "desc": "熵 epilogue TP 分片版",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\verl\\verl\\workers\\kernel\\linear_cross_entropy\\triton\\lce_cuda.py#L496"
+      ]
+    },
+    {
+      "case_id": "070",
+      "file": "generalization_tests/tests/verl/070_test_efficient_entropy_triton_epilogue_tp_update.py",
+      "test_function": "test_efficient_entropy_triton_epilogue_tp_update",
+      "nodeid": "generalization_tests/tests/verl/070_test_efficient_entropy_triton_epilogue_tp_update.py::test_efficient_entropy_triton_epilogue_tp_update",
+      "kernels": [
+        "efficient_entropy_triton_epilogue_tp_update"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L572"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L572"
+      ],
+      "table_entries": [
+        30
+      ],
+      "cat": "RL-Entropy",
+      "desc": "熵 epilogue TP 更新",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\verl\\verl\\workers\\kernel\\linear_cross_entropy\\triton\\lce_cuda.py#L572"
+      ]
+    }
+  ],
+  "test_function_count": 4,
+  "kernels_covered": 4
+}

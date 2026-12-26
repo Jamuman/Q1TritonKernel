@@ -1,0 +1,1508 @@
+[
+  {
+    "test_function": "generalization_tests/tests/fla/026_test_chunk_oja_fwd_kernel_h_blockdim64.py::test_chunk_oja_fwd_kernel_h_blockdim64",
+    "file": "generalization_tests/tests/fla/026_test_chunk_oja_fwd_kernel_h_blockdim64.py",
+    "kernels": [
+      "chunk_oja_fwd_kernel_h_blockdim64"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L47"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_h.py#L47",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "autotune 缩为 2 个配置(key 不变)；golden 为 fp32 torch 复算同一 chunk 递推；bf16/fp16 输出容差 2e-2，fp32 ht 容差 1e-4。仅生成 + py_compile 自检，未在加速器上实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/027_test_chunk_oja_bwd_kernel_dhu_blockdim64.py::test_chunk_oja_bwd_kernel_dhu_blockdim64",
+    "file": "generalization_tests/tests/fla/027_test_chunk_oja_bwd_kernel_dhu_blockdim64.py",
+    "kernels": [
+      "chunk_oja_bwd_kernel_dhu_blockdim64"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L286"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_h.py#L286",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "autotune 缩为 2 个配置(num_stages>1，测试只用 V<=128，去掉 prune 与 autotune_cache_kwargs)；golden 为 fp32 反向递推；dh/dk2 容差 2e-2，dh0 容差 1e-4。仅生成 + py_compile 自检，未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/028_test_chunk_gsa_bwd_k_kernel_dqkvg.py::test_chunk_gsa_bwd_k_kernel_dqkvg",
+    "file": "generalization_tests/tests/fla/028_test_chunk_gsa_bwd_k_kernel_dqkvg.py",
+    "kernels": [
+      "chunk_gsa_bwd_k_kernel_dqkvg"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L557"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_h.py#L557",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "上游无同文件 Python wrapper，launcher 按指针契约拼装(B=1，BK/BV<=64)；dv/dgv 为按 K 块的部分和；dA 取输入 dtype 以满足 tl.dot 同 dtype；bf16/fp16 输出容差 2e-2，fp32 容差 1e-4。仅生成 + py_compile 自检，未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/029_test_chunk_oja_bwd_kernel_dvwg_h.py::test_chunk_oja_bwd_kernel_dvwg_h",
+    "file": "generalization_tests/tests/fla/029_test_chunk_oja_bwd_kernel_dvwg_h.py",
+    "kernels": [
+      "chunk_oja_bwd_kernel_dvwg_h"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L703"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_h.py#L703",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "gv 必须非空(上游 launcher 约束)；autotune 缩为 2 个配置(key 不变)；dv 为 fp32 容差 1e-4，dw/dgv_last 容差 2e-2。仅生成 + py_compile 自检，未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/030_test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter.py::test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter",
+    "file": "generalization_tests/tests/fla/030_test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter.py",
+    "kernels": [
+      "chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_kkt.py#L98"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_kkt.py#L98",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "fp32 tl.dot 在 NVIDIA 上为 TF32，A 容差 rtol=1e-2/atol=2e-2(较默认放宽并已说明)；autotune 缩为 BK=64/32 两个配置(key 不变)。仅生成 + py_compile 自检，未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/031_test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra.py::test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra",
+    "file": "generalization_tests/tests/fla/031_test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra.py",
+    "kernels": [
+      "chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_kkt.py#L181"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_kkt.py#L181",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "A 为 fp32 且仅含逐元素 fp32 运算，容差 1e-4；全量比较 A(含应保持为 0 的对角/上三角)；autotune 缩为 2 个配置(key 不变)。仅生成 + py_compile 自检，未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/032_test_chunk_scaled_dot_kkt_bwd_kernel_gk.py::test_chunk_scaled_dot_kkt_bwd_kernel_gk",
+    "file": "generalization_tests/tests/fla/032_test_chunk_scaled_dot_kkt_bwd_kernel_gk.py",
+    "kernels": [
+      "chunk_scaled_dot_kkt_bwd_kernel_gk"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_kkt.py#L248"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_kkt.py#L248",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "输出 fp32，含部分 fp32 tl.dot(NVIDIA 上为 TF32)与子块门控差 bf16 舍入，容差 rtol=1e-2/atol=2e-2(较默认放宽并已说明)；dA 构造为 chunk 内严格下三角；autotune 缩为 2 个配置(key 不变)。仅生成 + py_compile 自检，未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/033_test_chunk_oja_fwd_inter.py::test_chunk_oja_fwd_inter",
+    "file": "generalization_tests/tests/fla/033_test_chunk_oja_fwd_inter.py",
+    "kernels": [
+      "chunk_oja_fwd_inter"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L35"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_o.py#L35",
+    "variants": 4,
+    "device": "any",
+    "estimated_seconds": 22,
+    "notes": "autotune 由 72 个配置缩小为 8 个（BK/BV in {32,64}，num_warps in {2,4}，num_stages=2），key 不变。HQ=H（公开接口禁止 GVA）。fp32 容差 1e-3（TF32/reduction），bf16 3e-2，fp16 2e-2。含 varlen。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/034_test_chunk_oja_fwd_intra.py::test_chunk_oja_fwd_intra",
+    "file": "generalization_tests/tests/fla/034_test_chunk_oja_fwd_intra.py",
+    "kernels": [
+      "chunk_oja_fwd_intra"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L120"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_o.py#L120",
+    "variants": 4,
+    "device": "any",
+    "estimated_seconds": 15,
+    "notes": "无 autotune，启动配置沿用上游。输入 A 与 o 的 inter 部分由 torch 按上游 inter kernel 契约构造；kernel 在 o 上原地累加。容差同 033。含 varlen。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/035_test_chunk_oja_bwd_kernel_dA.py::test_chunk_oja_bwd_kernel_dA",
+    "file": "generalization_tests/tests/fla/035_test_chunk_oja_bwd_kernel_dA.py",
+    "kernels": [
+      "chunk_oja_bwd_kernel_dA"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L283"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_o.py#L283",
+    "variants": 4,
+    "device": "any",
+    "estimated_seconds": 18,
+    "notes": "autotune 由 3 个 num_warps 配置缩为 2 个（num_warps in {2,4}），key 不变。输出 [NV,B,T,H,BT] 在 fp32 下对 NV 求和后与 golden 比较。容差同 033。含 varlen。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/036_test_chunk_oja_bwd_kernel_dqk.py::test_chunk_oja_bwd_kernel_dqk",
+    "file": "generalization_tests/tests/fla/036_test_chunk_oja_bwd_kernel_dqk.py",
+    "kernels": [
+      "chunk_oja_bwd_kernel_dqk"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L435"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_o.py#L435",
+    "variants": 4,
+    "device": "any",
+    "estimated_seconds": 22,
+    "notes": "autotune 由 6 个配置缩为 2 个（num_warps in {2,4}，num_stages=2），key 不变。dA 输入按 chunk_oja_bwd_kernel_dA 输出的稀疏结构随机构造；A 在 fp32 下对 NK 求和后比较。容差同 033。含 varlen。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/037_test_chunk_oja_bwd_kernel_dv_o.py::test_chunk_oja_bwd_kernel_dv_o",
+    "file": "generalization_tests/tests/fla/037_test_chunk_oja_bwd_kernel_dv_o.py",
+    "kernels": [
+      "chunk_oja_bwd_kernel_dv_o"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L583"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_o.py#L583",
+    "variants": 4,
+    "device": "any",
+    "estimated_seconds": 15,
+    "notes": "无 autotune，启动配置沿用上游。输出为 fp32，但中间量按 kernel 舍入到输入 dtype，容差按输入精度（同 033）。Aqk 按 chunk 内下三角随机构造，dv 输入为 fp32 随机梯度。含 varlen。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/038_test_chunk_gdn2_fwd_kernel_wy.py::test_chunk_gdn2_fwd_kernel_wy",
+    "file": "generalization_tests/tests/fla/038_test_chunk_gdn2_fwd_kernel_wy.py",
+    "kernels": [
+      "chunk_gdn2_fwd_kernel_wy"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_wy.py#L52"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_fwd_wy.py#L52",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "fla_cache_autotune replaced by one triton.autotune config (same key); exp2 sliced from fla/ops/utils/op.py. Variants: bf16 tail chunk, fp32 full chunk without qg/kg, fp16 varlen K=96. Golden mirrors the dtype rounding of b*k*exp2(gk) before the dot."
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/039_test_chunk_gdn2_fwd_kernel_inter_solve.py::test_chunk_gdn2_fwd_kernel_inter_solve",
+    "file": "generalization_tests/tests/fla/039_test_chunk_gdn2_fwd_kernel_inter_solve.py",
+    "kernels": [
+      "chunk_gdn2_fwd_kernel_inter_solve"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_intra.py#L152"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_fwd_intra.py#L152",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "autotune reduced to one config (BK=64, num_warps=2); SOLVE_TRIL_DOT_PRECISION fixed to 'ieee'. bf16/fp16 only (fp32 tl.dot default precision cannot meet 1e-4); covers partial chunk, USE_SAFE_GATE=True and varlen."
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/040_test_chunk_gdn2_fwd_kernel_intra_sub_chunk.py::test_chunk_gdn2_fwd_kernel_intra_sub_chunk",
+    "file": "generalization_tests/tests/fla/040_test_chunk_gdn2_fwd_kernel_intra_sub_chunk.py",
+    "kernels": [
+      "chunk_gdn2_fwd_kernel_intra_sub_chunk"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_intra.py#L36"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_fwd_intra.py#L36",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "autotune reduced to one config; USE_GATHER=False (pointer path); GATE_SHIFT=2*RCP_LN2. Akkd tolerance 1e-3 because L is an fp32 tl.dot with backend default precision; Aqk bf16 3e-2 / fp16 2e-2."
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/041_test_chunk_gdn2_fwd_kernel_intra_token_parallel.py::test_chunk_gdn2_fwd_kernel_intra_token_parallel",
+    "file": "generalization_tests/tests/fla/041_test_chunk_gdn2_fwd_kernel_intra_token_parallel.py",
+    "kernels": [
+      "chunk_gdn2_fwd_kernel_intra_token_parallel"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_intra.py#L419"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_fwd_intra.py#L419",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "autotune reduced to one config (BH=2, num_warps=2); grid uses cdiv(H, BH). Variants: bf16 H=3 head masking, fp16 K=40, bf16 varlen. Tolerances: Aqk by dtype, Akkd fp32 1e-4."
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/042_test_chunk_gdn2_bwd_kernel_wy_dqkg.py::test_chunk_gdn2_bwd_kernel_wy_dqkg",
+    "file": "generalization_tests/tests/fla/042_test_chunk_gdn2_bwd_kernel_wy_dqkg.py",
+    "kernels": [
+      "chunk_gdn2_bwd_kernel_wy_dqkg"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_bwd_wy.py#L40"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_bwd_wy.py#L40",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "autotune reduced to one config (BK=BV=64, num_warps=4). Chunk-level h/dh are synthetic fp32 states [NC, H, K, V] (or [NC, H, V, K] for STATE_V_FIRST). All outputs use the input-dtype tolerance because the kernel rounds several intermediates to the input dtype; golden mirrors each rounding."
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/043_test_chunk_gdn2_bwd_kernel_intra.py::test_chunk_gdn2_bwd_kernel_intra",
+    "file": "generalization_tests/tests/fla/043_test_chunk_gdn2_bwd_kernel_intra.py",
+    "kernels": [
+      "chunk_gdn2_bwd_kernel_intra"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_bwd_intra.py#L35"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_bwd_intra.py#L35",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "autotune reduced to one config; SAFE_GATE_DOT_PRECISION='ieee'; USE_GATHER=False. db is accumulated like upstream (permute the [NK, B, T, H, BK] partials and add). All outputs use input-dtype tolerance (fp32 tl.dot with default precision)."
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/044_test_fused_recurrent_gdn2_fwd_kernel.py::test_fused_recurrent_gdn2_fwd_kernel",
+    "file": "generalization_tests/tests/fla/044_test_fused_recurrent_gdn2_fwd_kernel.py",
+    "kernels": [
+      "fused_recurrent_gdn2_fwd_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/fused_recurrent.py#L62"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gdn2/fused_recurrent.py#L62",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "No autotune upstream; decorators sliced verbatim. exp/exp2 and softplus_triton sliced from fla/ops/utils. Variants: bf16 grouped-value heads, fp32 varlen with initial state + l2norm + gate + dt_bias, bf16 decode with ssm_state_indices + lower_bound gate + STATE_V_FIRST."
+  },
+  {
+    "test_function": "generalization_tests/tests/liger/071_test__score_centering_kernel.py::test_score_centering_kernel",
+    "file": "generalization_tests/tests/liger/071_test__score_centering_kernel.py",
+    "kernels": [
+      "_score_centering_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/fused_linear_score_centering.py#L93"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/fused_linear_score_centering.py#L93",
+    "variants": 4,
+    "device": "any",
+    "estimated_seconds": 30,
+    "notes": "kernel/_log_mass/DUAL_CLIP 逐行切片；launcher 照搬 fused_linear_score_centering_forward 的启动参数（跳过 lm_head matmul，输入为已物化 logits）；无 autotune。fp32 输出 rtol=atol=1e-4，masked 精确比较；bf16 原地梯度因存储时舍入到 bf16 使用 rtol=2e-2, atol=1e-5。覆盖 无修正/TIS clamp/MIS drop/PPO、SCORE_CENTER 开关、fp32/bf16、V=2~2050、strided X、梯度开关。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/liger/075_test__fused_ce_tvd_forward_kernel.py::test_fused_ce_tvd_forward_kernel",
+    "file": "generalization_tests/tests/liger/075_test__fused_ce_tvd_forward_kernel.py",
+    "kernels": [
+      "_fused_ce_tvd_forward_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/fused_ce_tvd.py#L46"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/fused_ce_tvd.py#L46",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 15,
+    "notes": "Launcher copies upstream fused_ce_tvd_forward; device_context replaced by a minimal backend guard. Variants: fp32 V=300 tail + ignored row, fp16 V=128 row-strided student, bf16 V=77 with ignore_index=-1. Tolerance 1e-4/1e-4 (fp32 outputs)."
+  },
+  {
+    "test_function": "generalization_tests/tests/liger/076_test__fused_ce_tvd_backward_kernel.py::test_fused_ce_tvd_backward_kernel",
+    "file": "generalization_tests/tests/liger/076_test__fused_ce_tvd_backward_kernel.py",
+    "kernels": [
+      "_fused_ce_tvd_backward_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/fused_ce_tvd.py#L152"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/fused_ce_tvd.py#L152",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 15,
+    "notes": "Saved intermediates (ce, lse, lse, sigma) recomputed in pure torch fp32 (target_nll softplus form) instead of running the autograd Function. Tolerance fp32 1e-4, fp16 1e-2/1e-3, bf16 3e-2/5e-3 (gradient stored in input dtype)."
+  },
+  {
+    "test_function": "generalization_tests/tests/liger/077_test__swiglu_kernel_forward.py::test_swiglu_kernel_forward",
+    "file": "generalization_tests/tests/liger/077_test__swiglu_kernel_forward.py",
+    "kernels": [
+      "_swiglu_kernel_forward"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/mlp.py#L81"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/mlp.py#L81",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 25,
+    "notes": "32-config autotune reduced to 2 (key unchanged). Requires triton.tools.tensor_descriptor (TMA): skips when unavailable; path is CUDA-centric and may not compile on NPU. fp32 not covered. Tolerance fp16 1e-2, bf16 5e-3."
+  },
+  {
+    "test_function": "generalization_tests/tests/liger/078_test__swiglu_kernel_forward_inference.py::test_swiglu_kernel_forward_inference",
+    "file": "generalization_tests/tests/liger/078_test__swiglu_kernel_forward_inference.py",
+    "kernels": [
+      "_swiglu_kernel_forward_inference"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/mlp.py#L175"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/mlp.py#L175",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 25,
+    "notes": "32-config autotune reduced to 2 (key unchanged). Requires triton.tools.tensor_descriptor (TMA): skips when unavailable; path is CUDA-centric and may not compile on NPU. fp32 not covered. Tolerance fp16 1e-2, bf16 5e-3."
+  },
+  {
+    "test_function": "generalization_tests/tests/liger/079_test__swiglu_fused_gate_up_forward_kernel.py::test_swiglu_fused_gate_up_forward_kernel",
+    "file": "generalization_tests/tests/liger/079_test__swiglu_fused_gate_up_forward_kernel.py",
+    "kernels": [
+      "_swiglu_fused_gate_up_forward_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/swiglu.py#L325"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/swiglu.py#L325",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "Launcher copies upstream swiglu_fused_gate_up_forward; calculate_settings/silu/is_hip sliced verbatim. Variants: fp16 ffn256, bf16 ffn100 tail, fp32 3-D ffn195 tail. Tolerance fp32 1e-4, fp16 1e-2, bf16 5e-3."
+  },
+  {
+    "test_function": "generalization_tests/tests/liger/080_test__swiglu_fused_gate_up_backward_kernel.py::test_swiglu_fused_gate_up_backward_kernel",
+    "file": "generalization_tests/tests/liger/080_test__swiglu_fused_gate_up_backward_kernel.py",
+    "kernels": [
+      "_swiglu_fused_gate_up_backward_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/swiglu.py#L347"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/swiglu.py#L347",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "Launcher copies upstream swiglu_fused_gate_up_backward; saved y and dc given directly. Variants: fp16 out-of-place, bf16 in-place tail, fp32 3-D in-place tail. Tolerance fp32 1e-4, fp16 1e-2, bf16 5e-3."
+  },
+  {
+    "test_function": "generalization_tests/tests/liger/36_test_rope_ascend.py::test_rope_bnsd_and_bnsd_qk",
+    "file": "generalization_tests/tests/liger/36_test_rope_ascend.py",
+    "kernels": [
+      "_triton_rope_bnsd",
+      "_triton_rope_bnsd_qk"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L233",
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L294"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L233, upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L294",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 22,
+    "notes": "kernel 与上游 _launch_one/_launch_qk_aligned 按行切片；BLOCK_S 由测试显式给出（UB 启发式依赖 liger_kernel 包），get_npu_core_count 用常量 32 代替，仅影响 persistent grid。变体覆盖 USE_FULLROW(fp32)、MASKED 尾部+非 2 幂 head_dim(bf16)、对齐 halves+BACKWARD_PASS(fp16)；qk kernel 不带 mask，仅在 aligned 变体上运行。容差 fp32 1e-4 / fp16 2e-2 / bf16 3e-2。未实跑；首次 JIT（5 个特化）在冷缓存下可能超出估计。"
+  },
+  {
+    "test_function": "generalization_tests/tests/liger/36_test_rope_ascend.py::test_rope_bsnd_and_bsnd_qk",
+    "file": "generalization_tests/tests/liger/36_test_rope_ascend.py",
+    "kernels": [
+      "_triton_rope_bsnd",
+      "_triton_rope_bsnd_qk"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L394",
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L498"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L394, upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L498",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "输入为连续 BSND (B,S,H,D)，通过上游 _launch_bsnd_one/_launch_bsnd_qk 启动。变体覆盖 USE_FLAT(fp32, H 为 2 幂)、MASKED 头循环(bf16, S=50, H=3)、对齐头循环 GQA(Hq=3/Hk=1)+BACKWARD_PASS(fp16)；qk 仅在 aligned 变体上运行。容差同上。未实跑；冷缓存 JIT（5 个特化）可能超出估计。"
+  },
+  {
+    "test_function": "generalization_tests/tests/liger/37_test_rms_norm_ascend.py::test_rms_norm_forward_row_and_tiled",
+    "file": "generalization_tests/tests/liger/37_test_rms_norm_ascend.py",
+    "kernels": [
+      "_rms_norm_forward_row",
+      "_rms_norm_forward_tiled"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L42",
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L190"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L42, upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L190",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "row kernel 用整行 BLOCK（含列尾 mask），tiled kernel 用 32/64 列块两遍扫描；grid 与 BLOCK 显式给出，不走上游 UB 启发式（_fused_tile 依赖 liger_kernel 包）。变体：llama+bf16+权重、gemma(fp16, offset=1.0)、none(fp32, 无权重)；none 模式 kernel 以 X dtype 计算，故只用 fp32。容差放宽说明：fp32 Y 与 RSTD 用 1e-3（行归约顺序不同 + NPU rsqrt 近似），fp16 2e-2、bf16 3e-2。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/liger/37_test_rms_norm_ascend.py::test_rms_norm_forward_fused_2d",
+    "file": "generalization_tests/tests/liger/37_test_rms_norm_ascend.py",
+    "kernels": [
+      "_rms_norm_forward_fused_2d"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L110"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L110",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 18,
+    "notes": "ROWS_PER_BLOCK 2/4/8，grid 取 min(程序数, 行块数)，覆盖单程序内多行块循环与行尾 mask（行数不能被 ROWS_PER_BLOCK 整除）；dtype/casting 与 row_and_tiled 相同的三组。容差放宽说明同上（fp32 1e-3，fp16 2e-2，bf16 3e-2）。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/mojo_opset/pr538_test_select_candidate_blocks.py::test_select_candidate_blocks",
+    "file": "generalization_tests/tests/mojo_opset/pr538_test_select_candidate_blocks.py",
+    "kernels": [
+      "select_candidate_blocks"
+    ],
+    "source_urls": [
+      "https://github.com/XPU-Forces/mojo_opset/pull/538"
+    ],
+    "local_source": "upstream_repos/mojo_opset_prs/pr538_mojo_opset_kernels_npu_a2_triton_candidate_blocks.py#L33",
+    "variants": 4,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "仅取 A2(910B3) 版 _max_with_nan/_block_scores_kernel/_store_candidates_kernel 及 launcher _select_candidate_blocks_impl（按行号切片；A5 文件中的同名 kernel 未放入）。上游 @libentry() 依赖 mojo_opset，已用 drop 删除，不影响计算。4 个变体：fp32 步长 2 的 logits/out 视图 + 尾块 + 空行（STRIDED）；bf16 连续 + row_repeat=2 + topk_blocks>nblocks（PAIR）；fp32 + 非 2 的幂 block_size=3 + 单个 NaN；fp32 + block_size=16 宽行（TILE=128 回退、WIDE_FILL 尾部填充，宽度 4100 为触发该分支的最小合法值）。输出为 int32 块 id，精确比较 rtol=atol=0，未放宽容差；golden 为纯 torch 复算，分数先转成 logits dtype 再 topk（对应上游 scores=logits.new_empty）。kernel 仅用标准 Triton API，无 Ascend 专有扩展；A2 启动阶梯为 910B3 调优；launcher 的 Tensor | None 注解需 Python 3.10+。预计耗时主要是 4 种 constexpr 配置的 JIT。未实跑（本机无加速器，本机亦无 torch，golden 未经本地执行验证）。"
+  },
+  {
+    "test_function": "generalization_tests/tests/mojo_opset/pr550_test_rope_quant_insert.py::test_rope_quant_insert",
+    "file": "generalization_tests/tests/mojo_opset/pr550_test_rope_quant_insert.py",
+    "kernels": [
+      "rope_quant_insert"
+    ],
+    "source_urls": [
+      "https://github.com/XPU-Forces/mojo_opset/pull/550"
+    ],
+    "local_source": "upstream_repos/mojo_opset_prs/pr550_mojo_opset_kernels_npu_a2_triton_rope_quant_insert.py#L18",
+    "variants": 4,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "case 094. Only the a2 kernels are sliced verbatim (a2 file L15-L107: _RPP, _rotated_tail, _insert_plain_tok, _rope_plain_insert and the upstream launcher _rope_quant_insert_impl); the a5 file (pr550_mojo_opset_kernels_npu_a5_triton_rope_quant_insert.py) defines same-named kernels on top of the Ascend-proprietary triton.language.extra.cann extension (insert_slice/extract_slice) and is not included, so only the plain bf16 [pages, block, 512] record is covered (uint8 584/528-byte and float8_e4m3fn records are A5-only and out of scope). a2 kernels use standard Triton only (tl.interleave, tl.pointer_type bitcast), no autotune; on A5 hardware this is not the upstream-selected provider but has no arch-specific ops. Golden is pure torch recomputed from the contract (selection slot >= 0 and (position + 1) % compress_ratio == 0, GPT-J half-rotation of the last 64 dims at the group-start position in fp32, rounded to bf16); untouched slots and the first 448 dims are compared exactly, the bf16 RoPE tail uses rtol = atol = 1e-2 (inside the 3e-2 bf16 default) because fp32 fma contraction on the device may differ from torch by about one bf16 ULP. 4 variants with 2 distinct constexpr configurations (2 JIT compilations). Inputs are built in the test body only; nothing runs at import. Not run locally (no accelerator)."
+  },
+  {
+    "test_function": "generalization_tests/tests/mojo_opset/pr562_test_gmm_swiglu_quant.py::test_gmm_swiglu_quant",
+    "file": "generalization_tests/tests/mojo_opset/pr562_test_gmm_swiglu_quant.py",
+    "kernels": [
+      "gmm_swiglu_quant"
+    ],
+    "source_urls": [
+      "https://github.com/XPU-Forces/mojo_opset/pull/562"
+    ],
+    "local_source": "upstream_repos/mojo_opset_prs/pr562_mojo_opset_kernels_npu_a5_triton_gmm_swiglu_quant.py#L77",
+    "variants": 4,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "该 PR 无 a2 版本，只切 a5 的 _gmm_swiglu_quant_kernel（float8_e4m3fn 为 A5 MX 路径，910b/A2 不支持）；去掉 @libentry() 装饰器（缓存封装，不改数学语义）；kernel 使用 Ascend 专有特性 tl.extra.cann.extension.compile_hint 与 tl.dot_scaled(e4m3+e8m0)，需 triton-ascend；无 autotune；上游 launcher 的 get_num_cores('cube') 属于 mojo_opset，改用假定核数 24，wide_i_band 变体强制 CHUNK_M=8；golden 在 CPU 用 FP32 反量化 GEMM 复算并做同样的 BF16 舍入与 MX 量化；容差：y_scale 逐组精确相等（仅 amax 落在 2 的幂的 2^-7 邻域内允许 ±1 指数步），y 在 scale 相同的组内码字序号差 <=1 LSB（源码语义允许的确定性量化误差），反量化值 rtol=0.25；4 个变体对应 3 种编译配置；未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/mojo_opset/pr571_test_expand_pools_and_append_tail.py::test_expand_pools_and_append_tail",
+    "file": "generalization_tests/tests/mojo_opset/pr571_test_expand_pools_and_append_tail.py",
+    "kernels": [
+      "expand_pools_and_append_tail"
+    ],
+    "source_urls": [
+      "https://github.com/XPU-Forces/mojo_opset/pull/571"
+    ],
+    "local_source": "upstream_repos/mojo_opset_prs/pr571_mojo_opset_kernels_npu_a2_triton_expand_pools_and_append_tail.py#L39",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "Kernels _expand_pools_and_append_tail_kernel / _expand_pools_and_append_tail_1d_kernel and launcher _expand_pools_and_append_tail_impl are sliced verbatim from the PR snapshot npu_a2 Triton file; the npu_a5 file has a same-named _expand_pools_and_append_tail_kernel with a different signature and is not included (a2 only, no duplicate definition). get_num_cores is sliced from the main-branch helper (fb0ff78), caching decorators dropped. The torch.library.custom_op wrapper is omitted; the impl is called directly. No upstream autotune. Ascend-specific: 1D grid from the NPU driver property num_vectorcore, tl.interleave / tl.static_range, tl.range with runtime bounds. Variant 3 uses rows=1024 because the launcher only routes to the 1D kernel at rows >= 1024 (minimum legal size, about 4 MB output). Integer index output: exact comparison (rtol=atol=0), no tolerance relaxed. 3 distinct JIT configurations. Not run locally (no accelerator)."
+  },
+  {
+    "test_function": "generalization_tests/tests/mojo_opset/pr576_test_moe_router_topk.py::test_moe_router_topk",
+    "file": "generalization_tests/tests/mojo_opset/pr576_test_moe_router_topk.py",
+    "kernels": [
+      "moe_router_topk"
+    ],
+    "source_urls": [
+      "https://github.com/XPU-Forces/mojo_opset/pull/576"
+    ],
+    "local_source": "upstream_repos/mojo_opset_prs/pr576_mojo_opset_kernels_npu_a2_triton_moe_router_topk.py#L21",
+    "variants": 4,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "Only the A2 (910B) kernel _moe_router_topk_kernel and its launcher (_rows_per_block, _moe_router_topk_impl) are sliced verbatim; the A5 file has a same-named kernel, so it is not included (one kernel definition in the file). No autotune. libentry and get_num_cores are sliced from the main-branch helper _npu_triton_utils.py (fb0ff78) instead of importing the upstream package; these are Ascend-specific Triton features (triton.runtime.libentry with a no-op fallback, persistent grid sized by the num_vectorcore device property). The torch.library.custom_op wrapper is not copied; the test calls _moe_router_topk_impl directly. Golden: independent torch implementation (fp32 softmax, iterative argmax with first-occurrence ties, fp32 renormalization); indices compared exactly, weights with bf16 rtol=atol=5e-3 and fp16 rtol=atol=1e-3 (fp32 internal math, output error dominated by the final cast). Variants: bf16/int64 with non-pow2 experts (5,100,k10); bf16 row-strided view (33,512,k10); fp16 exact tie groups with top_k == num_experts (7,16,k16); minimum sizes (4,1,k1). The 4 variants use 4 distinct constexpr/dtype configurations, so the first run pays 4 JIT compilations (may exceed 20 s on a cold Triton cache). Not run locally: no accelerator."
+  },
+  {
+    "test_function": "generalization_tests/tests/mojo_opset/pr591_test_kpool_decode_update_and_maybe_write_cache_batched.py::test_kpool_decode_update_and_maybe_write_cache_batched",
+    "file": "generalization_tests/tests/mojo_opset/pr591_test_kpool_decode_update_and_maybe_write_cache_batched.py",
+    "kernels": [
+      "kpool_decode_update_and_maybe_write_cache_batched"
+    ],
+    "source_urls": [
+      "https://github.com/XPU-Forces/mojo_opset/pull/591"
+    ],
+    "local_source": "upstream_repos/mojo_opset_prs/pr591_mojo_opset_kernels_npu_a2_triton_kpool_decode_update_and_maybe_write_cache_batched.py#L20",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "Triton kernel _kpool_decode_update_kernel + launcher _kpool_decode_update_impl sliced verbatim (L20-L152) from the A2 (910B) PR snapshot; the A5 (950) snapshot has an identical same-named kernel, so only the A2 copy is included. libentry import replaced by an in-file try/except (triton.runtime.libentry or no-op). No autotune. Ascend-specific: libentry decorator, tl.range with runtime bound. 3 variants (bf16/int32 completion at last token; fp16/int64 pool_size=3 head_dim=96 strided two pools with page-boundary rows; tiny head_dim=8 ring=pool_size=2 with positions/tail_slot/slot == -1 flags). Pool rows use SKILL 4.4 default tolerances (bf16 3e-2, fp16 2e-2); tail_cache and never-written pool rows are bit-exact. 20s covers 3 JIT compiles. Not executed locally (no accelerator)."
+  },
+  {
+    "test_function": "generalization_tests/tests/mojo_opset/pr606_test_recurrent_gated_delta_rule.py::test_recurrent_gated_delta_rule",
+    "file": "generalization_tests/tests/mojo_opset/pr606_test_recurrent_gated_delta_rule.py",
+    "kernels": [
+      "recurrent_gated_delta_rule"
+    ],
+    "source_urls": [
+      "https://github.com/XPU-Forces/mojo_opset/pull/606"
+    ],
+    "local_source": "upstream_repos/mojo_opset_prs/pr606_mojo_opset_kernels_npu_a2_triton_recurrent_gated_delta_rule_decode.py#L18",
+    "variants": 4,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "只切片 A2 快照的 _recurrent_gated_delta_rule_decode_kernel（L18-L605）；A5 快照含同名 kernel，未纳入。launcher 按上游启动逻辑改写（去掉 torch.library.custom_op 包装），constexpr/grid/merge_heads 分派与上游一致（已与上游逻辑逐项比对）。未使用 Ascend 专有 Triton 特性。4 个变体覆盖 MERGE_HEADS=1/2/3/4、bf16/fp16、MHA/GQA、K 尾块与 K/V 同时尾块、零状态、非连续输入、softplus 阈值分支；MERGE_HEADS=5（需 batch*num_v_heads>=4096）和 64x128 的双 V chunk 路径未覆盖。容差：output fp16 2e-2 / bf16 3e-2，final_state FP32 默认 1e-4；beta 在 b.dtype 下舍入，舍入边界处可能偶发 1 ULP 差异。每个变体各触发一次 JIT，冷缓存下耗时可能接近 20 秒。"
+  },
+  {
+    "test_function": "generalization_tests/tests/sglang/053_test__merge_candidates.py::test_merge_candidates",
+    "file": "generalization_tests/tests/sglang/053_test__merge_candidates.py",
+    "kernels": [
+      "_merge_candidates"
+    ],
+    "source_urls": [
+      "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/attention/minimax_sparse/decode/indexer_cp.py#L257"
+    ],
+    "local_source": "upstream_repos/sglang/python/sglang/kernels/ops/attention/minimax_sparse/decode/indexer_cp.py#L257",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 12,
+    "notes": "Gathered 为 [source, num_heads=WORLD, batch, TOPK] 的 _pack key，按契约用 torch 生成；输出 int32 精确比较。"
+  },
+  {
+    "test_function": "generalization_tests/tests/sglang/054_test__pack.py::test_pack",
+    "file": "generalization_tests/tests/sglang/054_test__pack.py",
+    "kernels": [
+      "_pack"
+    ],
+    "source_urls": [
+      "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/attention/minimax_sparse/decode/indexer_cp.py#L195"
+    ],
+    "local_source": "upstream_repos/sglang/python/sglang/kernels/ops/attention/minimax_sparse/decode/indexer_cp.py#L195",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 10,
+    "notes": "_pack 为 jit helper，测试体内用最小启动壳按 _local_candidates 的实参类型逐元素调用；int64 key 精确比较。"
+  },
+  {
+    "test_function": "generalization_tests/tests/sglang/055_test__rmsnorm_kernel.py::test_rmsnorm_kernel",
+    "file": "generalization_tests/tests/sglang/055_test__rmsnorm_kernel.py",
+    "kernels": [
+      "_rmsnorm_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/diffusion/norm/h3_vae_fused_norm.py#L24"
+    ],
+    "local_source": "upstream_repos/sglang/python/sglang/kernels/ops/diffusion/norm/h3_vae_fused_norm.py#L24",
+    "variants": 4,
+    "device": "any",
+    "estimated_seconds": 15,
+    "notes": "fp32 容差 1e-4（rsqrt ulp 差异），fp16/bf16 输出容差 1e-2/2e-2；覆盖非 2 的幂 D、极小 D 与三种输出 dtype。"
+  },
+  {
+    "test_function": "generalization_tests/tests/sglang/057_test__situ_kernel.py::test_situ_kernel",
+    "file": "generalization_tests/tests/sglang/057_test__situ_kernel.py",
+    "kernels": [
+      "_situ_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/diffusion/activation/situ_softcap_mul_bitexact.py#L100"
+    ],
+    "local_source": "upstream_repos/sglang/python/sglang/kernels/ops/diffusion/activation/situ_softcap_mul_bitexact.py#L100",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 15,
+    "notes": "CUDA 专用（PTX mul.rn.f32 inline asm + libdevice.tanh），无 CUDA 时 pytest.skip；另切片 sglang/kernels/numerics.py 的 mul_rn_f32/round_bf16_to_fp32。输出为 BF16 舍入结果，rtol=1e-2（libdevice 与 torch 的 ulp 差异可能翻转 BF16 边界）。"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/062_test_efficient_entropy_kernel_general_mainloop.py::test_efficient_entropy_kernel_general_mainloop",
+    "file": "generalization_tests/tests/verl/062_test_efficient_entropy_kernel_general_mainloop.py",
+    "kernels": [
+      "efficient_entropy_kernel_general_mainloop"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L193"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L193",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "TOPK=1, USE_TMA=False, 单一 autotune 配置；_logprobs 置零以定义 label 不在 split 内的 token；fp32 rtol=1e-3（tl.dot 可能走 TF32），bf16 rtol=2e-2；未实跑"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/063_test_efficient_entropy_triton_kernel_epilogue.py::test_efficient_entropy_triton_kernel_epilogue",
+    "file": "generalization_tests/tests/verl/063_test_efficient_entropy_triton_kernel_epilogue.py",
+    "kernels": [
+      "efficient_entropy_triton_kernel_epilogue"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L403"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L403",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "按 mainloop 输出契约用 torch 构造逐 split 统计量（split 宽 37），覆盖 num_splits=1/3/64/65 与 reduction none/sum/mean；默认 fp32 容差 1e-4，另与完整 logits 的 Shannon 熵独立校验；未实跑"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/064_test_efficient_entropy_backward_kernel_general_mainloop_MN.py::test_efficient_entropy_backward_kernel_general_mainloop_MN",
+    "file": "generalization_tests/tests/verl/064_test_efficient_entropy_backward_kernel_general_mainloop_MN.py",
+    "kernels": [
+      "efficient_entropy_backward_kernel_general_mainloop_MN"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L889"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L889",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 25,
+    "notes": "autotune 3 个配置缩为首个（key/reset_to_zero 不变），USE_TMA=False，d_hidden/d_weight 为 fp32；forward 中间量用 torch 复算；fp32 rtol=1e-3（TF32）；本地源码实际切片 L853-L905 与 L908-L1163（分配行号 889 已偏移）；未实跑"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/065_test_efficient_entropy_backward_kernel_general_d_logits_split_N.py::test_efficient_entropy_backward_kernel_general_d_logits_split_N",
+    "file": "generalization_tests/tests/verl/065_test_efficient_entropy_backward_kernel_general_d_logits_split_N.py",
+    "kernels": [
+      "efficient_entropy_backward_kernel_general_d_logits_split_N"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1581"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1581",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 25,
+    "notes": "单一 autotune 配置，USE_TMA=False；按上游 _Split_Dlogits_N 循环启动但 split 取 128/256 以覆盖多段与尾段；forward 中间量用 torch 复算；fp32 rtol=1e-3，bf16 rtol=2e-2；本地源码实际切片 L853-L905 与 L1611-L1785；未实跑"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/066_test_efficient_entropy_backward_kernel_d_hidden.py::test_efficient_entropy_backward_kernel_d_hidden",
+    "file": "generalization_tests/tests/verl/066_test_efficient_entropy_backward_kernel_d_hidden.py",
+    "kernels": [
+      "efficient_entropy_backward_kernel_d_hidden"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1136"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1136",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 25,
+    "notes": "单一 autotune 配置；上游无该 kernel 的 Python launcher，按 pid 分解（pid_m / pid_k）自写最小启动逻辑；golden 在 GEMM 前把 d_logits 转成 weight dtype；fp32 rtol=1e-3，bf16 rtol=2e-2；本地源码实际切片 L1166-L1290；未实跑"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/067_test_efficient_entropy_backward_kernel_d_weight.py::test_efficient_entropy_backward_kernel_d_weight",
+    "file": "generalization_tests/tests/verl/067_test_efficient_entropy_backward_kernel_d_weight.py",
+    "kernels": [
+      "efficient_entropy_backward_kernel_d_weight"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1263"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1263",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 30,
+    "notes": "切片 lce_cuda.py 实际行 L1293-L1409（分配 #L1263 仅为锚点）；本 commit 上游 launcher 未调用该 kernel，grid 按签名构造；autotune 单配置不变；bf16/fp16、reduction none/mean/sum、rank 0/1、含尾行尾列；d_logits 舍入到输出 dtype 后与 golden 同步舍入比较，容差 bf16 (2e-2,1e-3) / fp16 (1e-2,5e-4)。未实跑（本机无加速器）。"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/068_test_efficient_entropy_backward_kernel_general_d_logits.py::test_efficient_entropy_backward_kernel_general_d_logits",
+    "file": "generalization_tests/tests/verl/068_test_efficient_entropy_backward_kernel_general_d_logits.py",
+    "kernels": [
+      "efficient_entropy_backward_kernel_general_d_logits"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1384"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1384",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 35,
+    "notes": "切片 L853-L905（_selected_logprob_grad）与 L1413-L1608；固定 USE_TMA=False、BLOCK_SIZE_K=32；softcap 分支依赖 triton.language.extra.cuda.libdevice；覆盖 bias+bias 梯度、softcap、topk 1/3、reduction mean/none/sum、rank 0/1、两个 M 块；d_logits 容差 (1e-2,1e-5)，d_bias (1e-4,1e-5)。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/069_test_efficient_entropy_triton_kernel_epilogue_tp.py::test_efficient_entropy_triton_kernel_epilogue_tp",
+    "file": "generalization_tests/tests/verl/069_test_efficient_entropy_triton_kernel_epilogue_tp.py",
+    "kernels": [
+      "efficient_entropy_triton_kernel_epilogue_tp"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L496"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L496",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "切片 L507-L580；单进程逐 rank 循环 + torch amax/求和模拟 TP all-reduce（world_size 1/2）；num_splits 3/65/1（65 > BLOCK_SIZE_N=64）；maximum 精确比较，accumulate/entropy_b 容差 (1e-4,1e-4)。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/070_test_efficient_entropy_triton_epilogue_tp_update.py::test_efficient_entropy_triton_epilogue_tp_update",
+    "file": "generalization_tests/tests/verl/070_test_efficient_entropy_triton_epilogue_tp_update.py",
+    "kernels": [
+      "efficient_entropy_triton_epilogue_tp_update"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L572"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L572",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "切片 L390-L411（_store_selected_logprobs）与 L583-L627；模拟 TP world_size 1/2；topk 1/3、reduction none/mean/sum；kernel 非幂等（原位归一化 entropy_b，reduction none 时 log p 原位写回 _logprobs），测试先用 clone 输入预热 autotune 缓存再测；容差 (1e-4,1e-4)。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/072_test_efficient_entropy_local_reduce_kernel.py::test_efficient_entropy_local_reduce_kernel",
+    "file": "generalization_tests/tests/verl/072_test_efficient_entropy_local_reduce_kernel.py",
+    "kernels": [
+      "efficient_entropy_local_reduce_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L293"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L293",
+    "variants": 4,
+    "device": "any",
+    "estimated_seconds": 15,
+    "notes": "kernel 逐行切片；launcher 照搬上游 epi_grid 启动（BLOCK_SIZE_M=32, BLOCK_SIZE_N=64）。kernel 仅用通用 tl 算子（无 tl.dot / triton-ascend 专有参数），故 device=any：NPU 上 grid 取自 torch.npu vector_core_num，CUDA 上取 SM 数。覆盖 num_splits=1/3/20/130、num_tokens=4~70、列 strided 输入、单 program 多 tile。fp32 rtol=atol=1e-4，rank_max 精确比较。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/073_test_efficient_entropy_tp_prepare_reduce_kernel.py::test_efficient_entropy_tp_prepare_reduce_kernel",
+    "file": "generalization_tests/tests/verl/073_test_efficient_entropy_tp_prepare_reduce_kernel.py",
+    "kernels": [
+      "efficient_entropy_tp_prepare_reduce_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L502"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L502",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 15,
+    "notes": "kernel 逐行切片；launcher 照搬上游 prep_grid 启动（BLOCK_SIZE_M=64, BLOCK_SIZE_Q=64）。kernel 仅用通用 tl 算子，故 device=any（NPU grid 取 vector_core_num，CUDA 取 SM 数）。覆盖 topk=1/5/70（多个 BLOCK_SIZE_Q 迭代）、target_logits 按 8 对齐的 padded 宽度、num_tokens=1/3/70、g_max 严格大于/等于 l_max、行 strided 输出。两个缩放统计量 rtol=atol=1e-4，拷贝的 target logits 精确比较。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/074_test_efficient_entropy_tp_finalize_kernel.py::test_efficient_entropy_tp_finalize_kernel",
+    "file": "generalization_tests/tests/verl/074_test_efficient_entropy_tp_finalize_kernel.py",
+    "kernels": [
+      "efficient_entropy_tp_finalize_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L547"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L547",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 15,
+    "notes": "kernel 逐行切片；launcher 照搬上游 prep_grid 启动（BLOCK_SIZE_M=64, BLOCK_SIZE_Q=64）。kernel 仅用通用 tl 算子，故 device=any（NPU grid 取 vector_core_num，CUDA 取 SM 数）。覆盖 topk=1/5/70、num_tokens=1/3/70、行 strided 输入、单 program 多 tile。entropy/entropy_b/logprobs rtol=atol=1e-4，accumulate 精确比较。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/001_test__qsa_mqa_paged_uniform_kernel.py::test_qsa_mqa_paged_uniform_kernel",
+    "file": "generalization_tests/tests/vllm/001_test__qsa_mqa_paged_uniform_kernel.py",
+    "kernels": [
+      "_qsa_mqa_paged_uniform_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L20"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L20",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 23,
+    "notes": "切片 qsa_indexer.py L17 常量 + L20-L114；launch_pdl=False、num_warps=2、STAGES=2；bf16/fp16 输入、fp32 输出，rtol/atol=1e-3（仅累加顺序差异）；未写入位置用哨兵值校验 store mask；tl.dot 的 N 维在所有变体中 >=16；fp8 cache 未覆盖；未实跑"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/002_test__qsa_mqa_paged_prefill_kernel.py::test_qsa_mqa_paged_prefill_kernel",
+    "file": "generalization_tests/tests/vllm/002_test__qsa_mqa_paged_prefill_kernel.py",
+    "kernels": [
+      "_qsa_mqa_paged_prefill_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L112"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L117",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 23,
+    "notes": "分配锚点 L112 位于上一个 kernel 内部，克隆 commit 上本 kernel 装饰器实际起始于 L117，切片 L117-L232；启动参数取上游非 SM100 安全默认 TILE_R=32/STAGES=2/num_warps=8/BLOCK_N=64/K_TILES=16；bf16/fp16，rtol/atol=1e-3；覆盖空 request、query_offset 分块、qsl 基址非 0、strided 输入；fp8 与 SM100 专用 TILE_R=64 配置未覆盖；未实跑"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/003_test__expand_qsa_indices_kernel.py::test_expand_qsa_indices_kernel",
+    "file": "generalization_tests/tests/vllm/003_test__expand_qsa_indices_kernel.py",
+    "kernels": [
+      "_expand_qsa_indices_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L223"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_nvfp4.py#L381",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 12,
+    "notes": "分配的源码位置 qsa_indexer.py#L223 在克隆 commit 上不包含 _expand_qsa_indices_kernel；kernel 实际定义于 nvidia/ops/qsa_nvfp4.py L381-L419，并切片其依赖的同仓 helper（qsa_selection_count/qsa_selected_tokens/qsa_selection_width，qsa_indexer.py L235-L286）；source_urls 沿用分配值；launch_pdl=False、num_warps=4、COLUMN_BLOCK=256；int32 索引输出精确比较；变体 1 含一行在展开位置放置 -1 的防御性边界；未实跑"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/004_test__build_qsa_metadata_kernel.py::test_build_qsa_metadata_kernel",
+    "file": "generalization_tests/tests/vllm/004_test__build_qsa_metadata_kernel.py",
+    "kernels": [
+      "_build_qsa_metadata_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/common/qsa_indexer.py#L210"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/qwen4_exp/common/qsa_indexer.py#L208",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 22,
+    "notes": "分配锚点 L210 位于装饰器内，装饰器实际起始于 L208，切片 L208-L398；launch_pdl=False、num_warps=4、TOKEN_BLOCK_SIZE=128、WORK_BLOCK_SIZE=256；launcher 仅保留最小启动逻辑（以 tensor 参数替代 vllm 的 CommonAttentionMetadata）；整数元数据输出精确比较；覆盖环形缓冲分支与压缩缓存分支（含 k_work_metadata）；未实跑"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/005_test__qsa_sparse_paged_gqa_splitk_kernel.py::test_qsa_sparse_paged_gqa_splitk_kernel",
+    "file": "generalization_tests/tests/vllm/005_test__qsa_sparse_paged_gqa_splitk_kernel.py",
+    "kernels": [
+      "_qsa_sparse_paged_gqa_splitk_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa.py#L75"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa.py#L75",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 22,
+    "notes": "kernel 实际位于 qsa.py L92-L304；文件内同时照搬 _maybe_dequant、qsa_selected_tokens/qsa_selection_count（qsa_indexer.py）及 split-K merge helper _qsa_merge_splitk_kernel。按 case 显式传入合法 (BLOCK_N=16, num_splits<=num_tiles, num_warps=4) 以替代 _select_config 自动选择，launch_pdl=False，数学语义不变。变体覆盖 bf16 单 split tail/padding、bf16 多 split 非 pow2 group_size=24 + head_dim=64、fp8-e4m3 scaled 多 kv_head（sm<89 skip）。输出 bf16，容差 rtol=atol=2e-2（golden 复现 fp32 softmax 与 P 低精度舍入）。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/006_test__qsa_sparse_paged_decode_kernel.py::test_qsa_sparse_paged_decode_kernel",
+    "file": "generalization_tests/tests/vllm/006_test__qsa_sparse_paged_decode_kernel.py",
+    "kernels": [
+      "_qsa_sparse_paged_decode_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py#L124"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py#L124",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 26,
+    "notes": "kernel 实际位于 qsa_fp8.py L150-L380；文件内同时照搬 _e4m3_pairs_to_fp16、qsa_selected_tokens/qsa_selection_count（qsa_indexer.py）及 split-K merge helper _qsa_merge_splitk_kernel（qsa.py）。按 case 显式传入合法 (BLOCK_N, num_splits, num_warps, num_stages, fused_slots) 替代 _select_decode_config；non-fused 模式 slots 由 PyTorch 按 slot pass 语义在 host 构造（slot pass 由 007 覆盖）。依赖 PTX cvt.rn.f16x2.e4m3x2，sm<89 或 torch 无 float8_e4m3fn 时 skip。变体覆盖 fused 单 pass（k_scale/v_scale 非 1）、外部 slots + split-K（非 pow2 group_size=24, num_tiles=2）、fused + head_dim=64 多 kv_head + padding 行。输出 bf16，容差 rtol=atol=2e-2。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/007_test__qsa_physical_slots_kernel.py::test_qsa_physical_slots_kernel",
+    "file": "generalization_tests/tests/vllm/007_test__qsa_physical_slots_kernel.py",
+    "kernels": [
+      "_qsa_physical_slots_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py#L29"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py#L29",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 12,
+    "notes": "kernel 实际位于 qsa_fp8.py L43-L107；文件内同时照搬 qsa_selected_tokens（qsa_indexer.py）。BLOCK 按变体取 8/32/64 以在极小 shape 上覆盖多 column-block program（上游固定 1024，仅 tiling 变化不改变语义），launch_pdl=False。变体覆盖 tail/padding 列、position=-1 行、无效物理页 -1、越界 logical_page/block id、非 pow2 PAGE_SIZE=5。输出 int32 slot 元数据，golden 逐列精确计算，rtol=atol=0 精确比较。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/008_test__indexer_k_norm_quant_insert_kernel.py::test_indexer_k_norm_quant_insert_kernel",
+    "file": "generalization_tests/tests/vllm/008_test__indexer_k_norm_quant_insert_kernel.py",
+    "kernels": [
+      "_indexer_k_norm_quant_insert_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L83"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L83",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "indexer key 的 LayerNorm + UE8M0 per-token FP8(e4m3fn) 量化 + cache 插入，第二 program 把 topk 行填 -1。覆盖 HEAD_DIM 64/128、非 2 的幂 topk（TOPK_BLOCK 尾部 mask）、k dtype bf16/fp16、负 slot、slot_mapping 短于 num_tokens、k padding 行、topk buffer 多余行不被改写、strided page-view cache。本地 launcher 固定 MX_SCALE=False（fp32 scale cache 布局）；FP8 字节按反量化比较并允许 1 个 fp8 ULP（rtol=0.14，atol=scale*2^-9），scale 为 2 的幂精确比较。仅 CUDA。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/009_test__indexer_q_quant_fold_weights_kernel.py::test_indexer_q_quant_fold_weights_kernel",
+    "file": "generalization_tests/tests/vllm/009_test__indexer_q_quant_fold_weights_kernel.py",
+    "kernels": [
+      "_indexer_q_quant_fold_weights_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L179"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L179",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "index_q [T, H, D] 的 per-head UE8M0 FP8(e4m3fn) 量化，scale = 2^ceil(log2(max(amax, 1e-10) / 448))，并把 scale 与 weight_scale 折进权重。覆盖 padded_num_heads > H 与 H == P、H 非 2 的幂、head_dim 64/128、dtype bf16/fp16/fp32、strided q、极小幅值触发 AMAX_FLOOR。FP8 按反量化比较并允许 1 个 fp8 ULP（rtol=0.14，atol=scale*2^-9）；权重 rtol=1e-4 + 相对 atol。仅 CUDA。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/010_test__dsa_fused_prologue_kernel.py::test_dsa_fused_prologue_kernel",
+    "file": "generalization_tests/tests/vllm/010_test__dsa_fused_prologue_kernel.py",
+    "kernels": [
+      "_dsa_fused_prologue_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L265"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L265",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 24,
+    "notes": "grid=(num_tokens, 4)：index key 的 LayerNorm + FP8 插入、kv_a RMSNorm + fp8_ds_mla 插入（fp8 值 + 每 128 宽 tile 的 fp32 scale + bf16 k_pe）、q_a RMSNorm、topk 行填 -1。覆盖非 2 的幂 Q_DIM（Q_BLOCK 尾部 mask）、KV_DIM 128/256（NUM_TILES 1/2）、ROPE_DIM 32/64、INDEX_DIM 64/128、topk 7/16/3、bf16/fp32 激活与权重、负 slot、slot_mapping 短于 num_tokens、strided page-view mla_cache。本地 launcher 固定 USE_PDL=False 与 MX_SCALE=False；RMSNorm 输出用 dtype 容差（bf16 2e-2，fp32 1e-4），FP8 允许 1 个 fp8 ULP（rtol=0.14，atol=scale*2^-9），scale 与 bf16 k_pe 精确比较，未写入字节保持哨兵值。kernel 使用 tl.extra.cuda（USE_PDL 分支，测试中关闭）。仅 CUDA。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/011_test__mxfp4_k_norm_quant_insert_kernel.py::test_mxfp4_k_norm_quant_insert_kernel",
+    "file": "generalization_tests/tests/vllm/011_test__mxfp4_k_norm_quant_insert_kernel.py",
+    "kernels": [
+      "_mxfp4_k_norm_quant_insert_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L118"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L118",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "indexer key 的 LayerNorm + MXFP4（32 宽 block 的 ue8m0 scale + E2M1 RTNE 饱和量化，两值打包 1 字节）cache 插入，第二 program 把 topk 行填 -1。覆盖 HEAD_DIM 64/128（2/4 个 scale block）、k dtype bf16/fp16/fp32、非 2 的幂 topk、负 slot、slot_mapping 短于 num_tokens、k padding 行、topk buffer 多余行不被改写、strided page-view cache。打包 E2M1 nibble 允许相邻 1 个 code，ue8m0/topk 精确比较，未写入字节保持哨兵值。MXFP4_BLOCK_SIZE=32 与 indexer_cache_entry_bytes 本地内联；kernel 含 PTX cvt.rn.satfinite.e2m1x2.f32 inline asm，仅 CUDA。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/012_test__mxfp4_q_quant_kernel.py::test_mxfp4_q_quant_kernel",
+    "file": "generalization_tests/tests/vllm/012_test__mxfp4_q_quant_kernel.py",
+    "kernels": [
+      "_mxfp4_q_quant_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L211"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L211",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "index_q [T, H, D]（head_dim == 128）的 MXFP4 量化（ue8m0 打包进 q_scale int32）并把 index_weights 乘 weight_scale。覆盖 P > H 与 P == H、H 非 2 的幂（EVEN_HEADS=False 的 mask 分支）、小 token 数（hb=2）与 T=128（H=6 触发 mask）、bf16/fp16 输入、strided q、不同 weight_scale。打包 nibble 与 ue8m0 预期逐位一致（比较仍允许相邻 1 个 E2M1 code 与 ±0），weights rtol=1e-4 + 相对 atol，padded heads 精确为 0。kernel 含 PTX cvt.rn.satfinite.e2m1x2.f32 inline asm，仅 CUDA。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/013_test__mxfp4_fused_prologue_kernel.py::test_mxfp4_fused_prologue_kernel",
+    "file": "generalization_tests/tests/vllm/013_test__mxfp4_fused_prologue_kernel.py",
+    "kernels": [
+      "_mxfp4_fused_prologue_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L317"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L317",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 24,
+    "notes": "grid=(num_tokens, 4)：program 0 为 indexer key 的 LayerNorm + MXFP4 cache 插入，program 1-3 调用上游 _dsa_fused_prologue_kernel（kv/q RMSNorm、fp8_ds_mla 插入、topk 行填 -1；其 FP8 index 插入因 num_index_slots=0 不执行）。照搬 dsa_indexer_mxfp4.py 的 _mxfp4_k_insert/_mxfp4_quant/_fp32x2_to_fp4x2 与 dsa_indexer.py 的 _dsa_fused_prologue_kernel/_index_k_insert/_ue8m0_scale/_fill_topk/_rms_norm_row（及仅 MX_SCALE=True 才引用的 pack_ue8m0_x4）。覆盖非 2 的幂 Q_DIM、INDEX_DIM 64/128、KV_DIM 128/256、ROPE_DIM 32/64、topk 7/16/3 与 topk buffer 多余行、bf16/fp32 激活与权重、index_k bf16/fp32/fp16、负 slot、slot_mapping 短于 num_tokens、strided page-view 的 mla_cache 与 index_cache。本地 launcher 固定 USE_PDL=False、_USE_FNUZ=False、FP8_MAX=448，MXFP4_BLOCK_SIZE=32 与 indexer_cache_entry_bytes 本地内联；RMSNorm 输出用 dtype 容差（bf16 2e-2，fp32 1e-4），mla fp8 值反量化比较允许 1 个 fp8 ULP（rtol=0.14，atol=scale*2^-9），MXFP4 nibble 允许相邻 1 个 E2M1 code，ue8m0/topk/tile scale/bf16 k_pe 精确比较，未写入字节保持哨兵值。kernel 含 PTX cvt.rn.satfinite.e2m1x2.f32 inline asm，仅 CUDA。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/014_test__markov_step_kernel.py::test_markov_step_kernel",
+    "file": "generalization_tests/tests/vllm/014_test__markov_step_kernel.py",
+    "kernels": [
+      "_markov_step_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/specialized_decode/drafter/markov.py#L125"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/specialized_decode/drafter/markov.py#L125",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 25,
+    "notes": "照搬 _markov_step_kernel 及同文件 helper (_add_rn/_gumbel_key/murmur3_*/spec_step_seed/draft_logits_row) 与 _markov_select_kernel；VB 从 256 缩到 64/128 适配小词表，其余启动参数与 FusedMarkov.run 一致。覆盖 STEP=0/1、vocab=96 尾部、RANK=16/32/64、bf16/fp32 base、temp=0 与非 0、NOISE=True 预计算噪声、row_mapping 分片 cache（含 -1）、USE_FP64、行 mask。golden 用 torch 复现 murmur3/Gumbel/FP32 dot；tl.dot 求和顺序差异 -> bf16 容差 rtol=2e-2/atol=3e-2(cache)、1e-1(out_max)，fp32 1e-4/1e-3；选中 token 用 golden key 距最大值容差内判定（bf16 0.1/fp32 1e-3）。kernel 含 PTX add.rn.f32，仅 CUDA。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/015_test__markov_shard_step_kernel.py::test_markov_shard_step_kernel",
+    "file": "generalization_tests/tests/vllm/015_test__markov_shard_step_kernel.py",
+    "kernels": [
+      "_markov_shard_step_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/specialized_decode/drafter/markov.py#L585"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/specialized_decode/drafter/markov.py#L585",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 25,
+    "notes": "照搬 _markov_shard_step_kernel 及同文件 helper (_add_rn/_gumbel_key/murmur3_*/spec_step_seed)；单 rank 启动，VB 缩到 64/128，其余参数与 ShardedMarkov.run 单步一致。覆盖 STEP=0/1、voff 偏移、vs 尾部、VB=128 多 tile、RANK=16/32、bf16/fp32 base、temp=0 与非 0、无效请求行(idx=-1)、NOISE=True 预计算噪声(全局 token id hash)。未包含跨 rank 的 local/global select 与 cache scatter 阶段。容差同 014（bf16 2e-2/3e-2、out_max 1e-1；fp32 1e-4/1e-3）。kernel 含 PTX add.rn.f32，仅 CUDA。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/016_test__kda_recoverssm_verify_kernel.py::test_kda_recoverssm_verify_kernel",
+    "file": "generalization_tests/tests/vllm/016_test__kda_recoverssm_verify_kernel.py",
+    "kernels": [
+      "_kda_recoverssm_verify_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/recoverssm.py#L64"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/recoverssm.py#L64",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "照搬 _kda_gate/_kda_recurrent_step/_kda_recoverssm_verify_kernel；launcher 提取 kda_recoverssm_verify 的启动逻辑（grid/BK/BV/num_warps/num_stages 不变），用显式 cache 张量替代 KDARecoverSSMRecords dataclass。覆盖 fp32/bf16、K=16/32/48/64、V=32/40/64/96、H=1/2/3、batch 1-3、spec_query_len 1-4、query_len 短于窗口与为 0、null_block(0)、USE_LOWER_BOUND True/False。golden fp32 递推；tl.rsqrt/exp/log 与 torch 的 ulp 差异 -> out/corr rtol=atol=1e-4（bf16 输出 out 用 2e-2），kg cache 逐位相等。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/017_test__quantize_query_kernel.py::test_quantize_query_kernel",
+    "file": "generalization_tests/tests/vllm/017_test__quantize_query_kernel.py",
+    "kernels": [
+      "_quantize_query_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L130"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L130",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "逐行切片 kernel+helper+_rope_arguments；tldevice=triton.language.extra.libdevice。scale 经权重精确验证；FP8 编码>=99% 逐位相等，其余 1 LSB 容差(libdevice 与 torch ulp 差异)。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/018_test__pool_quantize_write_kernel.py::test_pool_quantize_write_kernel",
+    "file": "generalization_tests/tests/vllm/018_test__pool_quantize_write_kernel.py",
+    "kernels": [
+      "_pool_quantize_write_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L199"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L199",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 25,
+    "notes": "逐行切片 kernel+helper+_rope_arguments；scale 字节与非写入区域精确比较，FP8 编码>=99% 逐位相等，其余 1 LSB 容差(libdevice 与 torch ulp 差异)。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/019_test__expand_groups_kernel.py::test_expand_groups_kernel",
+    "file": "generalization_tests/tests/vllm/019_test__expand_groups_kernel.py",
+    "kernels": [
+      "_expand_groups_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L427"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L427",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "候选 group 索引按上游 [rows,count] int32/32 字节行距布局直接构造(不依赖 SparseIndexerTopk)；输出精确比较。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/020_test__group_prefix.py::test_group_prefix",
+    "file": "generalization_tests/tests/vllm/020_test__group_prefix.py",
+    "kernels": [
+      "_group_prefix"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L13"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L13",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 12,
+    "notes": "int32 前缀和输出精确比较。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/021_test__gather_groups.py::test_gather_groups",
+    "file": "generalization_tests/tests/vllm/021_test__gather_groups.py",
+    "kernels": [
+      "_gather_groups"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L25"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L25",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 18,
+    "notes": "prefix(Ends) 由 torch 按同一公式计算；含 bf16 Keys 变体(假设 kernel 支持，经隐式类型提升)。精确比较。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/022_test__query_metadata.py::test_query_metadata",
+    "file": "generalization_tests/tests/vllm/022_test__query_metadata.py",
+    "kernels": [
+      "_query_metadata"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L118"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L118",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "元数据与 token_table 精确比较。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/023_test__write_tails.py::test_write_tails",
+    "file": "generalization_tests/tests/vllm/023_test__write_tails.py",
+    "kernels": [
+      "_write_tails"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L169"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L169",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "纯拷贝输出精确比较。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/024_test__fused_indexer_q_rope_quant_kernel.py::test_fused_indexer_q_rope_quant_kernel",
+    "file": "generalization_tests/tests/vllm/024_test__fused_indexer_q_rope_quant_kernel.py",
+    "kernels": [
+      "_fused_indexer_q_rope_quant_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4/nvidia/indexer_fusion.py#L18"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/hy_v4/nvidia/indexer_fusion.py#L18",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "照搬 _fused_indexer_q_rope_quant_kernel 与 fused_indexer_q_rope_quant 启动参数（num_warps=1, enable_fp_fusion=False）；fp8 dtype 固定为 CUDA 的 torch.float8_e4m3fn，fp8_min/max 取 finfo。覆盖 is_neox True/False、tokens 1/3/5/7、heads 1/2/3/4、positions 含 0/max_pos-1/重复、不同 softmax_scale/head_scale、不同 q 幅度（不同 q_scale 指数）。weights_out rtol=1e-4/atol=1e-6 精确校验 q_scale；q_fp8 反量化比较 rtol=0.13（e4m3fn 3 位尾数 1 ulp=2^-3）、atol=2^-9*scale。仅 CUDA（源码断言 is_cuda）。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/025_test__k_norm_rope.py::test_k_norm_rope",
+    "file": "generalization_tests/tests/vllm/025_test__k_norm_rope.py",
+    "kernels": [
+      "_k_norm_rope"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4/nvidia/indexer_fusion.py#L168"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/hy_v4/nvidia/indexer_fusion.py#L168",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "照搬 _k_norm_rope 与 fused_indexer_k_norm_rope 启动参数（grid cdiv(M,4), enable_fp_fusion=False），LayerNorm 模块改为直接传 weight/bias/eps 张量。覆盖 NEOX True/False、tokens 1/5/7/8（含尾块与整块）、positions 含 0/max_pos-1/重复、eps 1e-6/1e-5、恒等与随机 weight/bias、k dtype bf16 与 fp16。内部 fp32 计算经一次舍入输出 -> bf16 rtol=atol=2e-2、fp16 1e-2。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/045_test__direct_scores.py::test_direct_scores",
+    "file": "generalization_tests/tests/vllm/045_test__direct_scores.py",
+    "kernels": [
+      "_direct_scores"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_indexer_scores.py#L13"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/step5/common/ops/sparse_indexer_scores.py#L13",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "需 SM89+（FP8 tl.dot），否则 pytest.skip；launcher 照搬 decode_summary_scores（不构造上游 DecodeIndexerMetadata，直接返回元数据张量）；仅比较 live 前缀 fp32 rtol/atol 1e-4，active/positions/current/lengths/topk_lengths 精确比较。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/046_test__paged_scores_sm90.py::test_paged_scores_sm90",
+    "file": "generalization_tests/tests/vllm/046_test__paged_scores_sm90.py",
+    "kernels": [
+      "_paged_scores_sm90"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_indexer_scores.py#L195"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/step5/common/ops/sparse_indexer_scores.py#L195",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "需 SM90+（FP8 tl.dot 的 SM90 路径），否则 pytest.skip；launcher 照搬 paged_mqa_logits_sm90；kv_fused 按上游契约打包为 [pages, page_size, 1, 260] uint8（fp8 key + fp32 scale）；-inf 掩码精确比较，有限位 fp32 rtol/atol 1e-4。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/047_test__stable_topk_regions.py::test_stable_topk_regions",
+    "file": "generalization_tests/tests/vllm/047_test__stable_topk_regions.py",
+    "kernels": [
+      "_stable_topk_regions"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_indexer.py#L493"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/step5/common/ops/sparse_indexer.py#L493",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "连带切片 _all_region_ids / _emit_prefill_pages（后者仅 PREFILL 分支可达，未覆盖）；上游 select_regions 依赖 indexer top-k 后端，测试用 torch.topk 自行生成 top-k 索引（-1 填充）并按 per_row 参数启动（BLOCK_SCAN=1024）；覆盖 SORT/非 SORT/history_only；int64 输出精确比较。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/048_test__sparse_decode_split.py::test_sparse_decode_split",
+    "file": "generalization_tests/tests/vllm/048_test__sparse_decode_split.py",
+    "kernels": [
+      "_sparse_decode_split"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_decode_attention.py#L24"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/step5/common/ops/sparse_decode_attention.py#L24",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 25,
+    "notes": "切片 _sparse_decode_split / _sparse_decode_combine / _gate，launcher 照搬 sparse_decode_attention 并关闭 PDL（USE_PDL=False，不传 launch_pdl）；覆盖 split 1/2/3/4、FP8/BF16 KV、门控、非活动行、MTP query_len、丢弃 region；容差：BF16 路径 3e-2、FP8 路径（FP16 概率）2e-2、FP32 输出 1e-2（FP8 输入与 split 合并的累加顺序差异），每 split 的 LSE rtol/atol 1e-4，-inf 位置精确。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/049_test__update_decode.py::test_update_decode",
+    "file": "generalization_tests/tests/vllm/049_test__update_decode.py",
+    "kernels": [
+      "_update_decode"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/summary_update.py#L104"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/step5/common/ops/summary_update.py#L104",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "连带切片 _maximum/_accumulate/_store_summary/_replay_ring/_update_decode_values，launcher 照搬 update_decode；环形缓存 bf16 字节精确比较；FP8 摘要反量化后 rtol 0.13 / atol 2e-3（1 个 e4m3 ulp），且至少 99% 字节与 golden 位一致（只容忍 FP32 exp/求和顺序导致的罕见 1 ulp 翻转）。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/050_test__update_verify.py::test_update_verify",
+    "file": "generalization_tests/tests/vllm/050_test__update_verify.py",
+    "kernels": [
+      "_update_verify"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/summary_update.py#L163"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/step5/common/ops/summary_update.py#L163",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "连带切片 _maximum/_accumulate/_store_summary/_replay_ring，launcher 照搬 update_verify；覆盖多请求、空请求、环形回绕、fp16 且 dim stride=2；环形缓存字节精确比较；FP8 摘要反量化后 rtol 0.13 / atol 2e-3（1 个 e4m3 ulp），且至少 99% 字节与 golden 位一致。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/051_test__update_prefill.py::test_update_prefill",
+    "file": "generalization_tests/tests/vllm/051_test__update_prefill.py",
+    "kernels": [
+      "_update_prefill"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/summary_update.py#L286"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/step5/common/ops/summary_update.py#L286",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "连带切片摘要 helper、_build_prefill_groups 及其 launcher build_prefill_groups、_update_prefill、_write_ring；launcher 照搬 update_prefill；覆盖请求边界、整 region、部分闭合 + fp16 stride；metadata 与环形缓存精确比较；FP8 摘要反量化后 rtol 0.13 / atol 2e-3（1 个 e4m3 ulp），且至少 99% 字节与 golden 位一致。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/052_test__joint_prepare.py::test_joint_prepare",
+    "file": "generalization_tests/tests/vllm/052_test__joint_prepare.py",
+    "kernels": [
+      "_joint_prepare"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/nvidia/ops/qkv_indexer_norm_rope.py#L136"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/step5/nvidia/ops/qkv_indexer_norm_rope.py#L136",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 30,
+    "notes": "切片 _prepare_main/_joint_prepare 及 _indexer_norm_rope 与摘要 helper；launcher 照搬 qkv_indexer_norm_rope，用 dict 代替上游 main_inputs/decode_cache/decode_ring 对象；覆盖 zero-centered RMSNorm、NATIVE_ROPE、FP8 query、BF16/FP8 KVCache、可选 CSA 摘要更新；权重 rtol/atol 1e-6，BF16 输出 1e-2，FP8 输出反量化后 rtol 0.13 / atol 2e-3 且至少 99% 元素位一致；CSA 环形缓存精确比较。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/056_test__silu_mul_kernel.py::test_silu_mul_kernel",
+    "file": "generalization_tests/tests/vllm/056_test__silu_mul_kernel.py",
+    "kernels": [
+      "_silu_mul_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/beam/nvidia/activation.py#L11"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/beam/nvidia/activation.py#L11",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 12,
+    "notes": "kernel 与 launcher beam_silu_mul 逐行照搬，仅把 vllm.triton_utils.tldevice 替换为 triton.language.extra.libdevice 并改为 CUDA-only 设备选择。变体覆盖 fp32 非 pow2 width=15 单 program+tail、fp16 width=513 多 program（1026 输出，2 元素尾）、bf16 width=1024 恰好整块边界。容差 fp32 1e-4、fp16 1e-3、bf16 1e-2（fp32 计算仅最后按输入 dtype 舍入）。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/058_test__suffix_local_scan_kernel.py::test_suffix_local_scan_kernel",
+    "file": "generalization_tests/tests/vllm/058_test__suffix_local_scan_kernel.py",
+    "kernels": [
+      "_suffix_local_scan_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L74"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L74",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "用较小的 max_model_len(48/64/128) 与 BLOCK(16/32/64) 控制规模；int64 打包分数精确比较。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/059_test__suffix_finalize_kernel.py::test_suffix_finalize_kernel",
+    "file": "generalization_tests/tests/vllm/059_test__suffix_finalize_kernel.py",
+    "kernels": [
+      "_suffix_finalize_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L255"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L255",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 30,
+    "notes": "一并切片 _corpus_draft/_len_bucket/_bucket 与常量；scratch 按扫描契约构造，语料哈希表按 ingest 语义构造；golden 为纯 Python 复算；整数输出精确比较，conf rtol=1e-5。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/060_test__suffix_observe_kernel.py::test_suffix_observe_kernel",
+    "file": "generalization_tests/tests/vllm/060_test__suffix_observe_kernel.py",
+    "kernels": [
+      "_suffix_observe_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L358"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L358",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 12,
+    "notes": "grid=(B,)、num_warps=1 与上游一致；int64 统计累加与 last_bucket 精确比较。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/061_test__suffix_ingest_kernel.py::test_suffix_ingest_kernel",
+    "file": "generalization_tests/tests/vllm/061_test__suffix_ingest_kernel.py",
+    "kernels": [
+      "_suffix_ingest_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L397"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L397",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 25,
+    "notes": "用 BLOCK=16/32、max_model_len=64 代替上游 1024 以覆盖多 block；语料环、哈希索引、head/doc_seq 输出精确比较。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm_ascend/088_test__pack_qsa_group_indices_and_store_kv_kernel.py::test_pack_qsa_group_indices_and_store_kv_kernel",
+    "file": "generalization_tests/tests/vllm_ascend/088_test__pack_qsa_group_indices_and_store_kv_kernel.py",
+    "kernels": [
+      "_pack_qsa_group_indices_and_store_kv_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L860"
+    ],
+    "local_source": "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L860",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "kernel 切片自源码 L859-L977（@triton.jit，无 autotune）；launcher 照搬 pack_qsa_group_indices_npu 的 fused K/V 分支最小启动逻辑，不 import 上游包。变体覆盖 COMPRESS_RATIO/BLOCK_TOPK/KV_WIDTH/PAGE_SIZE 变化、KV dtype bf16/fp16/fp32、slot int64/int32、2D/3D 单头 K/V、strided sequence_lengths/block_indices/K/V、int64 source_row_map（含 -1/越界项）、slot -1/越界跳过、token_to_req=-1 的 padding 行、store 行数多于或少于 selection 行数。输出为索引拷贝与位拷贝，精确比较 rtol=atol=0，未放宽容差；K/V cache 预填哨兵 7.0 校验未写入位置不变。kernel 未使用 Ascend 专有 Triton 特性。假设：block_indices/token_to_req/query_positions/sequence_lengths 为 int32，slot 取 -1 或越界表示跳过写入（源码显式 mask），slot 在有效项内唯一。未实跑（本机无 NPU，golden 仅经纯 Python 逐行复算交叉检查）；3 个变体各需一次 JIT，首次编译耗时可能接近 20s 上限。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm_ascend/089_test__compress_qsa_groups_norm_mrope_store_kernel.py::test_compress_qsa_groups_norm_mrope_store_kernel",
+    "file": "generalization_tests/tests/vllm_ascend/089_test__compress_qsa_groups_norm_mrope_store_kernel.py",
+    "kernels": [
+      "_compress_qsa_groups_norm_mrope_store_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L981"
+    ],
+    "local_source": "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L981",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "kernel 由 assemble_case.py 按源码 L980-L1273 切片，无 autotune；BLOCK_M 固定 16（上游注释 BLOCK_M=1 的 IR 不被 Ascend lowering 支持）；上游 launcher 仅支持 BF16/head_dim=128/ratio=4，dtype 不切换；未使用 Ascend 专有 Triton 特性。3 个变体覆盖 rope_cache 有/无（LOAD_ROPE_POSITIONS）、source_row_map 有/无（USE_SOURCE_ROW_MAP）、state ring 溢出、strided raw_keys、双页 cache、尾块掩码、padding 行、非法 owner 写 0、越界 slot 不写；state_size/page_size/norm_eps 随变体变化。golden 纯 torch 逐行复算，未写入槽位的哨兵值精确比较；BF16 容差 rtol=atol=1e-2（归约顺序差只造成末位舍入差，严于规范默认 3e-2）。未实跑（本机无 NPU、无 torch，golden 仅做静态核对）。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm_ascend/090_test__gdn_recoverssm_verify_kernel.py::test_gdn_recoverssm_verify_kernel",
+    "file": "generalization_tests/tests/vllm_ascend/090_test__gdn_recoverssm_verify_kernel.py",
+    "kernels": [
+      "_gdn_recoverssm_verify_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/gdn/gdn_recoverssm_verify.py#L16"
+    ],
+    "local_source": "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/gdn/gdn_recoverssm_verify.py#L16",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "kernel 与常量由脚本切片 (L10-L12, L15-L171); launcher 取上游最小启动逻辑 (去掉 is_950, value tile 显式传入, 含 A5 大 tile BV=128 路径), 无 autotune, 未用 Ascend 专有 Triton 特性。变体: bf16 K/V 均非整块 + 空请求 + null block; fp32 整块 tile + 关 L2 norm; K 整块 + V 非整块 + BV=128。golden 为纯 torch float64; fp32 容差 rtol 1e-3/atol 1e-4 (递归 reduction + exp/log/sigmoid/rsqrt), bf16 out rtol 1e-2/atol 1e-3; replay 只比较 kernel 写入位置, 其余须保持 NaN 预填, checkpoint 须不变。未覆盖 K 非整块且 V 整块的 mask 分支。未实跑 (本机无加速器, 本地无 torch 无法预跑 golden)。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm_ascend/091_test__score_paged_pool.py::test_score_paged_pool",
+    "file": "generalization_tests/tests/vllm_ascend/091_test__score_paged_pool.py",
+    "kernels": [
+      "_score_paged_pool"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/indexpool_scores.py#L71"
+    ],
+    "local_source": "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/hy_v4_flash/indexpool_scores.py#L71",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "kernel/launcher 逐行切片自 indexpool_scores.py（_score_paged_pool、_score_query_block、write_pool_scores），pool_key_addresses 取自 indexpool_cache.py，INDEX_DIM 取自 attention_geometry.py；multibuffer 为 triton-ascend 启动参数。覆盖 GROUP_MAJOR 生产路径（6x16x128、RATIO=4、BUDGET=511）与查询优先布局（FP32/RATIO=2；BF16+FP32 weights/RATIO=8 极小规模）。假设 weights 为正、query 小幅度随机；fp32 变体输入取 BF16 可精确表示的值。输出含语义允许的 -inf，用 isnan 检查；容差 FP32 默认 rtol=atol=1e-4。3 个变体 constexpr 不同，需 3 次 JIT。未实跑（本机无 NPU）。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm_ascend/092_test__expand_paged_indexer_groups.py::test_expand_paged_indexer_groups",
+    "file": "generalization_tests/tests/vllm_ascend/092_test__expand_paged_indexer_groups.py",
+    "kernels": [
+      "_expand_paged_indexer_groups"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/select_indexpool.py#L371"
+    ],
+    "local_source": "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/hy_v4_flash/select_indexpool.py#L371",
+    "variants": 4,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "kernel 切片 select_indexpool.py L418-L446（分配 #L371 仅为锚点），常量 RATIO/BUDGET 切自 attention_geometry.py L50/L53；launcher 照搬上游 paged_indexer_candidates 启动参数（num_warps=4），BUDGET/RATIO 参数化为 constexpr 变体（ratio=4/511 生产配置、4/5、2/7、8/1）。ordered 按契约直接构造（升序 group id + SENTINEL 填充），未经过 _mask_paged_indexer_groups；visible int32，含 -1 padding 行及转置非连续视图。输出为 int64 索引，精确比较（rtol=atol=0）。kernel 未使用 Ascend 专有 Triton 特性。4 组 constexpr 配置首次 JIT 编译合计可能接近 20s。本机无 NPU，未实跑，仅 assemble OK + py_compile 通过。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm_ascend/093_test__read_c8_rows.py::test_read_c8_rows",
+    "file": "generalization_tests/tests/vllm_ascend/093_test__read_c8_rows.py",
+    "kernels": [
+      "_read_c8_rows"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/c8_sparse_attention.py#L144"
+    ],
+    "local_source": "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/hy_v4_flash/c8_sparse_attention.py#L144",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 12,
+    "notes": "kernel L143-L208；_decode_e4m3fn 与常量取自 c8_layout.py、hisparse/c8.py、attention/utils.py。覆盖 positions=None 连续读（BF16 key/value）、1D positions 含负数与尾块（FP32，行宽 660）、按请求的转置页表（BF16）。未覆盖 output_slots 散写路径。BF16 容差 1e-2，FP32 容差 1e-4。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm_ascend/094_test__flash_engram_batched_bf16_kernel.py::test_flash_engram_batched_bf16_kernel",
+    "file": "generalization_tests/tests/vllm_ascend/094_test__flash_engram_batched_bf16_kernel.py",
+    "kernels": [
+      "_flash_engram_batched_bf16_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/engram_lookup.py#L138"
+    ],
+    "local_source": "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/hy_v4_flash/engram_lookup.py#L138",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 12,
+    "notes": "kernel 实际位于 L281-L312（分配锚点 L138 已过期），连同 helper _read_batched_bf16_rows（L22-L53）切片。表地址经 int64 张量传入并在 kernel 内转成 BF16 指针（上游为 UVA 主机表，这里用设备表），属 Ascend 依赖特性；向量核数查询失败时 grid 上限取 32。覆盖负数/越界行号、HEAD_START 与 HASH_STRIDE 填充、非 2 的幂列宽、尾块。输出为 BF16 精确 widen，容差 1e-6。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm_ascend/095_test__split_qkv_norm_rope_192_kernel.py::test_split_qkv_norm_rope_192_kernel",
+    "file": "generalization_tests/tests/vllm_ascend/095_test__split_qkv_norm_rope_192_kernel.py",
+    "kernels": [
+      "_split_qkv_norm_rope_192_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/step5/fused_qknorm_rope.py#L40"
+    ],
+    "local_source": "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/step5/fused_qknorm_rope.py#L40",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 16,
+    "notes": "kernel 与常量 L28-L161 切片，启动参数照搬 _fused_qknorm_rope_impl；用到 tl.gather / tl.fma / tl.range。覆盖生产形状（16 Q head、96 对旋转）、尾块、带行跨度的 qkv、FP32 cos/sin、不同 head 数与 eps。Q/K 为 BF16，容差 1e-2；V 直通要求完全相等。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm_ascend/096_test__indexer_qkz_norm_rope_kernel.py::test_indexer_qkz_norm_rope_kernel",
+    "file": "generalization_tests/tests/vllm_ascend/096_test__indexer_qkz_norm_rope_kernel.py",
+    "kernels": [
+      "_indexer_qkz_norm_rope_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/step5/indexer_qkz_norm_rope.py#L319"
+    ],
+    "local_source": "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/step5/indexer_qkz_norm_rope.py#L319",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 40,
+    "notes": "kernel L318-L465 及 helper _norm_rope_tile_npu / _norm_rope_tile_npu_chunk / _pick_head_chunk 切片；依赖 triton.language.extra.cann.extension（extract_slice、compile_hint）与 tl.make_block_ptr，属 Ascend 专有特性。上游 11 组 autotune 配置已删除，改为按变体固定 ROWS_PER_PROGRAM_Q/KZ 为 (1,2)、(2,4)、(2,8)。覆盖位置 0、带行跨度的输入视图、全部维度旋转、head_dim=256 与 REM_HEADS 分块。index_q 为 e4m3，容差取 1 个 e4m3 ulp（rtol=0.13、atol=0.01）；index_k 1e-2；Z 完全相等。未实跑，JIT 编译耗时未测量。"
+  }
+]

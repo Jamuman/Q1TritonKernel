@@ -1,0 +1,153 @@
+{
+  "group": "G2a",
+  "device": "cuda",
+  "budget_seconds": 120,
+  "cases": [
+    {
+      "case_id": "008",
+      "file": "generalization_tests/tests/vllm/008_test__indexer_k_norm_quant_insert_kernel.py",
+      "test_function": "test_indexer_k_norm_quant_insert_kernel",
+      "nodeid": "generalization_tests/tests/vllm/008_test__indexer_k_norm_quant_insert_kernel.py::test_indexer_k_norm_quant_insert_kernel",
+      "kernels": [
+        "_indexer_k_norm_quant_insert_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L83"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L83"
+      ],
+      "table_entries": [
+        5
+      ],
+      "cat": "DSA-Indexer",
+      "desc": "indexer K 的 RMSNorm + FP8 量化 + 插入 KV cache",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\kimi_k3\\nvidia\\ops\\dsa_indexer.py#L83"
+      ]
+    },
+    {
+      "case_id": "009",
+      "file": "generalization_tests/tests/vllm/009_test__indexer_q_quant_fold_weights_kernel.py",
+      "test_function": "test_indexer_q_quant_fold_weights_kernel",
+      "nodeid": "generalization_tests/tests/vllm/009_test__indexer_q_quant_fold_weights_kernel.py::test_indexer_q_quant_fold_weights_kernel",
+      "kernels": [
+        "_indexer_q_quant_fold_weights_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L179"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L179"
+      ],
+      "table_entries": [
+        5
+      ],
+      "cat": "DSA-Indexer",
+      "desc": "indexer Q 量化，fold 进 RoPE 权重",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\kimi_k3\\nvidia\\ops\\dsa_indexer.py#L179"
+      ]
+    },
+    {
+      "case_id": "010",
+      "file": "generalization_tests/tests/vllm/010_test__dsa_fused_prologue_kernel.py",
+      "test_function": "test_dsa_fused_prologue_kernel",
+      "nodeid": "generalization_tests/tests/vllm/010_test__dsa_fused_prologue_kernel.py::test_dsa_fused_prologue_kernel",
+      "kernels": [
+        "_dsa_fused_prologue_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L265"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L265"
+      ],
+      "table_entries": [
+        5
+      ],
+      "cat": "DSA-Indexer",
+      "desc": "Q 的 norm+RoPE+量化融合 prologue",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\kimi_k3\\nvidia\\ops\\dsa_indexer.py#L265"
+      ]
+    },
+    {
+      "case_id": "011",
+      "file": "generalization_tests/tests/vllm/011_test__mxfp4_k_norm_quant_insert_kernel.py",
+      "test_function": "test_mxfp4_k_norm_quant_insert_kernel",
+      "nodeid": "generalization_tests/tests/vllm/011_test__mxfp4_k_norm_quant_insert_kernel.py::test_mxfp4_k_norm_quant_insert_kernel",
+      "kernels": [
+        "_mxfp4_k_norm_quant_insert_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L118"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L118"
+      ],
+      "table_entries": [
+        6
+      ],
+      "cat": "DSA-Indexer-MXFP4",
+      "desc": "MXFP4 路径 K 的 norm+量化+插入",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\kimi_k3\\nvidia\\ops\\dsa_indexer_mxfp4.py#L118"
+      ]
+    },
+    {
+      "case_id": "012",
+      "file": "generalization_tests/tests/vllm/012_test__mxfp4_q_quant_kernel.py",
+      "test_function": "test_mxfp4_q_quant_kernel",
+      "nodeid": "generalization_tests/tests/vllm/012_test__mxfp4_q_quant_kernel.py::test_mxfp4_q_quant_kernel",
+      "kernels": [
+        "_mxfp4_q_quant_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L211"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L211"
+      ],
+      "table_entries": [
+        6
+      ],
+      "cat": "DSA-Indexer-MXFP4",
+      "desc": "MXFP4 路径 Q 量化（fp32x2→fp4x2 打包）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\kimi_k3\\nvidia\\ops\\dsa_indexer_mxfp4.py#L211"
+      ]
+    },
+    {
+      "case_id": "013",
+      "file": "generalization_tests/tests/vllm/013_test__mxfp4_fused_prologue_kernel.py",
+      "test_function": "test_mxfp4_fused_prologue_kernel",
+      "nodeid": "generalization_tests/tests/vllm/013_test__mxfp4_fused_prologue_kernel.py::test_mxfp4_fused_prologue_kernel",
+      "kernels": [
+        "_mxfp4_fused_prologue_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L317"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L317"
+      ],
+      "table_entries": [
+        6
+      ],
+      "cat": "DSA-Indexer-MXFP4",
+      "desc": "MXFP4 路径 Q 侧融合 prologue",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\kimi_k3\\nvidia\\ops\\dsa_indexer_mxfp4.py#L317"
+      ]
+    }
+  ],
+  "test_function_count": 6,
+  "kernels_covered": 6
+}

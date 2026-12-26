@@ -1,0 +1,107 @@
+[
+  {
+    "test_function": "generalization_tests/tests/fla/026_test_chunk_oja_fwd_kernel_h_blockdim64.py::test_chunk_oja_fwd_kernel_h_blockdim64",
+    "file": "generalization_tests/tests/fla/026_test_chunk_oja_fwd_kernel_h_blockdim64.py",
+    "kernels": [
+      "chunk_oja_fwd_kernel_h_blockdim64"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L47"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_h.py#L47",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "autotune 缩为 2 个配置(key 不变)；golden 为 fp32 torch 复算同一 chunk 递推；bf16/fp16 输出容差 2e-2，fp32 ht 容差 1e-4。仅生成 + py_compile 自检，未在加速器上实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/027_test_chunk_oja_bwd_kernel_dhu_blockdim64.py::test_chunk_oja_bwd_kernel_dhu_blockdim64",
+    "file": "generalization_tests/tests/fla/027_test_chunk_oja_bwd_kernel_dhu_blockdim64.py",
+    "kernels": [
+      "chunk_oja_bwd_kernel_dhu_blockdim64"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L286"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_h.py#L286",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "autotune 缩为 2 个配置(num_stages>1，测试只用 V<=128，去掉 prune 与 autotune_cache_kwargs)；golden 为 fp32 反向递推；dh/dk2 容差 2e-2，dh0 容差 1e-4。仅生成 + py_compile 自检，未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/028_test_chunk_gsa_bwd_k_kernel_dqkvg.py::test_chunk_gsa_bwd_k_kernel_dqkvg",
+    "file": "generalization_tests/tests/fla/028_test_chunk_gsa_bwd_k_kernel_dqkvg.py",
+    "kernels": [
+      "chunk_gsa_bwd_k_kernel_dqkvg"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L557"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_h.py#L557",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "上游无同文件 Python wrapper，launcher 按指针契约拼装(B=1，BK/BV<=64)；dv/dgv 为按 K 块的部分和；dA 取输入 dtype 以满足 tl.dot 同 dtype；bf16/fp16 输出容差 2e-2，fp32 容差 1e-4。仅生成 + py_compile 自检，未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/029_test_chunk_oja_bwd_kernel_dvwg_h.py::test_chunk_oja_bwd_kernel_dvwg_h",
+    "file": "generalization_tests/tests/fla/029_test_chunk_oja_bwd_kernel_dvwg_h.py",
+    "kernels": [
+      "chunk_oja_bwd_kernel_dvwg_h"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L703"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_h.py#L703",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "gv 必须非空(上游 launcher 约束)；autotune 缩为 2 个配置(key 不变)；dv 为 fp32 容差 1e-4，dw/dgv_last 容差 2e-2。仅生成 + py_compile 自检，未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/030_test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter.py::test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter",
+    "file": "generalization_tests/tests/fla/030_test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter.py",
+    "kernels": [
+      "chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_kkt.py#L98"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_kkt.py#L98",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "fp32 tl.dot 在 NVIDIA 上为 TF32，A 容差 rtol=1e-2/atol=2e-2(较默认放宽并已说明)；autotune 缩为 BK=64/32 两个配置(key 不变)。仅生成 + py_compile 自检，未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/031_test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra.py::test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra",
+    "file": "generalization_tests/tests/fla/031_test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra.py",
+    "kernels": [
+      "chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_kkt.py#L181"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_kkt.py#L181",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "A 为 fp32 且仅含逐元素 fp32 运算，容差 1e-4；全量比较 A(含应保持为 0 的对角/上三角)；autotune 缩为 2 个配置(key 不变)。仅生成 + py_compile 自检，未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/032_test_chunk_scaled_dot_kkt_bwd_kernel_gk.py::test_chunk_scaled_dot_kkt_bwd_kernel_gk",
+    "file": "generalization_tests/tests/fla/032_test_chunk_scaled_dot_kkt_bwd_kernel_gk.py",
+    "kernels": [
+      "chunk_scaled_dot_kkt_bwd_kernel_gk"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_kkt.py#L248"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_kkt.py#L248",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "输出 fp32，含部分 fp32 tl.dot(NVIDIA 上为 TF32)与子块门控差 bf16 舍入，容差 rtol=1e-2/atol=2e-2(较默认放宽并已说明)；dA 构造为 chunk 内严格下三角；autotune 缩为 2 个配置(key 不变)。仅生成 + py_compile 自检，未实跑。"
+  }
+]

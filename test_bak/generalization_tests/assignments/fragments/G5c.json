@@ -1,0 +1,62 @@
+[
+  {
+    "test_function": "generalization_tests/tests/liger/071_test__score_centering_kernel.py::test_score_centering_kernel",
+    "file": "generalization_tests/tests/liger/071_test__score_centering_kernel.py",
+    "kernels": [
+      "_score_centering_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/fused_linear_score_centering.py#L93"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/fused_linear_score_centering.py#L93",
+    "variants": 4,
+    "device": "any",
+    "estimated_seconds": 30,
+    "notes": "kernel/_log_mass/DUAL_CLIP 逐行切片；launcher 照搬 fused_linear_score_centering_forward 的启动参数（跳过 lm_head matmul，输入为已物化 logits）；无 autotune。fp32 输出 rtol=atol=1e-4，masked 精确比较；bf16 原地梯度因存储时舍入到 bf16 使用 rtol=2e-2, atol=1e-5。覆盖 无修正/TIS clamp/MIS drop/PPO、SCORE_CENTER 开关、fp32/bf16、V=2~2050、strided X、梯度开关。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/072_test_efficient_entropy_local_reduce_kernel.py::test_efficient_entropy_local_reduce_kernel",
+    "file": "generalization_tests/tests/verl/072_test_efficient_entropy_local_reduce_kernel.py",
+    "kernels": [
+      "efficient_entropy_local_reduce_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L293"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L293",
+    "variants": 4,
+    "device": "any",
+    "estimated_seconds": 15,
+    "notes": "kernel 逐行切片；launcher 照搬上游 epi_grid 启动（BLOCK_SIZE_M=32, BLOCK_SIZE_N=64）。kernel 仅用通用 tl 算子（无 tl.dot / triton-ascend 专有参数），故 device=any：NPU 上 grid 取自 torch.npu vector_core_num，CUDA 上取 SM 数。覆盖 num_splits=1/3/20/130、num_tokens=4~70、列 strided 输入、单 program 多 tile。fp32 rtol=atol=1e-4，rank_max 精确比较。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/073_test_efficient_entropy_tp_prepare_reduce_kernel.py::test_efficient_entropy_tp_prepare_reduce_kernel",
+    "file": "generalization_tests/tests/verl/073_test_efficient_entropy_tp_prepare_reduce_kernel.py",
+    "kernels": [
+      "efficient_entropy_tp_prepare_reduce_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L502"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L502",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 15,
+    "notes": "kernel 逐行切片；launcher 照搬上游 prep_grid 启动（BLOCK_SIZE_M=64, BLOCK_SIZE_Q=64）。kernel 仅用通用 tl 算子，故 device=any（NPU grid 取 vector_core_num，CUDA 取 SM 数）。覆盖 topk=1/5/70（多个 BLOCK_SIZE_Q 迭代）、target_logits 按 8 对齐的 padded 宽度、num_tokens=1/3/70、g_max 严格大于/等于 l_max、行 strided 输出。两个缩放统计量 rtol=atol=1e-4，拷贝的 target logits 精确比较。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/074_test_efficient_entropy_tp_finalize_kernel.py::test_efficient_entropy_tp_finalize_kernel",
+    "file": "generalization_tests/tests/verl/074_test_efficient_entropy_tp_finalize_kernel.py",
+    "kernels": [
+      "efficient_entropy_tp_finalize_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L547"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L547",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 15,
+    "notes": "kernel 逐行切片；launcher 照搬上游 prep_grid 启动（BLOCK_SIZE_M=64, BLOCK_SIZE_Q=64）。kernel 仅用通用 tl 算子，故 device=any（NPU grid 取 vector_core_num，CUDA 取 SM 数）。覆盖 topk=1/5/70、num_tokens=1/3/70、行 strided 输入、单 program 多 tile。entropy/entropy_b/logprobs rtol=atol=1e-4，accumulate 精确比较。未实跑。"
+  }
+]

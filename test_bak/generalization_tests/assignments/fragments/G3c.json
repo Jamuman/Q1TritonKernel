@@ -1,0 +1,107 @@
+[
+  {
+    "test_function": "generalization_tests/tests/fla/038_test_chunk_gdn2_fwd_kernel_wy.py::test_chunk_gdn2_fwd_kernel_wy",
+    "file": "generalization_tests/tests/fla/038_test_chunk_gdn2_fwd_kernel_wy.py",
+    "kernels": [
+      "chunk_gdn2_fwd_kernel_wy"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_wy.py#L52"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_fwd_wy.py#L52",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "fla_cache_autotune replaced by one triton.autotune config (same key); exp2 sliced from fla/ops/utils/op.py. Variants: bf16 tail chunk, fp32 full chunk without qg/kg, fp16 varlen K=96. Golden mirrors the dtype rounding of b*k*exp2(gk) before the dot."
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/039_test_chunk_gdn2_fwd_kernel_inter_solve.py::test_chunk_gdn2_fwd_kernel_inter_solve",
+    "file": "generalization_tests/tests/fla/039_test_chunk_gdn2_fwd_kernel_inter_solve.py",
+    "kernels": [
+      "chunk_gdn2_fwd_kernel_inter_solve"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_intra.py#L152"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_fwd_intra.py#L152",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "autotune reduced to one config (BK=64, num_warps=2); SOLVE_TRIL_DOT_PRECISION fixed to 'ieee'. bf16/fp16 only (fp32 tl.dot default precision cannot meet 1e-4); covers partial chunk, USE_SAFE_GATE=True and varlen."
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/040_test_chunk_gdn2_fwd_kernel_intra_sub_chunk.py::test_chunk_gdn2_fwd_kernel_intra_sub_chunk",
+    "file": "generalization_tests/tests/fla/040_test_chunk_gdn2_fwd_kernel_intra_sub_chunk.py",
+    "kernels": [
+      "chunk_gdn2_fwd_kernel_intra_sub_chunk"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_intra.py#L36"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_fwd_intra.py#L36",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "autotune reduced to one config; USE_GATHER=False (pointer path); GATE_SHIFT=2*RCP_LN2. Akkd tolerance 1e-3 because L is an fp32 tl.dot with backend default precision; Aqk bf16 3e-2 / fp16 2e-2."
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/041_test_chunk_gdn2_fwd_kernel_intra_token_parallel.py::test_chunk_gdn2_fwd_kernel_intra_token_parallel",
+    "file": "generalization_tests/tests/fla/041_test_chunk_gdn2_fwd_kernel_intra_token_parallel.py",
+    "kernels": [
+      "chunk_gdn2_fwd_kernel_intra_token_parallel"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_intra.py#L419"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_fwd_intra.py#L419",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "autotune reduced to one config (BH=2, num_warps=2); grid uses cdiv(H, BH). Variants: bf16 H=3 head masking, fp16 K=40, bf16 varlen. Tolerances: Aqk by dtype, Akkd fp32 1e-4."
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/042_test_chunk_gdn2_bwd_kernel_wy_dqkg.py::test_chunk_gdn2_bwd_kernel_wy_dqkg",
+    "file": "generalization_tests/tests/fla/042_test_chunk_gdn2_bwd_kernel_wy_dqkg.py",
+    "kernels": [
+      "chunk_gdn2_bwd_kernel_wy_dqkg"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_bwd_wy.py#L40"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_bwd_wy.py#L40",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "autotune reduced to one config (BK=BV=64, num_warps=4). Chunk-level h/dh are synthetic fp32 states [NC, H, K, V] (or [NC, H, V, K] for STATE_V_FIRST). All outputs use the input-dtype tolerance because the kernel rounds several intermediates to the input dtype; golden mirrors each rounding."
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/043_test_chunk_gdn2_bwd_kernel_intra.py::test_chunk_gdn2_bwd_kernel_intra",
+    "file": "generalization_tests/tests/fla/043_test_chunk_gdn2_bwd_kernel_intra.py",
+    "kernels": [
+      "chunk_gdn2_bwd_kernel_intra"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_bwd_intra.py#L35"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_bwd_intra.py#L35",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "autotune reduced to one config; SAFE_GATE_DOT_PRECISION='ieee'; USE_GATHER=False. db is accumulated like upstream (permute the [NK, B, T, H, BK] partials and add). All outputs use input-dtype tolerance (fp32 tl.dot with default precision)."
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/044_test_fused_recurrent_gdn2_fwd_kernel.py::test_fused_recurrent_gdn2_fwd_kernel",
+    "file": "generalization_tests/tests/fla/044_test_fused_recurrent_gdn2_fwd_kernel.py",
+    "kernels": [
+      "fused_recurrent_gdn2_fwd_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/fused_recurrent.py#L62"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gdn2/fused_recurrent.py#L62",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "No autotune upstream; decorators sliced verbatim. exp/exp2 and softplus_triton sliced from fla/ops/utils. Variants: bf16 grouped-value heads, fp32 varlen with initial state + l2norm + gate + dt_bias, bf16 decode with ssm_state_indices + lower_bound gate + STATE_V_FIRST."
+  }
+]

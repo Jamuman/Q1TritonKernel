@@ -1,0 +1,105 @@
+{
+  "group": "G1b",
+  "device": "cuda",
+  "budget_seconds": 80,
+  "cases": [
+    {
+      "case_id": "005",
+      "file": "generalization_tests/tests/vllm/005_test__qsa_sparse_paged_gqa_splitk_kernel.py",
+      "test_function": "test_qsa_sparse_paged_gqa_splitk_kernel",
+      "nodeid": "generalization_tests/tests/vllm/005_test__qsa_sparse_paged_gqa_splitk_kernel.py::test_qsa_sparse_paged_gqa_splitk_kernel",
+      "kernels": [
+        "_qsa_sparse_paged_gqa_splitk_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa.py#L75"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa.py#L75"
+      ],
+      "table_entries": [
+        3
+      ],
+      "cat": "QSA-Attn",
+      "desc": "稀疏 paged GQA 注意力（split-K）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\qwen4_exp\\nvidia\\ops\\qsa.py#L75"
+      ]
+    },
+    {
+      "case_id": "006",
+      "file": "generalization_tests/tests/vllm/006_test__qsa_sparse_paged_decode_kernel.py",
+      "test_function": "test_qsa_sparse_paged_decode_kernel",
+      "nodeid": "generalization_tests/tests/vllm/006_test__qsa_sparse_paged_decode_kernel.py::test_qsa_sparse_paged_decode_kernel",
+      "kernels": [
+        "_qsa_sparse_paged_decode_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py#L124"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py#L124"
+      ],
+      "table_entries": [
+        4
+      ],
+      "cat": "QSA-Attn-FP8",
+      "desc": "FP8 路径下的稀疏 paged decode 注意力",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\qwen4_exp\\nvidia\\ops\\qsa_fp8.py#L124"
+      ]
+    },
+    {
+      "case_id": "007",
+      "file": "generalization_tests/tests/vllm/007_test__qsa_physical_slots_kernel.py",
+      "test_function": "test_qsa_physical_slots_kernel",
+      "nodeid": "generalization_tests/tests/vllm/007_test__qsa_physical_slots_kernel.py::test_qsa_physical_slots_kernel",
+      "kernels": [
+        "_qsa_physical_slots_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py#L29"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py#L29"
+      ],
+      "table_entries": [
+        4
+      ],
+      "cat": "QSA-Attn-FP8",
+      "desc": "逻辑索引映射到物理 KV slot",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\qwen4_exp\\nvidia\\ops\\qsa_fp8.py#L29"
+      ]
+    },
+    {
+      "case_id": "056",
+      "file": "generalization_tests/tests/vllm/056_test__silu_mul_kernel.py",
+      "test_function": "test_silu_mul_kernel",
+      "nodeid": "generalization_tests/tests/vllm/056_test__silu_mul_kernel.py::test_silu_mul_kernel",
+      "kernels": [
+        "_silu_mul_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/beam/nvidia/activation.py#L11"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/beam/nvidia/activation.py#L11"
+      ],
+      "table_entries": [
+        27
+      ],
+      "cat": "Activation",
+      "desc": "SiLU×mul 逐元素核（nvidia/amd beam 各一份；NPU 侧 silu_mul.py:25）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\beam\\nvidia\\activation.py#L11"
+      ]
+    }
+  ],
+  "test_function_count": 4,
+  "kernels_covered": 4
+}

@@ -1,0 +1,177 @@
+{
+  "group": "G2c",
+  "device": "cuda",
+  "budget_seconds": 140,
+  "cases": [
+    {
+      "case_id": "017",
+      "file": "generalization_tests/tests/vllm/017_test__quantize_query_kernel.py",
+      "test_function": "test_quantize_query_kernel",
+      "nodeid": "generalization_tests/tests/vllm/017_test__quantize_query_kernel.py::test_quantize_query_kernel",
+      "kernels": [
+        "_quantize_query_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L130"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L130"
+      ],
+      "table_entries": [
+        9
+      ],
+      "cat": "IndexPool",
+      "desc": "indexer Q 的 RoPE+FWHT 旋转+MXFP8 量化",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\hy_v4_flash\\nvidia\\indexpool_ops.py#L130"
+      ]
+    },
+    {
+      "case_id": "018",
+      "file": "generalization_tests/tests/vllm/018_test__pool_quantize_write_kernel.py",
+      "test_function": "test_pool_quantize_write_kernel",
+      "nodeid": "generalization_tests/tests/vllm/018_test__pool_quantize_write_kernel.py::test_pool_quantize_write_kernel",
+      "kernels": [
+        "_pool_quantize_write_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L199"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L199"
+      ],
+      "table_entries": [
+        9
+      ],
+      "cat": "IndexPool",
+      "desc": "门控选择 lane、池化、量化并写回 pool",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\hy_v4_flash\\nvidia\\indexpool_ops.py#L199"
+      ]
+    },
+    {
+      "case_id": "019",
+      "file": "generalization_tests/tests/vllm/019_test__expand_groups_kernel.py",
+      "test_function": "test_expand_groups_kernel",
+      "nodeid": "generalization_tests/tests/vllm/019_test__expand_groups_kernel.py::test_expand_groups_kernel",
+      "kernels": [
+        "_expand_groups_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L427"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L427"
+      ],
+      "table_entries": [
+        9
+      ],
+      "cat": "IndexPool",
+      "desc": "将选中 group 展开为 token 级稀疏索引",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\hy_v4_flash\\nvidia\\indexpool_ops.py#L427"
+      ]
+    },
+    {
+      "case_id": "020",
+      "file": "generalization_tests/tests/vllm/020_test__group_prefix.py",
+      "test_function": "test_group_prefix",
+      "nodeid": "generalization_tests/tests/vllm/020_test__group_prefix.py::test_group_prefix",
+      "kernels": [
+        "_group_prefix"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L13"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L13"
+      ],
+      "table_entries": [
+        10
+      ],
+      "cat": "IndexPool-Prep",
+      "desc": "按 group 起止计算前缀布局",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\hy_v4_flash\\nvidia\\indexpool_prepare.py#L13"
+      ]
+    },
+    {
+      "case_id": "021",
+      "file": "generalization_tests/tests/vllm/021_test__gather_groups.py",
+      "test_function": "test_gather_groups",
+      "nodeid": "generalization_tests/tests/vllm/021_test__gather_groups.py::test_gather_groups",
+      "kernels": [
+        "_gather_groups"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L25"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L25"
+      ],
+      "table_entries": [
+        10
+      ],
+      "cat": "IndexPool-Prep",
+      "desc": "按门控结果 gather 选中 group 的 KV",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\hy_v4_flash\\nvidia\\indexpool_prepare.py#L25"
+      ]
+    },
+    {
+      "case_id": "022",
+      "file": "generalization_tests/tests/vllm/022_test__query_metadata.py",
+      "test_function": "test_query_metadata",
+      "nodeid": "generalization_tests/tests/vllm/022_test__query_metadata.py::test_query_metadata",
+      "kernels": [
+        "_query_metadata"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L118"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L118"
+      ],
+      "table_entries": [
+        10
+      ],
+      "cat": "IndexPool-Prep",
+      "desc": "查询请求/槽位稀疏元数据",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\hy_v4_flash\\nvidia\\indexpool_prepare.py#L118"
+      ]
+    },
+    {
+      "case_id": "023",
+      "file": "generalization_tests/tests/vllm/023_test__write_tails.py",
+      "test_function": "test_write_tails",
+      "nodeid": "generalization_tests/tests/vllm/023_test__write_tails.py::test_write_tails",
+      "kernels": [
+        "_write_tails"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L169"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L169"
+      ],
+      "table_entries": [
+        10
+      ],
+      "cat": "IndexPool-Prep",
+      "desc": "追加写各 group 的尾部 KV",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\models\\hy_v4_flash\\nvidia\\indexpool_prepare.py#L169"
+      ]
+    }
+  ],
+  "test_function_count": 7,
+  "kernels_covered": 7
+}

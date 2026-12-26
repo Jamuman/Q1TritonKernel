@@ -1,0 +1,2109 @@
+{
+  "repo": "Q1TritonKernel",
+  "spec": ".trae/skills/triton-generalization-case/SKILL.md",
+  "source_table": "2027Q1高优算子.xlsx (高优先级算子清单 (汇总))",
+  "linked_kernels_total": 103,
+  "test_function_count": 100,
+  "test_file_count": 98,
+  "estimated_total_seconds_cap": 2060,
+  "groups": [
+    {
+      "group": "G1a",
+      "device": "cuda",
+      "test_functions": 4,
+      "kernels": 4,
+      "files": [
+        "generalization_tests/tests/vllm/001_test__qsa_mqa_paged_uniform_kernel.py",
+        "generalization_tests/tests/vllm/002_test__qsa_mqa_paged_prefill_kernel.py",
+        "generalization_tests/tests/vllm/003_test__expand_qsa_indices_kernel.py",
+        "generalization_tests/tests/vllm/004_test__build_qsa_metadata_kernel.py"
+      ],
+      "budget_seconds": 80
+    },
+    {
+      "group": "G1b",
+      "device": "cuda",
+      "test_functions": 4,
+      "kernels": 4,
+      "files": [
+        "generalization_tests/tests/vllm/005_test__qsa_sparse_paged_gqa_splitk_kernel.py",
+        "generalization_tests/tests/vllm/006_test__qsa_sparse_paged_decode_kernel.py",
+        "generalization_tests/tests/vllm/007_test__qsa_physical_slots_kernel.py",
+        "generalization_tests/tests/vllm/056_test__silu_mul_kernel.py"
+      ],
+      "budget_seconds": 80
+    },
+    {
+      "group": "G2a",
+      "device": "cuda",
+      "test_functions": 6,
+      "kernels": 6,
+      "files": [
+        "generalization_tests/tests/vllm/008_test__indexer_k_norm_quant_insert_kernel.py",
+        "generalization_tests/tests/vllm/009_test__indexer_q_quant_fold_weights_kernel.py",
+        "generalization_tests/tests/vllm/010_test__dsa_fused_prologue_kernel.py",
+        "generalization_tests/tests/vllm/011_test__mxfp4_k_norm_quant_insert_kernel.py",
+        "generalization_tests/tests/vllm/012_test__mxfp4_q_quant_kernel.py",
+        "generalization_tests/tests/vllm/013_test__mxfp4_fused_prologue_kernel.py"
+      ],
+      "budget_seconds": 120
+    },
+    {
+      "group": "G2b",
+      "device": "cuda",
+      "test_functions": 5,
+      "kernels": 5,
+      "files": [
+        "generalization_tests/tests/vllm/014_test__markov_step_kernel.py",
+        "generalization_tests/tests/vllm/015_test__markov_shard_step_kernel.py",
+        "generalization_tests/tests/vllm/016_test__kda_recoverssm_verify_kernel.py",
+        "generalization_tests/tests/vllm/024_test__fused_indexer_q_rope_quant_kernel.py",
+        "generalization_tests/tests/vllm/025_test__k_norm_rope.py"
+      ],
+      "budget_seconds": 100
+    },
+    {
+      "group": "G2c",
+      "device": "cuda",
+      "test_functions": 7,
+      "kernels": 7,
+      "files": [
+        "generalization_tests/tests/vllm/017_test__quantize_query_kernel.py",
+        "generalization_tests/tests/vllm/018_test__pool_quantize_write_kernel.py",
+        "generalization_tests/tests/vllm/019_test__expand_groups_kernel.py",
+        "generalization_tests/tests/vllm/020_test__group_prefix.py",
+        "generalization_tests/tests/vllm/021_test__gather_groups.py",
+        "generalization_tests/tests/vllm/022_test__query_metadata.py",
+        "generalization_tests/tests/vllm/023_test__write_tails.py"
+      ],
+      "budget_seconds": 140
+    },
+    {
+      "group": "G3a",
+      "device": "any",
+      "test_functions": 7,
+      "kernels": 7,
+      "files": [
+        "generalization_tests/tests/fla/026_test_chunk_oja_fwd_kernel_h_blockdim64.py",
+        "generalization_tests/tests/fla/027_test_chunk_oja_bwd_kernel_dhu_blockdim64.py",
+        "generalization_tests/tests/fla/028_test_chunk_gsa_bwd_k_kernel_dqkvg.py",
+        "generalization_tests/tests/fla/029_test_chunk_oja_bwd_kernel_dvwg_h.py",
+        "generalization_tests/tests/fla/030_test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter.py",
+        "generalization_tests/tests/fla/031_test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra.py",
+        "generalization_tests/tests/fla/032_test_chunk_scaled_dot_kkt_bwd_kernel_gk.py"
+      ],
+      "budget_seconds": 140
+    },
+    {
+      "group": "G3b",
+      "device": "any",
+      "test_functions": 5,
+      "kernels": 5,
+      "files": [
+        "generalization_tests/tests/fla/033_test_chunk_oja_fwd_inter.py",
+        "generalization_tests/tests/fla/034_test_chunk_oja_fwd_intra.py",
+        "generalization_tests/tests/fla/035_test_chunk_oja_bwd_kernel_dA.py",
+        "generalization_tests/tests/fla/036_test_chunk_oja_bwd_kernel_dqk.py",
+        "generalization_tests/tests/fla/037_test_chunk_oja_bwd_kernel_dv_o.py"
+      ],
+      "budget_seconds": 100
+    },
+    {
+      "group": "G3c",
+      "device": "any",
+      "test_functions": 7,
+      "kernels": 7,
+      "files": [
+        "generalization_tests/tests/fla/038_test_chunk_gdn2_fwd_kernel_wy.py",
+        "generalization_tests/tests/fla/039_test_chunk_gdn2_fwd_kernel_inter_solve.py",
+        "generalization_tests/tests/fla/040_test_chunk_gdn2_fwd_kernel_intra_sub_chunk.py",
+        "generalization_tests/tests/fla/041_test_chunk_gdn2_fwd_kernel_intra_token_parallel.py",
+        "generalization_tests/tests/fla/042_test_chunk_gdn2_bwd_kernel_wy_dqkg.py",
+        "generalization_tests/tests/fla/043_test_chunk_gdn2_bwd_kernel_intra.py",
+        "generalization_tests/tests/fla/044_test_fused_recurrent_gdn2_fwd_kernel.py"
+      ],
+      "budget_seconds": 140
+    },
+    {
+      "group": "G4a",
+      "device": "cuda",
+      "test_functions": 8,
+      "kernels": 8,
+      "files": [
+        "generalization_tests/tests/vllm/045_test__direct_scores.py",
+        "generalization_tests/tests/vllm/046_test__paged_scores_sm90.py",
+        "generalization_tests/tests/vllm/047_test__stable_topk_regions.py",
+        "generalization_tests/tests/vllm/048_test__sparse_decode_split.py",
+        "generalization_tests/tests/vllm/049_test__update_decode.py",
+        "generalization_tests/tests/vllm/050_test__update_verify.py",
+        "generalization_tests/tests/vllm/051_test__update_prefill.py",
+        "generalization_tests/tests/vllm/052_test__joint_prepare.py"
+      ],
+      "budget_seconds": 160
+    },
+    {
+      "group": "G4b",
+      "device": "any",
+      "test_functions": 8,
+      "kernels": 8,
+      "files": [
+        "generalization_tests/tests/sglang/053_test__merge_candidates.py",
+        "generalization_tests/tests/sglang/054_test__pack.py",
+        "generalization_tests/tests/sglang/055_test__rmsnorm_kernel.py",
+        "generalization_tests/tests/sglang/057_test__situ_kernel.py",
+        "generalization_tests/tests/vllm/058_test__suffix_local_scan_kernel.py",
+        "generalization_tests/tests/vllm/059_test__suffix_finalize_kernel.py",
+        "generalization_tests/tests/vllm/060_test__suffix_observe_kernel.py",
+        "generalization_tests/tests/vllm/061_test__suffix_ingest_kernel.py"
+      ],
+      "budget_seconds": 160
+    },
+    {
+      "group": "G5a",
+      "device": "cuda",
+      "test_functions": 5,
+      "kernels": 5,
+      "files": [
+        "generalization_tests/tests/verl/062_test_efficient_entropy_kernel_general_mainloop.py",
+        "generalization_tests/tests/verl/063_test_efficient_entropy_triton_kernel_epilogue.py",
+        "generalization_tests/tests/verl/064_test_efficient_entropy_backward_kernel_general_mainloop_MN.py",
+        "generalization_tests/tests/verl/065_test_efficient_entropy_backward_kernel_general_d_logits_split_N.py",
+        "generalization_tests/tests/verl/066_test_efficient_entropy_backward_kernel_d_hidden.py"
+      ],
+      "budget_seconds": 120
+    },
+    {
+      "group": "G5b",
+      "device": "cuda",
+      "test_functions": 4,
+      "kernels": 4,
+      "files": [
+        "generalization_tests/tests/verl/067_test_efficient_entropy_backward_kernel_d_weight.py",
+        "generalization_tests/tests/verl/068_test_efficient_entropy_backward_kernel_general_d_logits.py",
+        "generalization_tests/tests/verl/069_test_efficient_entropy_triton_kernel_epilogue_tp.py",
+        "generalization_tests/tests/verl/070_test_efficient_entropy_triton_epilogue_tp_update.py"
+      ],
+      "budget_seconds": 100
+    },
+    {
+      "group": "G5c",
+      "device": "any",
+      "test_functions": 4,
+      "kernels": 4,
+      "files": [
+        "generalization_tests/tests/liger/071_test__score_centering_kernel.py",
+        "generalization_tests/tests/verl/072_test_efficient_entropy_local_reduce_kernel.py",
+        "generalization_tests/tests/verl/073_test_efficient_entropy_tp_prepare_reduce_kernel.py",
+        "generalization_tests/tests/verl/074_test_efficient_entropy_tp_finalize_kernel.py"
+      ],
+      "budget_seconds": 100
+    },
+    {
+      "group": "G6a",
+      "device": "any",
+      "test_functions": 6,
+      "kernels": 6,
+      "files": [
+        "generalization_tests/tests/liger/075_test__fused_ce_tvd_forward_kernel.py",
+        "generalization_tests/tests/liger/076_test__fused_ce_tvd_backward_kernel.py",
+        "generalization_tests/tests/liger/077_test__swiglu_kernel_forward.py",
+        "generalization_tests/tests/liger/078_test__swiglu_kernel_forward_inference.py",
+        "generalization_tests/tests/liger/079_test__swiglu_fused_gate_up_forward_kernel.py",
+        "generalization_tests/tests/liger/080_test__swiglu_fused_gate_up_backward_kernel.py"
+      ],
+      "budget_seconds": 120
+    },
+    {
+      "group": "G6b",
+      "device": "npu",
+      "test_functions": 4,
+      "kernels": 7,
+      "files": [
+        "generalization_tests/tests/liger/36_test_rope_ascend.py",
+        "generalization_tests/tests/liger/37_test_rms_norm_ascend.py"
+      ],
+      "budget_seconds": 80
+    },
+    {
+      "group": "G7a",
+      "device": "npu",
+      "test_functions": 5,
+      "kernels": 5,
+      "files": [
+        "generalization_tests/tests/vllm_ascend/088_test__pack_qsa_group_indices_and_store_kv_kernel.py",
+        "generalization_tests/tests/vllm_ascend/089_test__compress_qsa_groups_norm_mrope_store_kernel.py",
+        "generalization_tests/tests/vllm_ascend/090_test__gdn_recoverssm_verify_kernel.py",
+        "generalization_tests/tests/vllm_ascend/091_test__score_paged_pool.py",
+        "generalization_tests/tests/vllm_ascend/092_test__expand_paged_indexer_groups.py"
+      ],
+      "budget_seconds": 100
+    },
+    {
+      "group": "G7b",
+      "device": "npu",
+      "test_functions": 4,
+      "kernels": 4,
+      "files": [
+        "generalization_tests/tests/vllm_ascend/093_test__read_c8_rows.py",
+        "generalization_tests/tests/vllm_ascend/094_test__flash_engram_batched_bf16_kernel.py",
+        "generalization_tests/tests/vllm_ascend/095_test__split_qkv_norm_rope_192_kernel.py",
+        "generalization_tests/tests/vllm_ascend/096_test__indexer_qkz_norm_rope_kernel.py"
+      ],
+      "budget_seconds": 80
+    },
+    {
+      "group": "G7c",
+      "device": "npu",
+      "test_functions": 7,
+      "kernels": 7,
+      "files": [
+        "generalization_tests/tests/mojo_opset/pr538_test_select_candidate_blocks.py",
+        "generalization_tests/tests/mojo_opset/pr550_test_rope_quant_insert.py",
+        "generalization_tests/tests/mojo_opset/pr562_test_gmm_swiglu_quant.py",
+        "generalization_tests/tests/mojo_opset/pr571_test_expand_pools_and_append_tail.py",
+        "generalization_tests/tests/mojo_opset/pr576_test_moe_router_topk.py",
+        "generalization_tests/tests/mojo_opset/pr591_test_kpool_decode_update_and_maybe_write_cache_batched.py",
+        "generalization_tests/tests/mojo_opset/pr606_test_recurrent_gated_delta_rule.py"
+      ],
+      "budget_seconds": 140
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "001",
+      "group": "G1a",
+      "file": "generalization_tests/tests/vllm/001_test__qsa_mqa_paged_uniform_kernel.py",
+      "test_function": "test_qsa_mqa_paged_uniform_kernel",
+      "kernels": [
+        "_qsa_mqa_paged_uniform_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L20"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L20"
+      ],
+      "device": "cuda",
+      "cat": "QSA-Indexer",
+      "desc": "Decode 侧 paged MQA：对压缩 key block 打分"
+    },
+    {
+      "case_id": "002",
+      "group": "G1a",
+      "file": "generalization_tests/tests/vllm/002_test__qsa_mqa_paged_prefill_kernel.py",
+      "test_function": "test_qsa_mqa_paged_prefill_kernel",
+      "kernels": [
+        "_qsa_mqa_paged_prefill_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L112"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L112"
+      ],
+      "device": "cuda",
+      "cat": "QSA-Indexer",
+      "desc": "Prefill 侧 paged MQA indexer 打分"
+    },
+    {
+      "case_id": "003",
+      "group": "G1a",
+      "file": "generalization_tests/tests/vllm/003_test__expand_qsa_indices_kernel.py",
+      "test_function": "test_expand_qsa_indices_kernel",
+      "kernels": [
+        "_expand_qsa_indices_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L223"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L223"
+      ],
+      "device": "cuda",
+      "cat": "QSA-Indexer",
+      "desc": "将选中的 micro-block 展开为 token 级索引"
+    },
+    {
+      "case_id": "004",
+      "group": "G1a",
+      "file": "generalization_tests/tests/vllm/004_test__build_qsa_metadata_kernel.py",
+      "test_function": "test_build_qsa_metadata_kernel",
+      "kernels": [
+        "_build_qsa_metadata_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/common/qsa_indexer.py#L210"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/qwen4_exp/common/qsa_indexer.py#L210"
+      ],
+      "device": "cuda",
+      "cat": "QSA-Indexer",
+      "desc": "构造 QSA 请求/槽位/block table 元数据"
+    },
+    {
+      "case_id": "005",
+      "group": "G1b",
+      "file": "generalization_tests/tests/vllm/005_test__qsa_sparse_paged_gqa_splitk_kernel.py",
+      "test_function": "test_qsa_sparse_paged_gqa_splitk_kernel",
+      "kernels": [
+        "_qsa_sparse_paged_gqa_splitk_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa.py#L75"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa.py#L75"
+      ],
+      "device": "cuda",
+      "cat": "QSA-Attn",
+      "desc": "稀疏 paged GQA 注意力（split-K）"
+    },
+    {
+      "case_id": "006",
+      "group": "G1b",
+      "file": "generalization_tests/tests/vllm/006_test__qsa_sparse_paged_decode_kernel.py",
+      "test_function": "test_qsa_sparse_paged_decode_kernel",
+      "kernels": [
+        "_qsa_sparse_paged_decode_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py#L124"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py#L124"
+      ],
+      "device": "cuda",
+      "cat": "QSA-Attn-FP8",
+      "desc": "FP8 路径下的稀疏 paged decode 注意力"
+    },
+    {
+      "case_id": "007",
+      "group": "G1b",
+      "file": "generalization_tests/tests/vllm/007_test__qsa_physical_slots_kernel.py",
+      "test_function": "test_qsa_physical_slots_kernel",
+      "kernels": [
+        "_qsa_physical_slots_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py#L29"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py#L29"
+      ],
+      "device": "cuda",
+      "cat": "QSA-Attn-FP8",
+      "desc": "逻辑索引映射到物理 KV slot"
+    },
+    {
+      "case_id": "008",
+      "group": "G2a",
+      "file": "generalization_tests/tests/vllm/008_test__indexer_k_norm_quant_insert_kernel.py",
+      "test_function": "test_indexer_k_norm_quant_insert_kernel",
+      "kernels": [
+        "_indexer_k_norm_quant_insert_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L83"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L83"
+      ],
+      "device": "cuda",
+      "cat": "DSA-Indexer",
+      "desc": "indexer K 的 RMSNorm + FP8 量化 + 插入 KV cache"
+    },
+    {
+      "case_id": "009",
+      "group": "G2a",
+      "file": "generalization_tests/tests/vllm/009_test__indexer_q_quant_fold_weights_kernel.py",
+      "test_function": "test_indexer_q_quant_fold_weights_kernel",
+      "kernels": [
+        "_indexer_q_quant_fold_weights_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L179"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L179"
+      ],
+      "device": "cuda",
+      "cat": "DSA-Indexer",
+      "desc": "indexer Q 量化，fold 进 RoPE 权重"
+    },
+    {
+      "case_id": "010",
+      "group": "G2a",
+      "file": "generalization_tests/tests/vllm/010_test__dsa_fused_prologue_kernel.py",
+      "test_function": "test_dsa_fused_prologue_kernel",
+      "kernels": [
+        "_dsa_fused_prologue_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L265"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L265"
+      ],
+      "device": "cuda",
+      "cat": "DSA-Indexer",
+      "desc": "Q 的 norm+RoPE+量化融合 prologue"
+    },
+    {
+      "case_id": "011",
+      "group": "G2a",
+      "file": "generalization_tests/tests/vllm/011_test__mxfp4_k_norm_quant_insert_kernel.py",
+      "test_function": "test_mxfp4_k_norm_quant_insert_kernel",
+      "kernels": [
+        "_mxfp4_k_norm_quant_insert_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L118"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L118"
+      ],
+      "device": "cuda",
+      "cat": "DSA-Indexer-MXFP4",
+      "desc": "MXFP4 路径 K 的 norm+量化+插入"
+    },
+    {
+      "case_id": "012",
+      "group": "G2a",
+      "file": "generalization_tests/tests/vllm/012_test__mxfp4_q_quant_kernel.py",
+      "test_function": "test_mxfp4_q_quant_kernel",
+      "kernels": [
+        "_mxfp4_q_quant_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L211"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L211"
+      ],
+      "device": "cuda",
+      "cat": "DSA-Indexer-MXFP4",
+      "desc": "MXFP4 路径 Q 量化（fp32x2→fp4x2 打包）"
+    },
+    {
+      "case_id": "013",
+      "group": "G2a",
+      "file": "generalization_tests/tests/vllm/013_test__mxfp4_fused_prologue_kernel.py",
+      "test_function": "test_mxfp4_fused_prologue_kernel",
+      "kernels": [
+        "_mxfp4_fused_prologue_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L317"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L317"
+      ],
+      "device": "cuda",
+      "cat": "DSA-Indexer-MXFP4",
+      "desc": "MXFP4 路径 Q 侧融合 prologue"
+    },
+    {
+      "case_id": "014",
+      "group": "G2b",
+      "file": "generalization_tests/tests/vllm/014_test__markov_step_kernel.py",
+      "test_function": "test_markov_step_kernel",
+      "kernels": [
+        "_markov_step_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/specialized_decode/drafter/markov.py#L125"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/specialized_decode/drafter/markov.py#L125"
+      ],
+      "device": "cuda",
+      "cat": "DSpark-Markov",
+      "desc": "Markov 链单步转移（嵌入×权重，tl.dot）"
+    },
+    {
+      "case_id": "015",
+      "group": "G2b",
+      "file": "generalization_tests/tests/vllm/015_test__markov_shard_step_kernel.py",
+      "test_function": "test_markov_shard_step_kernel",
+      "kernels": [
+        "_markov_shard_step_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/specialized_decode/drafter/markov.py#L585"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/specialized_decode/drafter/markov.py#L585"
+      ],
+      "device": "cuda",
+      "cat": "DSpark-Markov",
+      "desc": "分片版 Markov 步进"
+    },
+    {
+      "case_id": "016",
+      "group": "G2b",
+      "file": "generalization_tests/tests/vllm/016_test__kda_recoverssm_verify_kernel.py",
+      "test_function": "test_kda_recoverssm_verify_kernel",
+      "kernels": [
+        "_kda_recoverssm_verify_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/recoverssm.py#L64"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/kimi_k3/nvidia/ops/recoverssm.py#L64"
+      ],
+      "device": "cuda",
+      "cat": "RecoverSSM",
+      "desc": "递归重放 KDA 状态并验证草稿 token"
+    },
+    {
+      "case_id": "017",
+      "group": "G2c",
+      "file": "generalization_tests/tests/vllm/017_test__quantize_query_kernel.py",
+      "test_function": "test_quantize_query_kernel",
+      "kernels": [
+        "_quantize_query_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L130"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L130"
+      ],
+      "device": "cuda",
+      "cat": "IndexPool",
+      "desc": "indexer Q 的 RoPE+FWHT 旋转+MXFP8 量化"
+    },
+    {
+      "case_id": "018",
+      "group": "G2c",
+      "file": "generalization_tests/tests/vllm/018_test__pool_quantize_write_kernel.py",
+      "test_function": "test_pool_quantize_write_kernel",
+      "kernels": [
+        "_pool_quantize_write_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L199"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L199"
+      ],
+      "device": "cuda",
+      "cat": "IndexPool",
+      "desc": "门控选择 lane、池化、量化并写回 pool"
+    },
+    {
+      "case_id": "019",
+      "group": "G2c",
+      "file": "generalization_tests/tests/vllm/019_test__expand_groups_kernel.py",
+      "test_function": "test_expand_groups_kernel",
+      "kernels": [
+        "_expand_groups_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L427"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L427"
+      ],
+      "device": "cuda",
+      "cat": "IndexPool",
+      "desc": "将选中 group 展开为 token 级稀疏索引"
+    },
+    {
+      "case_id": "020",
+      "group": "G2c",
+      "file": "generalization_tests/tests/vllm/020_test__group_prefix.py",
+      "test_function": "test_group_prefix",
+      "kernels": [
+        "_group_prefix"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L13"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L13"
+      ],
+      "device": "cuda",
+      "cat": "IndexPool-Prep",
+      "desc": "按 group 起止计算前缀布局"
+    },
+    {
+      "case_id": "021",
+      "group": "G2c",
+      "file": "generalization_tests/tests/vllm/021_test__gather_groups.py",
+      "test_function": "test_gather_groups",
+      "kernels": [
+        "_gather_groups"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L25"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L25"
+      ],
+      "device": "cuda",
+      "cat": "IndexPool-Prep",
+      "desc": "按门控结果 gather 选中 group 的 KV"
+    },
+    {
+      "case_id": "022",
+      "group": "G2c",
+      "file": "generalization_tests/tests/vllm/022_test__query_metadata.py",
+      "test_function": "test_query_metadata",
+      "kernels": [
+        "_query_metadata"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L118"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L118"
+      ],
+      "device": "cuda",
+      "cat": "IndexPool-Prep",
+      "desc": "查询请求/槽位稀疏元数据"
+    },
+    {
+      "case_id": "023",
+      "group": "G2c",
+      "file": "generalization_tests/tests/vllm/023_test__write_tails.py",
+      "test_function": "test_write_tails",
+      "kernels": [
+        "_write_tails"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L169"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L169"
+      ],
+      "device": "cuda",
+      "cat": "IndexPool-Prep",
+      "desc": "追加写各 group 的尾部 KV"
+    },
+    {
+      "case_id": "024",
+      "group": "G2b",
+      "file": "generalization_tests/tests/vllm/024_test__fused_indexer_q_rope_quant_kernel.py",
+      "test_function": "test_fused_indexer_q_rope_quant_kernel",
+      "kernels": [
+        "_fused_indexer_q_rope_quant_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4/nvidia/indexer_fusion.py#L18"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/hy_v4/nvidia/indexer_fusion.py#L18"
+      ],
+      "device": "cuda",
+      "cat": "Indexer-Fusion",
+      "desc": "Q 的 RoPE+量化融合（压缩 indexer 路径）"
+    },
+    {
+      "case_id": "025",
+      "group": "G2b",
+      "file": "generalization_tests/tests/vllm/025_test__k_norm_rope.py",
+      "test_function": "test_k_norm_rope",
+      "kernels": [
+        "_k_norm_rope"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4/nvidia/indexer_fusion.py#L168"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/hy_v4/nvidia/indexer_fusion.py#L168"
+      ],
+      "device": "cuda",
+      "cat": "Indexer-Fusion",
+      "desc": "indexer K 的 norm+RoPE 融合"
+    },
+    {
+      "case_id": "026",
+      "group": "G3a",
+      "file": "generalization_tests/tests/fla/026_test_chunk_oja_fwd_kernel_h_blockdim64.py",
+      "test_function": "test_chunk_oja_fwd_kernel_h_blockdim64",
+      "kernels": [
+        "chunk_oja_fwd_kernel_h_blockdim64"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L47"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_h.py#L47"
+      ],
+      "device": "any",
+      "cat": "Oja2-Chunk",
+      "desc": "chunk 状态前向更新（blockdim64）"
+    },
+    {
+      "case_id": "027",
+      "group": "G3a",
+      "file": "generalization_tests/tests/fla/027_test_chunk_oja_bwd_kernel_dhu_blockdim64.py",
+      "test_function": "test_chunk_oja_bwd_kernel_dhu_blockdim64",
+      "kernels": [
+        "chunk_oja_bwd_kernel_dhu_blockdim64"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L286"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_h.py#L286"
+      ],
+      "device": "any",
+      "cat": "Oja2-Chunk",
+      "desc": "chunk 状态反向 dH/dU"
+    },
+    {
+      "case_id": "028",
+      "group": "G3a",
+      "file": "generalization_tests/tests/fla/028_test_chunk_gsa_bwd_k_kernel_dqkvg.py",
+      "test_function": "test_chunk_gsa_bwd_k_kernel_dqkvg",
+      "kernels": [
+        "chunk_gsa_bwd_k_kernel_dqkvg"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L557"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_h.py#L557"
+      ],
+      "device": "any",
+      "cat": "Oja2-Chunk",
+      "desc": "反向 dq/k/v/g 联合计算"
+    },
+    {
+      "case_id": "029",
+      "group": "G3a",
+      "file": "generalization_tests/tests/fla/029_test_chunk_oja_bwd_kernel_dvwg_h.py",
+      "test_function": "test_chunk_oja_bwd_kernel_dvwg_h",
+      "kernels": [
+        "chunk_oja_bwd_kernel_dvwg_h"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L703"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_h.py#L703"
+      ],
+      "device": "any",
+      "cat": "Oja2-Chunk",
+      "desc": "反向 dv/w/g（含状态）"
+    },
+    {
+      "case_id": "030",
+      "group": "G3a",
+      "file": "generalization_tests/tests/fla/030_test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter.py",
+      "test_function": "test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter",
+      "kernels": [
+        "chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_kkt.py#L98"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_kkt.py#L98"
+      ],
+      "device": "any",
+      "cat": "Oja2-KKT",
+      "desc": "KKT sub/inter 分块前向"
+    },
+    {
+      "case_id": "031",
+      "group": "G3a",
+      "file": "generalization_tests/tests/fla/031_test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra.py",
+      "test_function": "test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra",
+      "kernels": [
+        "chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_kkt.py#L181"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_kkt.py#L181"
+      ],
+      "device": "any",
+      "cat": "Oja2-KKT",
+      "desc": "KKT sub/intra 分块前向"
+    },
+    {
+      "case_id": "032",
+      "group": "G3a",
+      "file": "generalization_tests/tests/fla/032_test_chunk_scaled_dot_kkt_bwd_kernel_gk.py",
+      "test_function": "test_chunk_scaled_dot_kkt_bwd_kernel_gk",
+      "kernels": [
+        "chunk_scaled_dot_kkt_bwd_kernel_gk"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_kkt.py#L248"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_kkt.py#L248"
+      ],
+      "device": "any",
+      "cat": "Oja2-KKT",
+      "desc": "KKT 反向（门控 k 版）"
+    },
+    {
+      "case_id": "033",
+      "group": "G3b",
+      "file": "generalization_tests/tests/fla/033_test_chunk_oja_fwd_inter.py",
+      "test_function": "test_chunk_oja_fwd_inter",
+      "kernels": [
+        "chunk_oja_fwd_inter"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L35"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_o.py#L35"
+      ],
+      "device": "any",
+      "cat": "Oja2-Out",
+      "desc": "chunk 输出 inter 部分"
+    },
+    {
+      "case_id": "034",
+      "group": "G3b",
+      "file": "generalization_tests/tests/fla/034_test_chunk_oja_fwd_intra.py",
+      "test_function": "test_chunk_oja_fwd_intra",
+      "kernels": [
+        "chunk_oja_fwd_intra"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L120"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_o.py#L120"
+      ],
+      "device": "any",
+      "cat": "Oja2-Out",
+      "desc": "chunk 输出 intra 部分"
+    },
+    {
+      "case_id": "035",
+      "group": "G3b",
+      "file": "generalization_tests/tests/fla/035_test_chunk_oja_bwd_kernel_dA.py",
+      "test_function": "test_chunk_oja_bwd_kernel_dA",
+      "kernels": [
+        "chunk_oja_bwd_kernel_dA"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L283"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_o.py#L283"
+      ],
+      "device": "any",
+      "cat": "Oja2-Out",
+      "desc": "chunk attention 矩阵反向"
+    },
+    {
+      "case_id": "036",
+      "group": "G3b",
+      "file": "generalization_tests/tests/fla/036_test_chunk_oja_bwd_kernel_dqk.py",
+      "test_function": "test_chunk_oja_bwd_kernel_dqk",
+      "kernels": [
+        "chunk_oja_bwd_kernel_dqk"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L435"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_o.py#L435"
+      ],
+      "device": "any",
+      "cat": "Oja2-Out",
+      "desc": "反向 dq/dk"
+    },
+    {
+      "case_id": "037",
+      "group": "G3b",
+      "file": "generalization_tests/tests/fla/037_test_chunk_oja_bwd_kernel_dv_o.py",
+      "test_function": "test_chunk_oja_bwd_kernel_dv_o",
+      "kernels": [
+        "chunk_oja_bwd_kernel_dv_o"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L583"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_o.py#L583"
+      ],
+      "device": "any",
+      "cat": "Oja2-Out",
+      "desc": "反向 dv/do"
+    },
+    {
+      "case_id": "038",
+      "group": "G3c",
+      "file": "generalization_tests/tests/fla/038_test_chunk_gdn2_fwd_kernel_wy.py",
+      "test_function": "test_chunk_gdn2_fwd_kernel_wy",
+      "kernels": [
+        "chunk_gdn2_fwd_kernel_wy"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_wy.py#L52"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_fwd_wy.py#L52"
+      ],
+      "device": "any",
+      "cat": "GDN2-WY",
+      "desc": "WY 表示前向"
+    },
+    {
+      "case_id": "039",
+      "group": "G3c",
+      "file": "generalization_tests/tests/fla/039_test_chunk_gdn2_fwd_kernel_inter_solve.py",
+      "test_function": "test_chunk_gdn2_fwd_kernel_inter_solve",
+      "kernels": [
+        "chunk_gdn2_fwd_kernel_inter_solve"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_intra.py#L152"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_fwd_intra.py#L152"
+      ],
+      "device": "any",
+      "cat": "GDN2-Chunk",
+      "desc": "chunk 间状态求解（融合版）"
+    },
+    {
+      "case_id": "040",
+      "group": "G3c",
+      "file": "generalization_tests/tests/fla/040_test_chunk_gdn2_fwd_kernel_intra_sub_chunk.py",
+      "test_function": "test_chunk_gdn2_fwd_kernel_intra_sub_chunk",
+      "kernels": [
+        "chunk_gdn2_fwd_kernel_intra_sub_chunk"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_intra.py#L36"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_fwd_intra.py#L36"
+      ],
+      "device": "any",
+      "cat": "GDN2-Chunk",
+      "desc": "子 chunk 内前向"
+    },
+    {
+      "case_id": "041",
+      "group": "G3c",
+      "file": "generalization_tests/tests/fla/041_test_chunk_gdn2_fwd_kernel_intra_token_parallel.py",
+      "test_function": "test_chunk_gdn2_fwd_kernel_intra_token_parallel",
+      "kernels": [
+        "chunk_gdn2_fwd_kernel_intra_token_parallel"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_intra.py#L419"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_fwd_intra.py#L419"
+      ],
+      "device": "any",
+      "cat": "GDN2-Chunk",
+      "desc": "token 级并行 intra 前向"
+    },
+    {
+      "case_id": "042",
+      "group": "G3c",
+      "file": "generalization_tests/tests/fla/042_test_chunk_gdn2_bwd_kernel_wy_dqkg.py",
+      "test_function": "test_chunk_gdn2_bwd_kernel_wy_dqkg",
+      "kernels": [
+        "chunk_gdn2_bwd_kernel_wy_dqkg"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_bwd_wy.py#L40"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_bwd_wy.py#L40"
+      ],
+      "device": "any",
+      "cat": "GDN2-WY",
+      "desc": "WY 反向 dq/k/g 融合"
+    },
+    {
+      "case_id": "043",
+      "group": "G3c",
+      "file": "generalization_tests/tests/fla/043_test_chunk_gdn2_bwd_kernel_intra.py",
+      "test_function": "test_chunk_gdn2_bwd_kernel_intra",
+      "kernels": [
+        "chunk_gdn2_bwd_kernel_intra"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_bwd_intra.py#L35"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gdn2/chunk_bwd_intra.py#L35"
+      ],
+      "device": "any",
+      "cat": "GDN2-Chunk",
+      "desc": "intra 反向"
+    },
+    {
+      "case_id": "044",
+      "group": "G3c",
+      "file": "generalization_tests/tests/fla/044_test_fused_recurrent_gdn2_fwd_kernel.py",
+      "test_function": "test_fused_recurrent_gdn2_fwd_kernel",
+      "kernels": [
+        "fused_recurrent_gdn2_fwd_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/fused_recurrent.py#L62"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gdn2/fused_recurrent.py#L62"
+      ],
+      "device": "any",
+      "cat": "GDN2-Decode",
+      "desc": "递归解码前向"
+    },
+    {
+      "case_id": "045",
+      "group": "G4a",
+      "file": "generalization_tests/tests/vllm/045_test__direct_scores.py",
+      "test_function": "test_direct_scores",
+      "kernels": [
+        "_direct_scores"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_indexer_scores.py#L13"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/step5/common/ops/sparse_indexer_scores.py#L13"
+      ],
+      "device": "cuda",
+      "cat": "CSA-Indexer",
+      "desc": "FP8 index keys 直接打分（含 tl.dot）"
+    },
+    {
+      "case_id": "046",
+      "group": "G4a",
+      "file": "generalization_tests/tests/vllm/046_test__paged_scores_sm90.py",
+      "test_function": "test_paged_scores_sm90",
+      "kernels": [
+        "_paged_scores_sm90"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_indexer_scores.py#L195"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/step5/common/ops/sparse_indexer_scores.py#L195"
+      ],
+      "device": "cuda",
+      "cat": "CSA-Indexer",
+      "desc": "paged summary keys 打分（SM90 路径）"
+    },
+    {
+      "case_id": "047",
+      "group": "G4a",
+      "file": "generalization_tests/tests/vllm/047_test__stable_topk_regions.py",
+      "test_function": "test_stable_topk_regions",
+      "kernels": [
+        "_stable_topk_regions"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_indexer.py#L493"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/step5/common/ops/sparse_indexer.py#L493"
+      ],
+      "device": "cuda",
+      "cat": "CSA-Indexer",
+      "desc": "稳定排序的 region top-k 选择"
+    },
+    {
+      "case_id": "048",
+      "group": "G4a",
+      "file": "generalization_tests/tests/vllm/048_test__sparse_decode_split.py",
+      "test_function": "test_sparse_decode_split",
+      "kernels": [
+        "_sparse_decode_split"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_decode_attention.py#L24"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/step5/common/ops/sparse_decode_attention.py#L24"
+      ],
+      "device": "cuda",
+      "cat": "CSA-Attn",
+      "desc": "按 region 直接读 paged KV 的 split 解码（免 gather）"
+    },
+    {
+      "case_id": "049",
+      "group": "G4a",
+      "file": "generalization_tests/tests/vllm/049_test__update_decode.py",
+      "test_function": "test_update_decode",
+      "kernels": [
+        "_update_decode"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/summary_update.py#L104"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/step5/common/ops/summary_update.py#L104"
+      ],
+      "device": "cuda",
+      "cat": "CSA-Summary",
+      "desc": "decode 步 region 摘要在线 softmax 更新"
+    },
+    {
+      "case_id": "050",
+      "group": "G4a",
+      "file": "generalization_tests/tests/vllm/050_test__update_verify.py",
+      "test_function": "test_update_verify",
+      "kernels": [
+        "_update_verify"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/summary_update.py#L163"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/step5/common/ops/summary_update.py#L163"
+      ],
+      "device": "cuda",
+      "cat": "CSA-Summary",
+      "desc": "投机解码 verify 步摘要更新"
+    },
+    {
+      "case_id": "051",
+      "group": "G4a",
+      "file": "generalization_tests/tests/vllm/051_test__update_prefill.py",
+      "test_function": "test_update_prefill",
+      "kernels": [
+        "_update_prefill"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/summary_update.py#L286"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/step5/common/ops/summary_update.py#L286"
+      ],
+      "device": "cuda",
+      "cat": "CSA-Summary",
+      "desc": "prefill 步摘要更新（八行一压缩）"
+    },
+    {
+      "case_id": "052",
+      "group": "G4a",
+      "file": "generalization_tests/tests/vllm/052_test__joint_prepare.py",
+      "test_function": "test_joint_prepare",
+      "kernels": [
+        "_joint_prepare"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/nvidia/ops/qkv_indexer_norm_rope.py#L136"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/step5/nvidia/ops/qkv_indexer_norm_rope.py#L136"
+      ],
+      "device": "cuda",
+      "cat": "Step5-Prologue",
+      "desc": "attention QKV 与 indexer Q/K 联合准备（一次 launch）"
+    },
+    {
+      "case_id": "053",
+      "group": "G4b",
+      "file": "generalization_tests/tests/sglang/053_test__merge_candidates.py",
+      "test_function": "test_merge_candidates",
+      "kernels": [
+        "_merge_candidates"
+      ],
+      "source_urls": [
+        "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/attention/minimax_sparse/decode/indexer_cp.py#L257"
+      ],
+      "local_sources": [
+        "upstream_repos/sglang/python/sglang/kernels/ops/attention/minimax_sparse/decode/indexer_cp.py#L257"
+      ],
+      "device": "any",
+      "cat": "MiniMax-Indexer",
+      "desc": "CP 分片候选合并（NPU 侧 sharded_indexer.py:357 同名核）"
+    },
+    {
+      "case_id": "054",
+      "group": "G4b",
+      "file": "generalization_tests/tests/sglang/054_test__pack.py",
+      "test_function": "test_pack",
+      "kernels": [
+        "_pack"
+      ],
+      "source_urls": [
+        "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/attention/minimax_sparse/decode/indexer_cp.py#L195"
+      ],
+      "local_sources": [
+        "upstream_repos/sglang/python/sglang/kernels/ops/attention/minimax_sparse/decode/indexer_cp.py#L195"
+      ],
+      "device": "any",
+      "cat": "通用-Pack",
+      "desc": "同名内核 3 处：MiniMax indexer block 打包、Winograd Conv3D 输入重排（winograd_conv3d_triton.py:122）、MoE FP8 打包（moe_fp8_packet.py:13）；NPU 侧 qsa_topk.py:309"
+    },
+    {
+      "case_id": "055",
+      "group": "G4b",
+      "file": "generalization_tests/tests/sglang/055_test__rmsnorm_kernel.py",
+      "test_function": "test_rmsnorm_kernel",
+      "kernels": [
+        "_rmsnorm_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/diffusion/norm/h3_vae_fused_norm.py#L24"
+      ],
+      "local_sources": [
+        "upstream_repos/sglang/python/sglang/kernels/ops/diffusion/norm/h3_vae_fused_norm.py#L24"
+      ],
+      "device": "any",
+      "cat": "Diffusion-Norm",
+      "desc": "H3 VAE 融合 RMSNorm（NPU 侧 rmsnorm_cast_before_weight.py:34）"
+    },
+    {
+      "case_id": "056",
+      "group": "G1b",
+      "file": "generalization_tests/tests/vllm/056_test__silu_mul_kernel.py",
+      "test_function": "test_silu_mul_kernel",
+      "kernels": [
+        "_silu_mul_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/models/beam/nvidia/activation.py#L11"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/models/beam/nvidia/activation.py#L11"
+      ],
+      "device": "cuda",
+      "cat": "Activation",
+      "desc": "SiLU×mul 逐元素核（nvidia/amd beam 各一份；NPU 侧 silu_mul.py:25）"
+    },
+    {
+      "case_id": "057",
+      "group": "G4b",
+      "file": "generalization_tests/tests/sglang/057_test__situ_kernel.py",
+      "test_function": "test_situ_kernel",
+      "kernels": [
+        "_situ_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/diffusion/activation/situ_softcap_mul_bitexact.py#L100"
+      ],
+      "local_sources": [
+        "upstream_repos/sglang/python/sglang/kernels/ops/diffusion/activation/situ_softcap_mul_bitexact.py#L100"
+      ],
+      "device": "cuda",
+      "cat": "Diffusion-Act",
+      "desc": "softcap 乘法 bitexact 核（NPU 侧 situ.py:12）"
+    },
+    {
+      "case_id": "058",
+      "group": "G4b",
+      "file": "generalization_tests/tests/vllm/058_test__suffix_local_scan_kernel.py",
+      "test_function": "test_suffix_local_scan_kernel",
+      "kernels": [
+        "_suffix_local_scan_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L74"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L74"
+      ],
+      "device": "cuda",
+      "cat": "SpecDecode-Suffix",
+      "desc": "suffix 草稿局部滑窗扫描（NPU 侧 suffix_local_scan.py:13）"
+    },
+    {
+      "case_id": "059",
+      "group": "G4b",
+      "file": "generalization_tests/tests/vllm/059_test__suffix_finalize_kernel.py",
+      "test_function": "test_suffix_finalize_kernel",
+      "kernels": [
+        "_suffix_finalize_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L255"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L255"
+      ],
+      "device": "cuda",
+      "cat": "SpecDecode-Suffix",
+      "desc": "suffix 结果收敛/提交（NPU 侧 suffix_finalize.py:19）"
+    },
+    {
+      "case_id": "060",
+      "group": "G4b",
+      "file": "generalization_tests/tests/vllm/060_test__suffix_observe_kernel.py",
+      "test_function": "test_suffix_observe_kernel",
+      "kernels": [
+        "_suffix_observe_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L358"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L358"
+      ],
+      "device": "cuda",
+      "cat": "SpecDecode-Suffix",
+      "desc": "suffix 观测/统计（NPU 侧 suffix_observe.py:36）"
+    },
+    {
+      "case_id": "061",
+      "group": "G4b",
+      "file": "generalization_tests/tests/vllm/061_test__suffix_ingest_kernel.py",
+      "test_function": "test_suffix_ingest_kernel",
+      "kernels": [
+        "_suffix_ingest_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L397"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L397"
+      ],
+      "device": "cuda",
+      "cat": "SpecDecode-Suffix",
+      "desc": "suffix 语料摄入（NPU 侧 suffix_corpus.py:146）"
+    },
+    {
+      "case_id": "062",
+      "group": "G5a",
+      "file": "generalization_tests/tests/verl/062_test_efficient_entropy_kernel_general_mainloop.py",
+      "test_function": "test_efficient_entropy_kernel_general_mainloop",
+      "kernels": [
+        "efficient_entropy_kernel_general_mainloop"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L193"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L193"
+      ],
+      "device": "cuda",
+      "cat": "RL-Entropy",
+      "desc": "线性交叉熵高效熵主循环（NPU 版 lce_asc.py:161，两表共有）"
+    },
+    {
+      "case_id": "063",
+      "group": "G5a",
+      "file": "generalization_tests/tests/verl/063_test_efficient_entropy_triton_kernel_epilogue.py",
+      "test_function": "test_efficient_entropy_triton_kernel_epilogue",
+      "kernels": [
+        "efficient_entropy_triton_kernel_epilogue"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L403"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L403"
+      ],
+      "device": "cuda",
+      "cat": "RL-Entropy",
+      "desc": "熵 kernel epilogue（NPU 版 lce_asc.py:404）"
+    },
+    {
+      "case_id": "064",
+      "group": "G5a",
+      "file": "generalization_tests/tests/verl/064_test_efficient_entropy_backward_kernel_general_mainloop_MN.py",
+      "test_function": "test_efficient_entropy_backward_kernel_general_mainloop_MN",
+      "kernels": [
+        "efficient_entropy_backward_kernel_general_mainloop_MN"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L889"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L889"
+      ],
+      "device": "cuda",
+      "cat": "RL-Entropy",
+      "desc": "熵反向主循环 MN（NPU 版 lce_asc.py:1039）"
+    },
+    {
+      "case_id": "065",
+      "group": "G5a",
+      "file": "generalization_tests/tests/verl/065_test_efficient_entropy_backward_kernel_general_d_logits_split_N.py",
+      "test_function": "test_efficient_entropy_backward_kernel_general_d_logits_split_N",
+      "kernels": [
+        "efficient_entropy_backward_kernel_general_d_logits_split_N"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1581"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1581"
+      ],
+      "device": "cuda",
+      "cat": "RL-Entropy",
+      "desc": "熵反向 d_logits split-N（NPU 版 lce_asc.py:887）"
+    },
+    {
+      "case_id": "066",
+      "group": "G5a",
+      "file": "generalization_tests/tests/verl/066_test_efficient_entropy_backward_kernel_d_hidden.py",
+      "test_function": "test_efficient_entropy_backward_kernel_d_hidden",
+      "kernels": [
+        "efficient_entropy_backward_kernel_d_hidden"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1136"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1136"
+      ],
+      "device": "cuda",
+      "cat": "RL-Entropy",
+      "desc": "熵反向 hidden 梯度"
+    },
+    {
+      "case_id": "067",
+      "group": "G5b",
+      "file": "generalization_tests/tests/verl/067_test_efficient_entropy_backward_kernel_d_weight.py",
+      "test_function": "test_efficient_entropy_backward_kernel_d_weight",
+      "kernels": [
+        "efficient_entropy_backward_kernel_d_weight"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1263"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1263"
+      ],
+      "device": "cuda",
+      "cat": "RL-Entropy",
+      "desc": "熵反向 weight 梯度"
+    },
+    {
+      "case_id": "068",
+      "group": "G5b",
+      "file": "generalization_tests/tests/verl/068_test_efficient_entropy_backward_kernel_general_d_logits.py",
+      "test_function": "test_efficient_entropy_backward_kernel_general_d_logits",
+      "kernels": [
+        "efficient_entropy_backward_kernel_general_d_logits"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1384"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1384"
+      ],
+      "device": "cuda",
+      "cat": "RL-Entropy",
+      "desc": "熵反向 d_logits（通用版）"
+    },
+    {
+      "case_id": "069",
+      "group": "G5b",
+      "file": "generalization_tests/tests/verl/069_test_efficient_entropy_triton_kernel_epilogue_tp.py",
+      "test_function": "test_efficient_entropy_triton_kernel_epilogue_tp",
+      "kernels": [
+        "efficient_entropy_triton_kernel_epilogue_tp"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L496"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L496"
+      ],
+      "device": "cuda",
+      "cat": "RL-Entropy",
+      "desc": "熵 epilogue TP 分片版"
+    },
+    {
+      "case_id": "070",
+      "group": "G5b",
+      "file": "generalization_tests/tests/verl/070_test_efficient_entropy_triton_epilogue_tp_update.py",
+      "test_function": "test_efficient_entropy_triton_epilogue_tp_update",
+      "kernels": [
+        "efficient_entropy_triton_epilogue_tp_update"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L572"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L572"
+      ],
+      "device": "cuda",
+      "cat": "RL-Entropy",
+      "desc": "熵 epilogue TP 更新"
+    },
+    {
+      "case_id": "071",
+      "group": "G5c",
+      "file": "generalization_tests/tests/liger/071_test__score_centering_kernel.py",
+      "test_function": "test_score_centering_kernel",
+      "kernels": [
+        "_score_centering_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/fused_linear_score_centering.py#L93"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/fused_linear_score_centering.py#L93"
+      ],
+      "device": "any",
+      "cat": "训练-CE",
+      "desc": "fused linear CE 的 score centering（logits 居中，liger-kernel 新增）"
+    },
+    {
+      "case_id": "072",
+      "group": "G5c",
+      "file": "generalization_tests/tests/verl/072_test_efficient_entropy_local_reduce_kernel.py",
+      "test_function": "test_efficient_entropy_local_reduce_kernel",
+      "kernels": [
+        "efficient_entropy_local_reduce_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L293"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L293"
+      ],
+      "device": "npu",
+      "cat": "RL-Entropy",
+      "desc": "熵局部归并（lce_asc NPU 专属）"
+    },
+    {
+      "case_id": "073",
+      "group": "G5c",
+      "file": "generalization_tests/tests/verl/073_test_efficient_entropy_tp_prepare_reduce_kernel.py",
+      "test_function": "test_efficient_entropy_tp_prepare_reduce_kernel",
+      "kernels": [
+        "efficient_entropy_tp_prepare_reduce_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L502"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L502"
+      ],
+      "device": "npu",
+      "cat": "RL-Entropy",
+      "desc": "TP reduce 准备（lce_asc NPU 专属）"
+    },
+    {
+      "case_id": "074",
+      "group": "G5c",
+      "file": "generalization_tests/tests/verl/074_test_efficient_entropy_tp_finalize_kernel.py",
+      "test_function": "test_efficient_entropy_tp_finalize_kernel",
+      "kernels": [
+        "efficient_entropy_tp_finalize_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L547"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L547"
+      ],
+      "device": "npu",
+      "cat": "RL-Entropy",
+      "desc": "TP finalize（lce_asc NPU 专属）"
+    },
+    {
+      "case_id": "075",
+      "group": "G6a",
+      "file": "generalization_tests/tests/liger/075_test__fused_ce_tvd_forward_kernel.py",
+      "test_function": "test_fused_ce_tvd_forward_kernel",
+      "kernels": [
+        "_fused_ce_tvd_forward_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/fused_ce_tvd.py#L46"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/fused_ce_tvd.py#L46"
+      ],
+      "device": "any",
+      "cat": "训练-CE",
+      "desc": "fused CE + TVD 正则前向（GRPO/RL 损失，Q3 新增）"
+    },
+    {
+      "case_id": "076",
+      "group": "G6a",
+      "file": "generalization_tests/tests/liger/076_test__fused_ce_tvd_backward_kernel.py",
+      "test_function": "test_fused_ce_tvd_backward_kernel",
+      "kernels": [
+        "_fused_ce_tvd_backward_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/fused_ce_tvd.py#L152"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/fused_ce_tvd.py#L152"
+      ],
+      "device": "any",
+      "cat": "训练-CE",
+      "desc": "fused CE + TVD 反向"
+    },
+    {
+      "case_id": "077",
+      "group": "G6a",
+      "file": "generalization_tests/tests/liger/077_test__swiglu_kernel_forward.py",
+      "test_function": "test_swiglu_kernel_forward",
+      "kernels": [
+        "_swiglu_kernel_forward"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/mlp.py#L81"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/mlp.py#L81"
+      ],
+      "device": "cuda",
+      "cat": "SwiGLU-MLP",
+      "desc": "LigerMLP SwiGLU 前向（MLP 主路径重写版）"
+    },
+    {
+      "case_id": "078",
+      "group": "G6a",
+      "file": "generalization_tests/tests/liger/078_test__swiglu_kernel_forward_inference.py",
+      "test_function": "test_swiglu_kernel_forward_inference",
+      "kernels": [
+        "_swiglu_kernel_forward_inference"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/mlp.py#L175"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/mlp.py#L175"
+      ],
+      "device": "cuda",
+      "cat": "SwiGLU-MLP",
+      "desc": "SwiGLU 推理前向"
+    },
+    {
+      "case_id": "079",
+      "group": "G6a",
+      "file": "generalization_tests/tests/liger/079_test__swiglu_fused_gate_up_forward_kernel.py",
+      "test_function": "test_swiglu_fused_gate_up_forward_kernel",
+      "kernels": [
+        "_swiglu_fused_gate_up_forward_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/swiglu.py#L325"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/swiglu.py#L325"
+      ],
+      "device": "any",
+      "cat": "SwiGLU-MLP",
+      "desc": "gate_up 投影 + SwiGLU 融合前向"
+    },
+    {
+      "case_id": "080",
+      "group": "G6a",
+      "file": "generalization_tests/tests/liger/080_test__swiglu_fused_gate_up_backward_kernel.py",
+      "test_function": "test_swiglu_fused_gate_up_backward_kernel",
+      "kernels": [
+        "_swiglu_fused_gate_up_backward_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/swiglu.py#L347"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/swiglu.py#L347"
+      ],
+      "device": "any",
+      "cat": "SwiGLU-MLP",
+      "desc": "gate_up + SwiGLU 融合反向"
+    },
+    {
+      "case_id": "081",
+      "group": "G6b",
+      "file": "generalization_tests/tests/liger/36_test_rope_ascend.py",
+      "test_function": "test_rope_bnsd_and_bnsd_qk",
+      "kernels": [
+        "_triton_rope_bnsd",
+        "_triton_rope_bnsd_qk"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L233",
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L294"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L233",
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L294"
+      ],
+      "device": "npu",
+      "cat": "RoPE",
+      "desc": "RoPE BNSD 布局主入口（Ascend）"
+    },
+    {
+      "case_id": "082",
+      "group": "G6b",
+      "file": "generalization_tests/tests/liger/36_test_rope_ascend.py",
+      "test_function": "test_rope_bsnd_and_bsnd_qk",
+      "kernels": [
+        "_triton_rope_bsnd",
+        "_triton_rope_bsnd_qk"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L394",
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L498"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L394",
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L498"
+      ],
+      "device": "npu",
+      "cat": "RoPE",
+      "desc": "RoPE BSND 布局（Ascend）"
+    },
+    {
+      "case_id": "083",
+      "group": "G6b",
+      "file": "generalization_tests/tests/liger/37_test_rms_norm_ascend.py",
+      "test_function": "test_rms_norm_forward_row_and_tiled",
+      "kernels": [
+        "_rms_norm_forward_row",
+        "_rms_norm_forward_tiled"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L42",
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L190"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L42",
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L190"
+      ],
+      "device": "npu",
+      "cat": "RMSNorm",
+      "desc": "RMSNorm 前向行切分（Ascend）"
+    },
+    {
+      "case_id": "084",
+      "group": "G6b",
+      "file": "generalization_tests/tests/liger/37_test_rms_norm_ascend.py",
+      "test_function": "test_rms_norm_forward_fused_2d",
+      "kernels": [
+        "_rms_norm_forward_fused_2d"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L110"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L110"
+      ],
+      "device": "npu",
+      "cat": "RMSNorm",
+      "desc": "RMSNorm 前向 2D 融合（Ascend）"
+    },
+    {
+      "case_id": "085",
+      "group": "G7a",
+      "file": "generalization_tests/tests/vllm_ascend/088_test__pack_qsa_group_indices_and_store_kv_kernel.py",
+      "test_function": "test_pack_qsa_group_indices_and_store_kv_kernel",
+      "kernels": [
+        "_pack_qsa_group_indices_and_store_kv_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L860"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L860"
+      ],
+      "device": "npu",
+      "cat": "QSA-Attn",
+      "desc": "QSA 压缩块索引打包 + KV 行写入融合（NPU 版）"
+    },
+    {
+      "case_id": "086",
+      "group": "G7a",
+      "file": "generalization_tests/tests/vllm_ascend/089_test__compress_qsa_groups_norm_mrope_store_kernel.py",
+      "test_function": "test_compress_qsa_groups_norm_mrope_store_kernel",
+      "kernels": [
+        "_compress_qsa_groups_norm_mrope_store_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L981"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L981"
+      ],
+      "device": "npu",
+      "cat": "QSA-Attn",
+      "desc": "group 压缩 + Gemma RMSNorm + M-RoPE + 写 cache 四合一"
+    },
+    {
+      "case_id": "087",
+      "group": "G7a",
+      "file": "generalization_tests/tests/vllm_ascend/090_test__gdn_recoverssm_verify_kernel.py",
+      "test_function": "test_gdn_recoverssm_verify_kernel",
+      "kernels": [
+        "_gdn_recoverssm_verify_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/gdn/gdn_recoverssm_verify.py#L16"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/gdn/gdn_recoverssm_verify.py#L16"
+      ],
+      "device": "npu",
+      "cat": "RecoverSSM",
+      "desc": "GDN 状态重放 + 草稿 token 验证"
+    },
+    {
+      "case_id": "088",
+      "group": "G7a",
+      "file": "generalization_tests/tests/vllm_ascend/091_test__score_paged_pool.py",
+      "test_function": "test_score_paged_pool",
+      "kernels": [
+        "_score_paged_pool"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/indexpool_scores.py#L71"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/hy_v4_flash/indexpool_scores.py#L71"
+      ],
+      "device": "npu",
+      "cat": "IndexPool",
+      "desc": "paged pool 分块打分（indexer 主路径）"
+    },
+    {
+      "case_id": "089",
+      "group": "G7a",
+      "file": "generalization_tests/tests/vllm_ascend/092_test__expand_paged_indexer_groups.py",
+      "test_function": "test_expand_paged_indexer_groups",
+      "kernels": [
+        "_expand_paged_indexer_groups"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/select_indexpool.py#L371"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/hy_v4_flash/select_indexpool.py#L371"
+      ],
+      "device": "npu",
+      "cat": "IndexPool",
+      "desc": "选中 group 按页展开为 token 级稀疏索引"
+    },
+    {
+      "case_id": "090",
+      "group": "G7b",
+      "file": "generalization_tests/tests/vllm_ascend/093_test__read_c8_rows.py",
+      "test_function": "test_read_c8_rows",
+      "kernels": [
+        "_read_c8_rows"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/c8_sparse_attention.py#L144"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/hy_v4_flash/c8_sparse_attention.py#L144"
+      ],
+      "device": "npu",
+      "cat": "C8-Sparse-Attn",
+      "desc": "C8 压缩行稀疏读取（注意力 KV 供给主路径）"
+    },
+    {
+      "case_id": "091",
+      "group": "G7b",
+      "file": "generalization_tests/tests/vllm_ascend/094_test__flash_engram_batched_bf16_kernel.py",
+      "test_function": "test_flash_engram_batched_bf16_kernel",
+      "kernels": [
+        "_flash_engram_batched_bf16_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/engram_lookup.py#L138"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/hy_v4_flash/engram_lookup.py#L138"
+      ],
+      "device": "npu",
+      "cat": "Engram",
+      "desc": "多头 n-gram hash 批量查表（bf16 快路径）"
+    },
+    {
+      "case_id": "092",
+      "group": "G7b",
+      "file": "generalization_tests/tests/vllm_ascend/095_test__split_qkv_norm_rope_192_kernel.py",
+      "test_function": "test_split_qkv_norm_rope_192_kernel",
+      "kernels": [
+        "_split_qkv_norm_rope_192_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/step5/fused_qknorm_rope.py#L40"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/step5/fused_qknorm_rope.py#L40"
+      ],
+      "device": "npu",
+      "cat": "Step5-Prologue",
+      "desc": "QKV 192 维切分 + norm + RoPE 融合"
+    },
+    {
+      "case_id": "093",
+      "group": "G7b",
+      "file": "generalization_tests/tests/vllm_ascend/096_test__indexer_qkz_norm_rope_kernel.py",
+      "test_function": "test_indexer_qkz_norm_rope_kernel",
+      "kernels": [
+        "_indexer_qkz_norm_rope_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/step5/indexer_qkz_norm_rope.py#L319"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/step5/indexer_qkz_norm_rope.py#L319"
+      ],
+      "device": "npu",
+      "cat": "CSA-Indexer",
+      "desc": "indexer Q/K/Z norm + RoPE 融合"
+    },
+    {
+      "case_id": "094",
+      "group": "G7c",
+      "file": "generalization_tests/tests/mojo_opset/pr550_test_rope_quant_insert.py",
+      "test_function": "test_rope_quant_insert",
+      "kernels": [
+        "rope_quant_insert"
+      ],
+      "source_urls": [
+        "https://github.com/XPU-Forces/mojo_opset/pull/550"
+      ],
+      "local_sources": [
+        "upstream_repos/mojo_opset_prs/pr550_mojo_opset_functions_rope_quant_insert.py",
+        "upstream_repos/mojo_opset_prs/pr550_mojo_opset_kernels_npu_a2_triton_rope_quant_insert.py",
+        "upstream_repos/mojo_opset_prs/pr550_mojo_opset_kernels_npu_a5_triton_rope_quant_insert.py",
+        "upstream_repos/mojo_opset_prs/pr550_mojo_opset_kernels_torch_rope_quant_insert.py",
+        "upstream_repos/mojo_opset_prs/pr550_tests_functions_test_rope_quant_insert.py"
+      ],
+      "device": "npu",
+      "cat": "",
+      "desc": ""
+    },
+    {
+      "case_id": "095",
+      "group": "G7c",
+      "file": "generalization_tests/tests/mojo_opset/pr538_test_select_candidate_blocks.py",
+      "test_function": "test_select_candidate_blocks",
+      "kernels": [
+        "select_candidate_blocks"
+      ],
+      "source_urls": [
+        "https://github.com/XPU-Forces/mojo_opset/pull/538"
+      ],
+      "local_sources": [
+        "upstream_repos/mojo_opset_prs/pr538_mojo_opset_functions_candidate_blocks.py",
+        "upstream_repos/mojo_opset_prs/pr538_mojo_opset_kernels_npu_a2_triton_candidate_blocks.py",
+        "upstream_repos/mojo_opset_prs/pr538_mojo_opset_kernels_npu_a5_triton_candidate_blocks.py",
+        "upstream_repos/mojo_opset_prs/pr538_mojo_opset_kernels_torch_candidate_blocks.py",
+        "upstream_repos/mojo_opset_prs/pr538_tests_functions_test_candidate_blocks.py"
+      ],
+      "device": "npu",
+      "cat": "",
+      "desc": ""
+    },
+    {
+      "case_id": "096",
+      "group": "G7c",
+      "file": "generalization_tests/tests/mojo_opset/pr606_test_recurrent_gated_delta_rule.py",
+      "test_function": "test_recurrent_gated_delta_rule",
+      "kernels": [
+        "recurrent_gated_delta_rule"
+      ],
+      "source_urls": [
+        "https://github.com/XPU-Forces/mojo_opset/pull/606"
+      ],
+      "local_sources": [
+        "upstream_repos/mojo_opset_prs/pr606_mojo_opset_functions_recurrent_gated_delta_rule_decode.py",
+        "upstream_repos/mojo_opset_prs/pr606_mojo_opset_kernels_npu_a2_triton_recurrent_gated_delta_rule_decode.py",
+        "upstream_repos/mojo_opset_prs/pr606_mojo_opset_kernels_npu_a5_triton_recurrent_gated_delta_rule_decode.py",
+        "upstream_repos/mojo_opset_prs/pr606_mojo_opset_kernels_torch_recurrent_gated_delta_rule_decode.py",
+        "upstream_repos/mojo_opset_prs/pr606_tests_functions_test_recurrent_gated_delta_rule_decode.py"
+      ],
+      "device": "npu",
+      "cat": "",
+      "desc": ""
+    },
+    {
+      "case_id": "097",
+      "group": "G7c",
+      "file": "generalization_tests/tests/mojo_opset/pr576_test_moe_router_topk.py",
+      "test_function": "test_moe_router_topk",
+      "kernels": [
+        "moe_router_topk"
+      ],
+      "source_urls": [
+        "https://github.com/XPU-Forces/mojo_opset/pull/576"
+      ],
+      "local_sources": [
+        "upstream_repos/mojo_opset_prs/pr576_mojo_opset_functions_moe_router_topk.py",
+        "upstream_repos/mojo_opset_prs/pr576_mojo_opset_kernels_npu_a2_triton_moe_router_topk.py",
+        "upstream_repos/mojo_opset_prs/pr576_mojo_opset_kernels_npu_a5_triton_moe_router_topk.py",
+        "upstream_repos/mojo_opset_prs/pr576_mojo_opset_kernels_torch_moe_router_topk.py",
+        "upstream_repos/mojo_opset_prs/pr576_tests_functions_test_moe_router_topk.py"
+      ],
+      "device": "npu",
+      "cat": "",
+      "desc": ""
+    },
+    {
+      "case_id": "098",
+      "group": "G7c",
+      "file": "generalization_tests/tests/mojo_opset/pr591_test_kpool_decode_update_and_maybe_write_cache_batched.py",
+      "test_function": "test_kpool_decode_update_and_maybe_write_cache_batched",
+      "kernels": [
+        "kpool_decode_update_and_maybe_write_cache_batched"
+      ],
+      "source_urls": [
+        "https://github.com/XPU-Forces/mojo_opset/pull/591"
+      ],
+      "local_sources": [
+        "upstream_repos/mojo_opset_prs/pr591_mojo_opset_functions_kpool_decode_update_and_maybe_write_cache_batched.py",
+        "upstream_repos/mojo_opset_prs/pr591_mojo_opset_kernels_npu_a2_triton_kpool_decode_update_and_maybe_write_cache_batched.py",
+        "upstream_repos/mojo_opset_prs/pr591_mojo_opset_kernels_npu_a5_triton_kpool_decode_update_and_maybe_write_cache_batched.py",
+        "upstream_repos/mojo_opset_prs/pr591_mojo_opset_kernels_torch_kpool_decode_update_and_maybe_write_cache_batched.py",
+        "upstream_repos/mojo_opset_prs/pr591_tests_functions_test_kpool_decode_update_and_maybe_write_cache_batched.py"
+      ],
+      "device": "npu",
+      "cat": "",
+      "desc": ""
+    },
+    {
+      "case_id": "099",
+      "group": "G7c",
+      "file": "generalization_tests/tests/mojo_opset/pr571_test_expand_pools_and_append_tail.py",
+      "test_function": "test_expand_pools_and_append_tail",
+      "kernels": [
+        "expand_pools_and_append_tail"
+      ],
+      "source_urls": [
+        "https://github.com/XPU-Forces/mojo_opset/pull/571"
+      ],
+      "local_sources": [
+        "upstream_repos/mojo_opset_prs/pr571_mojo_opset_functions_expand_pools_and_append_tail.py",
+        "upstream_repos/mojo_opset_prs/pr571_mojo_opset_kernels_npu_a2_triton_expand_pools_and_append_tail.py",
+        "upstream_repos/mojo_opset_prs/pr571_mojo_opset_kernels_npu_a5_triton_expand_pools_and_append_tail.py",
+        "upstream_repos/mojo_opset_prs/pr571_mojo_opset_kernels_torch_expand_pools_and_append_tail.py",
+        "upstream_repos/mojo_opset_prs/pr571_tests_functions_test_expand_pools_and_append_tail.py"
+      ],
+      "device": "npu",
+      "cat": "",
+      "desc": ""
+    },
+    {
+      "case_id": "100",
+      "group": "G7c",
+      "file": "generalization_tests/tests/mojo_opset/pr562_test_gmm_swiglu_quant.py",
+      "test_function": "test_gmm_swiglu_quant",
+      "kernels": [
+        "gmm_swiglu_quant"
+      ],
+      "source_urls": [
+        "https://github.com/XPU-Forces/mojo_opset/pull/562"
+      ],
+      "local_sources": [
+        "upstream_repos/mojo_opset_prs/pr562_mojo_opset_functions_gmm_swiglu_quant.py",
+        "upstream_repos/mojo_opset_prs/pr562_mojo_opset_kernels_npu_a5_triton_gmm_swiglu_quant.py",
+        "upstream_repos/mojo_opset_prs/pr562_mojo_opset_kernels_torch_gmm_swiglu_quant.py",
+        "upstream_repos/mojo_opset_prs/pr562_tests_functions_test_gmm_swiglu_quant.py"
+      ],
+      "device": "npu",
+      "cat": "",
+      "desc": ""
+    }
+  ]
+}

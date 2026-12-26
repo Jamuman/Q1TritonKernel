@@ -1,0 +1,62 @@
+[
+  {
+    "test_function": "generalization_tests/tests/vllm_ascend/093_test__read_c8_rows.py::test_read_c8_rows",
+    "file": "generalization_tests/tests/vllm_ascend/093_test__read_c8_rows.py",
+    "kernels": [
+      "_read_c8_rows"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/c8_sparse_attention.py#L144"
+    ],
+    "local_source": "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/hy_v4_flash/c8_sparse_attention.py#L144",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 12,
+    "notes": "kernel L143-L208；_decode_e4m3fn 与常量取自 c8_layout.py、hisparse/c8.py、attention/utils.py。覆盖 positions=None 连续读（BF16 key/value）、1D positions 含负数与尾块（FP32，行宽 660）、按请求的转置页表（BF16）。未覆盖 output_slots 散写路径。BF16 容差 1e-2，FP32 容差 1e-4。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm_ascend/094_test__flash_engram_batched_bf16_kernel.py::test_flash_engram_batched_bf16_kernel",
+    "file": "generalization_tests/tests/vllm_ascend/094_test__flash_engram_batched_bf16_kernel.py",
+    "kernels": [
+      "_flash_engram_batched_bf16_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/engram_lookup.py#L138"
+    ],
+    "local_source": "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/hy_v4_flash/engram_lookup.py#L138",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 12,
+    "notes": "kernel 实际位于 L281-L312（分配锚点 L138 已过期），连同 helper _read_batched_bf16_rows（L22-L53）切片。表地址经 int64 张量传入并在 kernel 内转成 BF16 指针（上游为 UVA 主机表，这里用设备表），属 Ascend 依赖特性；向量核数查询失败时 grid 上限取 32。覆盖负数/越界行号、HEAD_START 与 HASH_STRIDE 填充、非 2 的幂列宽、尾块。输出为 BF16 精确 widen，容差 1e-6。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm_ascend/095_test__split_qkv_norm_rope_192_kernel.py::test_split_qkv_norm_rope_192_kernel",
+    "file": "generalization_tests/tests/vllm_ascend/095_test__split_qkv_norm_rope_192_kernel.py",
+    "kernels": [
+      "_split_qkv_norm_rope_192_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/step5/fused_qknorm_rope.py#L40"
+    ],
+    "local_source": "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/step5/fused_qknorm_rope.py#L40",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 16,
+    "notes": "kernel 与常量 L28-L161 切片，启动参数照搬 _fused_qknorm_rope_impl；用到 tl.gather / tl.fma / tl.range。覆盖生产形状（16 Q head、96 对旋转）、尾块、带行跨度的 qkv、FP32 cos/sin、不同 head 数与 eps。Q/K 为 BF16，容差 1e-2；V 直通要求完全相等。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm_ascend/096_test__indexer_qkz_norm_rope_kernel.py::test_indexer_qkz_norm_rope_kernel",
+    "file": "generalization_tests/tests/vllm_ascend/096_test__indexer_qkz_norm_rope_kernel.py",
+    "kernels": [
+      "_indexer_qkz_norm_rope_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/step5/indexer_qkz_norm_rope.py#L319"
+    ],
+    "local_source": "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/step5/indexer_qkz_norm_rope.py#L319",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 40,
+    "notes": "kernel L318-L465 及 helper _norm_rope_tile_npu / _norm_rope_tile_npu_chunk / _pick_head_chunk 切片；依赖 triton.language.extra.cann.extension（extract_slice、compile_hint）与 tl.make_block_ptr，属 Ascend 专有特性。上游 11 组 autotune 配置已删除，改为按变体固定 ROWS_PER_PROGRAM_Q/KZ 为 (1,2)、(2,4)、(2,8)。覆盖位置 0、带行跨度的输入视图、全部维度旋转、head_dim=256 与 REM_HEADS 分块。index_q 为 e4m3，容差取 1 个 e4m3 ulp（rtol=0.13、atol=0.01）；index_k 1e-2；Z 完全相等。未实跑，JIT 编译耗时未测量。"
+  }
+]

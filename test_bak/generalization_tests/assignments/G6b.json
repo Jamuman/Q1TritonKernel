@@ -1,0 +1,120 @@
+{
+  "group": "G6b",
+  "device": "npu",
+  "budget_seconds": 80,
+  "cases": [
+    {
+      "case_id": "081",
+      "file": "generalization_tests/tests/liger/36_test_rope_ascend.py",
+      "test_function": "test_rope_bnsd_and_bnsd_qk",
+      "nodeid": "generalization_tests/tests/liger/36_test_rope_ascend.py::test_rope_bnsd_and_bnsd_qk",
+      "kernels": [
+        "_triton_rope_bnsd",
+        "_triton_rope_bnsd_qk"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L233",
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L294"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L233",
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L294"
+      ],
+      "table_entries": [
+        36,
+        36
+      ],
+      "cat": "RoPE",
+      "desc": "RoPE BNSD 布局主入口（Ascend）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\Liger-Kernel\\src\\liger_kernel\\ops\\backends\\_ascend\\ops\\rope.py#L233",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\Liger-Kernel\\src\\liger_kernel\\ops\\backends\\_ascend\\ops\\rope.py#L294"
+      ]
+    },
+    {
+      "case_id": "082",
+      "file": "generalization_tests/tests/liger/36_test_rope_ascend.py",
+      "test_function": "test_rope_bsnd_and_bsnd_qk",
+      "nodeid": "generalization_tests/tests/liger/36_test_rope_ascend.py::test_rope_bsnd_and_bsnd_qk",
+      "kernels": [
+        "_triton_rope_bsnd",
+        "_triton_rope_bsnd_qk"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L394",
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L498"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L394",
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L498"
+      ],
+      "table_entries": [
+        36,
+        36
+      ],
+      "cat": "RoPE",
+      "desc": "RoPE BSND 布局（Ascend）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\Liger-Kernel\\src\\liger_kernel\\ops\\backends\\_ascend\\ops\\rope.py#L394",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\Liger-Kernel\\src\\liger_kernel\\ops\\backends\\_ascend\\ops\\rope.py#L498"
+      ]
+    },
+    {
+      "case_id": "083",
+      "file": "generalization_tests/tests/liger/37_test_rms_norm_ascend.py",
+      "test_function": "test_rms_norm_forward_row_and_tiled",
+      "nodeid": "generalization_tests/tests/liger/37_test_rms_norm_ascend.py::test_rms_norm_forward_row_and_tiled",
+      "kernels": [
+        "_rms_norm_forward_row",
+        "_rms_norm_forward_tiled"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L42",
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L190"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L42",
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L190"
+      ],
+      "table_entries": [
+        37,
+        37
+      ],
+      "cat": "RMSNorm",
+      "desc": "RMSNorm 前向行切分（Ascend）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\Liger-Kernel\\src\\liger_kernel\\ops\\backends\\_ascend\\ops\\rms_norm.py#L42",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\Liger-Kernel\\src\\liger_kernel\\ops\\backends\\_ascend\\ops\\rms_norm.py#L190"
+      ]
+    },
+    {
+      "case_id": "084",
+      "file": "generalization_tests/tests/liger/37_test_rms_norm_ascend.py",
+      "test_function": "test_rms_norm_forward_fused_2d",
+      "nodeid": "generalization_tests/tests/liger/37_test_rms_norm_ascend.py::test_rms_norm_forward_fused_2d",
+      "kernels": [
+        "_rms_norm_forward_fused_2d"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L110"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L110"
+      ],
+      "table_entries": [
+        37
+      ],
+      "cat": "RMSNorm",
+      "desc": "RMSNorm 前向 2D 融合（Ascend）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\Liger-Kernel\\src\\liger_kernel\\ops\\backends\\_ascend\\ops\\rms_norm.py#L110"
+      ]
+    }
+  ],
+  "test_function_count": 4,
+  "kernels_covered": 7
+}

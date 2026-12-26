@@ -1,0 +1,153 @@
+{
+  "group": "G6a",
+  "device": "any",
+  "budget_seconds": 120,
+  "cases": [
+    {
+      "case_id": "075",
+      "file": "generalization_tests/tests/liger/075_test__fused_ce_tvd_forward_kernel.py",
+      "test_function": "test_fused_ce_tvd_forward_kernel",
+      "nodeid": "generalization_tests/tests/liger/075_test__fused_ce_tvd_forward_kernel.py::test_fused_ce_tvd_forward_kernel",
+      "kernels": [
+        "_fused_ce_tvd_forward_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/fused_ce_tvd.py#L46"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/fused_ce_tvd.py#L46"
+      ],
+      "table_entries": [
+        33
+      ],
+      "cat": "训练-CE",
+      "desc": "fused CE + TVD 正则前向（GRPO/RL 损失，Q3 新增）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\Liger-Kernel\\src\\liger_kernel\\ops\\fused_ce_tvd.py#L46"
+      ]
+    },
+    {
+      "case_id": "076",
+      "file": "generalization_tests/tests/liger/076_test__fused_ce_tvd_backward_kernel.py",
+      "test_function": "test_fused_ce_tvd_backward_kernel",
+      "nodeid": "generalization_tests/tests/liger/076_test__fused_ce_tvd_backward_kernel.py::test_fused_ce_tvd_backward_kernel",
+      "kernels": [
+        "_fused_ce_tvd_backward_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/fused_ce_tvd.py#L152"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/fused_ce_tvd.py#L152"
+      ],
+      "table_entries": [
+        33
+      ],
+      "cat": "训练-CE",
+      "desc": "fused CE + TVD 反向",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\Liger-Kernel\\src\\liger_kernel\\ops\\fused_ce_tvd.py#L152"
+      ]
+    },
+    {
+      "case_id": "077",
+      "file": "generalization_tests/tests/liger/077_test__swiglu_kernel_forward.py",
+      "test_function": "test_swiglu_kernel_forward",
+      "nodeid": "generalization_tests/tests/liger/077_test__swiglu_kernel_forward.py::test_swiglu_kernel_forward",
+      "kernels": [
+        "_swiglu_kernel_forward"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/mlp.py#L81"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/mlp.py#L81"
+      ],
+      "table_entries": [
+        34
+      ],
+      "cat": "SwiGLU-MLP",
+      "desc": "LigerMLP SwiGLU 前向（MLP 主路径重写版）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\Liger-Kernel\\src\\liger_kernel\\ops\\mlp.py#L81"
+      ]
+    },
+    {
+      "case_id": "078",
+      "file": "generalization_tests/tests/liger/078_test__swiglu_kernel_forward_inference.py",
+      "test_function": "test_swiglu_kernel_forward_inference",
+      "nodeid": "generalization_tests/tests/liger/078_test__swiglu_kernel_forward_inference.py::test_swiglu_kernel_forward_inference",
+      "kernels": [
+        "_swiglu_kernel_forward_inference"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/mlp.py#L175"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/mlp.py#L175"
+      ],
+      "table_entries": [
+        34
+      ],
+      "cat": "SwiGLU-MLP",
+      "desc": "SwiGLU 推理前向",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\Liger-Kernel\\src\\liger_kernel\\ops\\mlp.py#L175"
+      ]
+    },
+    {
+      "case_id": "079",
+      "file": "generalization_tests/tests/liger/079_test__swiglu_fused_gate_up_forward_kernel.py",
+      "test_function": "test_swiglu_fused_gate_up_forward_kernel",
+      "nodeid": "generalization_tests/tests/liger/079_test__swiglu_fused_gate_up_forward_kernel.py::test_swiglu_fused_gate_up_forward_kernel",
+      "kernels": [
+        "_swiglu_fused_gate_up_forward_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/swiglu.py#L325"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/swiglu.py#L325"
+      ],
+      "table_entries": [
+        35
+      ],
+      "cat": "SwiGLU-MLP",
+      "desc": "gate_up 投影 + SwiGLU 融合前向",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\Liger-Kernel\\src\\liger_kernel\\ops\\swiglu.py#L325"
+      ]
+    },
+    {
+      "case_id": "080",
+      "file": "generalization_tests/tests/liger/080_test__swiglu_fused_gate_up_backward_kernel.py",
+      "test_function": "test_swiglu_fused_gate_up_backward_kernel",
+      "nodeid": "generalization_tests/tests/liger/080_test__swiglu_fused_gate_up_backward_kernel.py::test_swiglu_fused_gate_up_backward_kernel",
+      "kernels": [
+        "_swiglu_fused_gate_up_backward_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/swiglu.py#L347"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/swiglu.py#L347"
+      ],
+      "table_entries": [
+        35
+      ],
+      "cat": "SwiGLU-MLP",
+      "desc": "gate_up + SwiGLU 融合反向",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\Liger-Kernel\\src\\liger_kernel\\ops\\swiglu.py#L347"
+      ]
+    }
+  ],
+  "test_function_count": 6,
+  "kernels_covered": 6
+}

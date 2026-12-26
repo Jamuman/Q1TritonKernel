@@ -1,0 +1,129 @@
+{
+  "group": "G5a",
+  "device": "cuda",
+  "budget_seconds": 120,
+  "cases": [
+    {
+      "case_id": "062",
+      "file": "generalization_tests/tests/verl/062_test_efficient_entropy_kernel_general_mainloop.py",
+      "test_function": "test_efficient_entropy_kernel_general_mainloop",
+      "nodeid": "generalization_tests/tests/verl/062_test_efficient_entropy_kernel_general_mainloop.py::test_efficient_entropy_kernel_general_mainloop",
+      "kernels": [
+        "efficient_entropy_kernel_general_mainloop"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L193"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L193"
+      ],
+      "table_entries": [
+        30
+      ],
+      "cat": "RL-Entropy",
+      "desc": "线性交叉熵高效熵主循环（NPU 版 lce_asc.py:161，两表共有）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\verl\\verl\\workers\\kernel\\linear_cross_entropy\\triton\\lce_cuda.py#L193"
+      ]
+    },
+    {
+      "case_id": "063",
+      "file": "generalization_tests/tests/verl/063_test_efficient_entropy_triton_kernel_epilogue.py",
+      "test_function": "test_efficient_entropy_triton_kernel_epilogue",
+      "nodeid": "generalization_tests/tests/verl/063_test_efficient_entropy_triton_kernel_epilogue.py::test_efficient_entropy_triton_kernel_epilogue",
+      "kernels": [
+        "efficient_entropy_triton_kernel_epilogue"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L403"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L403"
+      ],
+      "table_entries": [
+        30
+      ],
+      "cat": "RL-Entropy",
+      "desc": "熵 kernel epilogue（NPU 版 lce_asc.py:404）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\verl\\verl\\workers\\kernel\\linear_cross_entropy\\triton\\lce_cuda.py#L403"
+      ]
+    },
+    {
+      "case_id": "064",
+      "file": "generalization_tests/tests/verl/064_test_efficient_entropy_backward_kernel_general_mainloop_MN.py",
+      "test_function": "test_efficient_entropy_backward_kernel_general_mainloop_MN",
+      "nodeid": "generalization_tests/tests/verl/064_test_efficient_entropy_backward_kernel_general_mainloop_MN.py::test_efficient_entropy_backward_kernel_general_mainloop_MN",
+      "kernels": [
+        "efficient_entropy_backward_kernel_general_mainloop_MN"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L889"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L889"
+      ],
+      "table_entries": [
+        30
+      ],
+      "cat": "RL-Entropy",
+      "desc": "熵反向主循环 MN（NPU 版 lce_asc.py:1039）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\verl\\verl\\workers\\kernel\\linear_cross_entropy\\triton\\lce_cuda.py#L889"
+      ]
+    },
+    {
+      "case_id": "065",
+      "file": "generalization_tests/tests/verl/065_test_efficient_entropy_backward_kernel_general_d_logits_split_N.py",
+      "test_function": "test_efficient_entropy_backward_kernel_general_d_logits_split_N",
+      "nodeid": "generalization_tests/tests/verl/065_test_efficient_entropy_backward_kernel_general_d_logits_split_N.py::test_efficient_entropy_backward_kernel_general_d_logits_split_N",
+      "kernels": [
+        "efficient_entropy_backward_kernel_general_d_logits_split_N"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1581"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1581"
+      ],
+      "table_entries": [
+        30
+      ],
+      "cat": "RL-Entropy",
+      "desc": "熵反向 d_logits split-N（NPU 版 lce_asc.py:887）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\verl\\verl\\workers\\kernel\\linear_cross_entropy\\triton\\lce_cuda.py#L1581"
+      ]
+    },
+    {
+      "case_id": "066",
+      "file": "generalization_tests/tests/verl/066_test_efficient_entropy_backward_kernel_d_hidden.py",
+      "test_function": "test_efficient_entropy_backward_kernel_d_hidden",
+      "nodeid": "generalization_tests/tests/verl/066_test_efficient_entropy_backward_kernel_d_hidden.py::test_efficient_entropy_backward_kernel_d_hidden",
+      "kernels": [
+        "efficient_entropy_backward_kernel_d_hidden"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1136"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1136"
+      ],
+      "table_entries": [
+        30
+      ],
+      "cat": "RL-Entropy",
+      "desc": "熵反向 hidden 梯度",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\verl\\verl\\workers\\kernel\\linear_cross_entropy\\triton\\lce_cuda.py#L1136"
+      ]
+    }
+  ],
+  "test_function_count": 5,
+  "kernels_covered": 5
+}

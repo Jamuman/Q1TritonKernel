@@ -1,0 +1,122 @@
+[
+  {
+    "test_function": "generalization_tests/tests/vllm/045_test__direct_scores.py::test_direct_scores",
+    "file": "generalization_tests/tests/vllm/045_test__direct_scores.py",
+    "kernels": [
+      "_direct_scores"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_indexer_scores.py#L13"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/step5/common/ops/sparse_indexer_scores.py#L13",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "需 SM89+（FP8 tl.dot），否则 pytest.skip；launcher 照搬 decode_summary_scores（不构造上游 DecodeIndexerMetadata，直接返回元数据张量）；仅比较 live 前缀 fp32 rtol/atol 1e-4，active/positions/current/lengths/topk_lengths 精确比较。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/046_test__paged_scores_sm90.py::test_paged_scores_sm90",
+    "file": "generalization_tests/tests/vllm/046_test__paged_scores_sm90.py",
+    "kernels": [
+      "_paged_scores_sm90"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_indexer_scores.py#L195"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/step5/common/ops/sparse_indexer_scores.py#L195",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "需 SM90+（FP8 tl.dot 的 SM90 路径），否则 pytest.skip；launcher 照搬 paged_mqa_logits_sm90；kv_fused 按上游契约打包为 [pages, page_size, 1, 260] uint8（fp8 key + fp32 scale）；-inf 掩码精确比较，有限位 fp32 rtol/atol 1e-4。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/047_test__stable_topk_regions.py::test_stable_topk_regions",
+    "file": "generalization_tests/tests/vllm/047_test__stable_topk_regions.py",
+    "kernels": [
+      "_stable_topk_regions"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_indexer.py#L493"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/step5/common/ops/sparse_indexer.py#L493",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "连带切片 _all_region_ids / _emit_prefill_pages（后者仅 PREFILL 分支可达，未覆盖）；上游 select_regions 依赖 indexer top-k 后端，测试用 torch.topk 自行生成 top-k 索引（-1 填充）并按 per_row 参数启动（BLOCK_SCAN=1024）；覆盖 SORT/非 SORT/history_only；int64 输出精确比较。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/048_test__sparse_decode_split.py::test_sparse_decode_split",
+    "file": "generalization_tests/tests/vllm/048_test__sparse_decode_split.py",
+    "kernels": [
+      "_sparse_decode_split"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_decode_attention.py#L24"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/step5/common/ops/sparse_decode_attention.py#L24",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 25,
+    "notes": "切片 _sparse_decode_split / _sparse_decode_combine / _gate，launcher 照搬 sparse_decode_attention 并关闭 PDL（USE_PDL=False，不传 launch_pdl）；覆盖 split 1/2/3/4、FP8/BF16 KV、门控、非活动行、MTP query_len、丢弃 region；容差：BF16 路径 3e-2、FP8 路径（FP16 概率）2e-2、FP32 输出 1e-2（FP8 输入与 split 合并的累加顺序差异），每 split 的 LSE rtol/atol 1e-4，-inf 位置精确。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/049_test__update_decode.py::test_update_decode",
+    "file": "generalization_tests/tests/vllm/049_test__update_decode.py",
+    "kernels": [
+      "_update_decode"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/summary_update.py#L104"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/step5/common/ops/summary_update.py#L104",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "连带切片 _maximum/_accumulate/_store_summary/_replay_ring/_update_decode_values，launcher 照搬 update_decode；环形缓存 bf16 字节精确比较；FP8 摘要反量化后 rtol 0.13 / atol 2e-3（1 个 e4m3 ulp），且至少 99% 字节与 golden 位一致（只容忍 FP32 exp/求和顺序导致的罕见 1 ulp 翻转）。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/050_test__update_verify.py::test_update_verify",
+    "file": "generalization_tests/tests/vllm/050_test__update_verify.py",
+    "kernels": [
+      "_update_verify"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/summary_update.py#L163"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/step5/common/ops/summary_update.py#L163",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 15,
+    "notes": "连带切片 _maximum/_accumulate/_store_summary/_replay_ring，launcher 照搬 update_verify；覆盖多请求、空请求、环形回绕、fp16 且 dim stride=2；环形缓存字节精确比较；FP8 摘要反量化后 rtol 0.13 / atol 2e-3（1 个 e4m3 ulp），且至少 99% 字节与 golden 位一致。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/051_test__update_prefill.py::test_update_prefill",
+    "file": "generalization_tests/tests/vllm/051_test__update_prefill.py",
+    "kernels": [
+      "_update_prefill"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/summary_update.py#L286"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/step5/common/ops/summary_update.py#L286",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "连带切片摘要 helper、_build_prefill_groups 及其 launcher build_prefill_groups、_update_prefill、_write_ring；launcher 照搬 update_prefill；覆盖请求边界、整 region、部分闭合 + fp16 stride；metadata 与环形缓存精确比较；FP8 摘要反量化后 rtol 0.13 / atol 2e-3（1 个 e4m3 ulp），且至少 99% 字节与 golden 位一致。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/052_test__joint_prepare.py::test_joint_prepare",
+    "file": "generalization_tests/tests/vllm/052_test__joint_prepare.py",
+    "kernels": [
+      "_joint_prepare"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/nvidia/ops/qkv_indexer_norm_rope.py#L136"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/models/step5/nvidia/ops/qkv_indexer_norm_rope.py#L136",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 30,
+    "notes": "切片 _prepare_main/_joint_prepare 及 _indexer_norm_rope 与摘要 helper；launcher 照搬 qkv_indexer_norm_rope，用 dict 代替上游 main_inputs/decode_cache/decode_ring 对象；覆盖 zero-centered RMSNorm、NATIVE_ROPE、FP8 query、BF16/FP8 KVCache、可选 CSA 摘要更新；权重 rtol/atol 1e-6，BF16 输出 1e-2，FP8 输出反量化后 rtol 0.13 / atol 2e-3 且至少 99% 元素位一致；CSA 环形缓存精确比较。"
+  }
+]

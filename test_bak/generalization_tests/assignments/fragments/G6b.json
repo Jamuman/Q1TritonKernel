@@ -1,0 +1,68 @@
+[
+  {
+    "test_function": "generalization_tests/tests/liger/36_test_rope_ascend.py::test_rope_bnsd_and_bnsd_qk",
+    "file": "generalization_tests/tests/liger/36_test_rope_ascend.py",
+    "kernels": [
+      "_triton_rope_bnsd",
+      "_triton_rope_bnsd_qk"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L233",
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L294"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L233, upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L294",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 22,
+    "notes": "kernel 与上游 _launch_one/_launch_qk_aligned 按行切片；BLOCK_S 由测试显式给出（UB 启发式依赖 liger_kernel 包），get_npu_core_count 用常量 32 代替，仅影响 persistent grid。变体覆盖 USE_FULLROW(fp32)、MASKED 尾部+非 2 幂 head_dim(bf16)、对齐 halves+BACKWARD_PASS(fp16)；qk kernel 不带 mask，仅在 aligned 变体上运行。容差 fp32 1e-4 / fp16 2e-2 / bf16 3e-2。未实跑；首次 JIT（5 个特化）在冷缓存下可能超出估计。"
+  },
+  {
+    "test_function": "generalization_tests/tests/liger/36_test_rope_ascend.py::test_rope_bsnd_and_bsnd_qk",
+    "file": "generalization_tests/tests/liger/36_test_rope_ascend.py",
+    "kernels": [
+      "_triton_rope_bsnd",
+      "_triton_rope_bsnd_qk"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L394",
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L498"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L394, upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L498",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "输入为连续 BSND (B,S,H,D)，通过上游 _launch_bsnd_one/_launch_bsnd_qk 启动。变体覆盖 USE_FLAT(fp32, H 为 2 幂)、MASKED 头循环(bf16, S=50, H=3)、对齐头循环 GQA(Hq=3/Hk=1)+BACKWARD_PASS(fp16)；qk 仅在 aligned 变体上运行。容差同上。未实跑；冷缓存 JIT（5 个特化）可能超出估计。"
+  },
+  {
+    "test_function": "generalization_tests/tests/liger/37_test_rms_norm_ascend.py::test_rms_norm_forward_row_and_tiled",
+    "file": "generalization_tests/tests/liger/37_test_rms_norm_ascend.py",
+    "kernels": [
+      "_rms_norm_forward_row",
+      "_rms_norm_forward_tiled"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L42",
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L190"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L42, upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L190",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "row kernel 用整行 BLOCK（含列尾 mask），tiled kernel 用 32/64 列块两遍扫描；grid 与 BLOCK 显式给出，不走上游 UB 启发式（_fused_tile 依赖 liger_kernel 包）。变体：llama+bf16+权重、gemma(fp16, offset=1.0)、none(fp32, 无权重)；none 模式 kernel 以 X dtype 计算，故只用 fp32。容差放宽说明：fp32 Y 与 RSTD 用 1e-3（行归约顺序不同 + NPU rsqrt 近似），fp16 2e-2、bf16 3e-2。未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/liger/37_test_rms_norm_ascend.py::test_rms_norm_forward_fused_2d",
+    "file": "generalization_tests/tests/liger/37_test_rms_norm_ascend.py",
+    "kernels": [
+      "_rms_norm_forward_fused_2d"
+    ],
+    "source_urls": [
+      "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L110"
+    ],
+    "local_source": "upstream_repos/Liger-Kernel/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L110",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 18,
+    "notes": "ROWS_PER_BLOCK 2/4/8，grid 取 min(程序数, 行块数)，覆盖单程序内多行块循环与行尾 mask（行数不能被 ROWS_PER_BLOCK 整除）；dtype/casting 与 row_and_tiled 相同的三组。容差放宽说明同上（fp32 1e-3，fp16 2e-2，bf16 3e-2）。未实跑。"
+  }
+]

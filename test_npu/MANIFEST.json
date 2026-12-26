@@ -1,0 +1,1008 @@
+{
+  "description": "Q1 NPU 高优算子测试清单（已按 Q4TritonKernel 格式改造）：customer_shape_autotune/ 下每个 kernel 一个测试文件（test_<kernel>.py，含 functiontest 精度用例 + perftest 性能用例，性能采集用 test_common.profiling_test；精度用例优先取自表格链接上游算子仓测试，q1kernels/ 为移植后的 kernel 源码）；test_npu/upstream/ 保留移植的上游链接测试作为参考，test_bak/ 为历史归档。",
+  "source_table": "2027Q1高优算子.xlsx :: 高优先级算子清单 (NPU)",
+  "scope": "NPU 清单页带链接的全部 41 个 P0 kernel，每个 kernel 对应 customer_shape_autotune/test_<kernel>.py",
+  "test_dir": "test_npu",
+  "upstream_dir": "test_npu/upstream",
+  "archive": "test_bak/generalization_tests",
+  "kernels": [
+    {
+      "order": 16,
+      "npu_order": 1,
+      "kernel": "_kda_recoverssm_verify_kernel",
+      "category": "RecoverSSM",
+      "priority": "P0",
+      "source_repo": "vllm",
+      "source_url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/recoverssm.py#L64",
+      "desc": "递归重放 KDA 状态并验证草稿 token",
+      "device": "cuda",
+      "in_test_npu": false,
+      "generalization_test": "test_bak/generalization_tests/tests/vllm/016_test__kda_recoverssm_verify_kernel.py",
+      "test_function": "test_kda_recoverssm_verify_kernel",
+      "variants": 4,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_bak/upstream_cuda/vllm__test_recoverssm_kernels.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/vllm/tests/models/kimi_k3/test_recoverssm_kernels.py"
+      ],
+      "upstream_note": "上游为 vllm 侧测试（kda_recoverssm_verify）；NPU 对应实现测试见 vllm-ascend gdn_recoverssm_verify。；上游测试为 CUDA 专用，未移植，归档于 test_bak/upstream_cuda/",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__kda_recoverssm_verify_kernel.py"
+    },
+    {
+      "order": 19,
+      "npu_order": 2,
+      "kernel": "_expand_groups_kernel",
+      "category": "IndexPool",
+      "priority": "P0",
+      "source_repo": "vllm",
+      "source_url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L427",
+      "desc": "将选中 group 展开为 token 级稀疏索引",
+      "device": "cuda",
+      "in_test_npu": false,
+      "generalization_test": "test_bak/generalization_tests/tests/vllm/019_test__expand_groups_kernel.py",
+      "test_function": "test_expand_groups_kernel",
+      "variants": 4,
+      "estimated_seconds": 15,
+      "upstream_tests": [
+        "test_bak/upstream_cuda/vllm__test_hy_v4_flash_kernels.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/vllm/tests/kernels/test_hy_v4_flash_kernels.py"
+      ],
+      "upstream_note": "；上游测试为 CUDA 专用，未移植，归档于 test_bak/upstream_cuda/",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__expand_groups_kernel.py"
+    },
+    {
+      "order": 49,
+      "npu_order": 3,
+      "kernel": "_update_decode",
+      "category": "CSA-Summary",
+      "priority": "P0",
+      "source_repo": "vllm",
+      "source_url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/summary_update.py#L104",
+      "desc": "decode 步 region 摘要在线 softmax 更新",
+      "device": "cuda",
+      "in_test_npu": false,
+      "generalization_test": "test_bak/generalization_tests/tests/vllm/049_test__update_decode.py",
+      "test_function": "test_update_decode",
+      "variants": 3,
+      "estimated_seconds": 15,
+      "upstream_tests": [
+        "test_npu/upstream/vllm_ascend__test_step5_summary_update.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/vllm-ascend/tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_step5_summary_update.py"
+      ],
+      "upstream_note": "test_step5_summary_update.py 同时覆盖 _update_decode/_update_verify/_update_prefill（NPU 实现）。",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__update_decode.py"
+    },
+    {
+      "order": 50,
+      "npu_order": 4,
+      "kernel": "_update_verify",
+      "category": "CSA-Summary",
+      "priority": "P0",
+      "source_repo": "vllm",
+      "source_url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/summary_update.py#L163",
+      "desc": "投机解码 verify 步摘要更新",
+      "device": "cuda",
+      "in_test_npu": false,
+      "generalization_test": "test_bak/generalization_tests/tests/vllm/050_test__update_verify.py",
+      "test_function": "test_update_verify",
+      "variants": 3,
+      "estimated_seconds": 15,
+      "upstream_tests": [
+        "test_npu/upstream/vllm_ascend__test_step5_summary_update.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/vllm-ascend/tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_step5_summary_update.py"
+      ],
+      "upstream_note": "test_step5_summary_update.py 同时覆盖 _update_decode/_update_verify/_update_prefill（NPU 实现）。",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__update_verify.py"
+    },
+    {
+      "order": 51,
+      "npu_order": 5,
+      "kernel": "_update_prefill",
+      "category": "CSA-Summary",
+      "priority": "P0",
+      "source_repo": "vllm",
+      "source_url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/summary_update.py#L286",
+      "desc": "prefill 步摘要更新（八行一压缩）",
+      "device": "cuda",
+      "in_test_npu": false,
+      "generalization_test": "test_bak/generalization_tests/tests/vllm/051_test__update_prefill.py",
+      "test_function": "test_update_prefill",
+      "variants": 3,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/vllm_ascend__test_step5_summary_update.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/vllm-ascend/tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_step5_summary_update.py"
+      ],
+      "upstream_note": "test_step5_summary_update.py 同时覆盖 _update_decode/_update_verify/_update_prefill（NPU 实现）。",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__update_prefill.py"
+    },
+    {
+      "order": 56,
+      "npu_order": 6,
+      "kernel": "_silu_mul_kernel",
+      "category": "Activation",
+      "priority": "P0",
+      "source_repo": "vllm",
+      "source_url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/beam/nvidia/activation.py#L11",
+      "desc": "SiLU×mul 逐元素核（nvidia/amd beam 各一份；NPU 侧 silu_mul.py:25）",
+      "device": "cuda",
+      "in_test_npu": false,
+      "generalization_test": "test_bak/generalization_tests/tests/vllm/056_test__silu_mul_kernel.py",
+      "test_function": "test_silu_mul_kernel",
+      "variants": 3,
+      "estimated_seconds": 12,
+      "upstream_tests": [
+        "test_bak/upstream_cuda/vllm__test_beam_numerics.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/vllm/tests/models/test_beam_numerics.py"
+      ],
+      "upstream_note": "；上游测试为 CUDA 专用，未移植，归档于 test_bak/upstream_cuda/",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__silu_mul_kernel.py"
+    },
+    {
+      "order": 57,
+      "npu_order": 7,
+      "kernel": "_situ_kernel",
+      "category": "Diffusion-Act",
+      "priority": "P0",
+      "source_repo": "sglang",
+      "source_url": "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/diffusion/activation/situ_softcap_mul_bitexact.py#L100",
+      "desc": "softcap 乘法 bitexact 核（NPU 侧 situ.py:12）",
+      "device": "cuda",
+      "in_test_npu": false,
+      "generalization_test": "test_bak/generalization_tests/tests/sglang/057_test__situ_kernel.py",
+      "test_function": "test_situ_kernel",
+      "variants": 3,
+      "estimated_seconds": 15,
+      "upstream_tests": [
+        "test_bak/upstream_cuda/sglang__test_activation.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/sglang/test/registered/kernels/ops/diffusion/test_activation.py"
+      ],
+      "upstream_note": "；上游测试为 CUDA 专用，未移植，归档于 test_bak/upstream_cuda/",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__situ_kernel.py"
+    },
+    {
+      "order": 58,
+      "npu_order": 8,
+      "kernel": "_suffix_local_scan_kernel",
+      "category": "SpecDecode-Suffix",
+      "priority": "P0",
+      "source_repo": "vllm",
+      "source_url": "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L74",
+      "desc": "suffix 草稿局部滑窗扫描（NPU 侧 suffix_local_scan.py:13）",
+      "device": "cuda",
+      "in_test_npu": false,
+      "generalization_test": "test_bak/generalization_tests/tests/vllm/058_test__suffix_local_scan_kernel.py",
+      "test_function": "test_suffix_local_scan_kernel",
+      "variants": 3,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/vllm_ascend__test_suffix_local_scan.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/vllm-ascend/tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_suffix_local_scan.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__suffix_local_scan_kernel.py"
+    },
+    {
+      "order": 59,
+      "npu_order": 9,
+      "kernel": "_suffix_finalize_kernel",
+      "category": "SpecDecode-Suffix",
+      "priority": "P0",
+      "source_repo": "vllm",
+      "source_url": "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L255",
+      "desc": "suffix 结果收敛/提交（NPU 侧 suffix_finalize.py:19）",
+      "device": "cuda",
+      "in_test_npu": false,
+      "generalization_test": "test_bak/generalization_tests/tests/vllm/059_test__suffix_finalize_kernel.py",
+      "test_function": "test_suffix_finalize_kernel",
+      "variants": 3,
+      "estimated_seconds": 30,
+      "upstream_tests": [
+        "test_npu/upstream/vllm_ascend__test_suffix_finalize.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/vllm-ascend/tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_suffix_finalize.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__suffix_finalize_kernel.py"
+    },
+    {
+      "order": 60,
+      "npu_order": 10,
+      "kernel": "_suffix_observe_kernel",
+      "category": "SpecDecode-Suffix",
+      "priority": "P0",
+      "source_repo": "vllm",
+      "source_url": "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L358",
+      "desc": "suffix 观测/统计（NPU 侧 suffix_observe.py:36）",
+      "device": "cuda",
+      "in_test_npu": false,
+      "generalization_test": "test_bak/generalization_tests/tests/vllm/060_test__suffix_observe_kernel.py",
+      "test_function": "test_suffix_observe_kernel",
+      "variants": 3,
+      "estimated_seconds": 12,
+      "upstream_tests": [
+        "test_npu/upstream/vllm_ascend__test_suffix_observe.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/vllm-ascend/tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_suffix_observe.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__suffix_observe_kernel.py"
+    },
+    {
+      "order": 61,
+      "npu_order": 11,
+      "kernel": "_suffix_ingest_kernel",
+      "category": "SpecDecode-Suffix",
+      "priority": "P0",
+      "source_repo": "vllm",
+      "source_url": "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L397",
+      "desc": "suffix 语料摄入（NPU 侧 suffix_corpus.py:146）",
+      "device": "cuda",
+      "in_test_npu": false,
+      "generalization_test": "test_bak/generalization_tests/tests/vllm/061_test__suffix_ingest_kernel.py",
+      "test_function": "test_suffix_ingest_kernel",
+      "variants": 3,
+      "estimated_seconds": 25,
+      "upstream_tests": [
+        "test_bak/upstream_cuda/vllm__test_suffix_speculator.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/vllm/tests/v1/spec_decode/test_suffix_speculator.py"
+      ],
+      "upstream_note": "上游无 kernel 级单测，此处为 vllm SuffixSpeculator 高层测试。；上游测试为 CUDA 专用，未移植，归档于 test_bak/upstream_cuda/",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__suffix_ingest_kernel.py"
+    },
+    {
+      "order": 62,
+      "npu_order": 12,
+      "kernel": "efficient_entropy_kernel_general_mainloop",
+      "category": "RL-Entropy",
+      "priority": "P0",
+      "source_repo": "verl",
+      "source_url": "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L193",
+      "desc": "线性交叉熵高效熵主循环（NPU 版 lce_asc.py:161，两表共有）",
+      "device": "cuda",
+      "in_test_npu": false,
+      "generalization_test": "test_bak/generalization_tests/tests/verl/062_test_efficient_entropy_kernel_general_mainloop.py",
+      "test_function": "test_efficient_entropy_kernel_general_mainloop",
+      "variants": 3,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/verl__test_linear_cross_entropy_on_gpu.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/verl/tests/utils/kernel/linear_cross_entropy/test_linear_cross_entropy_on_gpu.py"
+      ],
+      "upstream_note": "上游 test_linear_cross_entropy_on_gpu.py 经 linear_cross_entropy(triton backend) 覆盖前反向全链路。",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_efficient_entropy_kernel_general_mainloop.py"
+    },
+    {
+      "order": 63,
+      "npu_order": 13,
+      "kernel": "efficient_entropy_triton_kernel_epilogue",
+      "category": "RL-Entropy",
+      "priority": "P0",
+      "source_repo": "verl",
+      "source_url": "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L403",
+      "desc": "熵 kernel epilogue（NPU 版 lce_asc.py:404）",
+      "device": "cuda",
+      "in_test_npu": false,
+      "generalization_test": "test_bak/generalization_tests/tests/verl/063_test_efficient_entropy_triton_kernel_epilogue.py",
+      "test_function": "test_efficient_entropy_triton_kernel_epilogue",
+      "variants": 4,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/verl__test_linear_cross_entropy_on_gpu.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/verl/tests/utils/kernel/linear_cross_entropy/test_linear_cross_entropy_on_gpu.py"
+      ],
+      "upstream_note": "上游 test_linear_cross_entropy_on_gpu.py 经 linear_cross_entropy(triton backend) 覆盖前反向全链路。",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_efficient_entropy_triton_kernel_epilogue.py"
+    },
+    {
+      "order": 64,
+      "npu_order": 14,
+      "kernel": "efficient_entropy_backward_kernel_general_mainloop_MN",
+      "category": "RL-Entropy",
+      "priority": "P0",
+      "source_repo": "verl",
+      "source_url": "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L889",
+      "desc": "熵反向主循环 MN（NPU 版 lce_asc.py:1039）",
+      "device": "cuda",
+      "in_test_npu": false,
+      "generalization_test": "test_bak/generalization_tests/tests/verl/064_test_efficient_entropy_backward_kernel_general_mainloop_MN.py",
+      "test_function": "test_efficient_entropy_backward_kernel_general_mainloop_MN",
+      "variants": 3,
+      "estimated_seconds": 25,
+      "upstream_tests": [
+        "test_npu/upstream/verl__test_linear_cross_entropy_on_gpu.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/verl/tests/utils/kernel/linear_cross_entropy/test_linear_cross_entropy_on_gpu.py"
+      ],
+      "upstream_note": "上游 test_linear_cross_entropy_on_gpu.py 经 linear_cross_entropy(triton backend) 覆盖前反向全链路。",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_efficient_entropy_backward_kernel_general_mainloop_MN.py"
+    },
+    {
+      "order": 65,
+      "npu_order": 15,
+      "kernel": "efficient_entropy_backward_kernel_general_d_logits_split_N",
+      "category": "RL-Entropy",
+      "priority": "P0",
+      "source_repo": "verl",
+      "source_url": "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1581",
+      "desc": "熵反向 d_logits split-N（NPU 版 lce_asc.py:887）",
+      "device": "cuda",
+      "in_test_npu": false,
+      "generalization_test": "test_bak/generalization_tests/tests/verl/065_test_efficient_entropy_backward_kernel_general_d_logits_split_N.py",
+      "test_function": "test_efficient_entropy_backward_kernel_general_d_logits_split_N",
+      "variants": 3,
+      "estimated_seconds": 25,
+      "upstream_tests": [
+        "test_npu/upstream/verl__test_linear_cross_entropy_on_gpu.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/verl/tests/utils/kernel/linear_cross_entropy/test_linear_cross_entropy_on_gpu.py"
+      ],
+      "upstream_note": "上游 test_linear_cross_entropy_on_gpu.py 经 linear_cross_entropy(triton backend) 覆盖前反向全链路。",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_efficient_entropy_backward_kernel_general_d_logits_split_N.py"
+    },
+    {
+      "order": 72,
+      "npu_order": 16,
+      "kernel": "efficient_entropy_local_reduce_kernel",
+      "category": "RL-Entropy",
+      "priority": "P0",
+      "source_repo": "verl",
+      "source_url": "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L293",
+      "desc": "熵局部归并（lce_asc NPU 专属）",
+      "device": "npu",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/072_test_efficient_entropy_local_reduce_kernel.py",
+      "test_function": "test_efficient_entropy_local_reduce_kernel",
+      "variants": 4,
+      "estimated_seconds": 15,
+      "upstream_tests": [
+        "test_npu/upstream/verl__test_linear_cross_entropy_on_gpu.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/verl/tests/utils/kernel/linear_cross_entropy/test_linear_cross_entropy_on_gpu.py"
+      ],
+      "upstream_note": "上游 test_linear_cross_entropy_on_gpu.py 含 NPU triton local_reduce 用例。",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_efficient_entropy_local_reduce_kernel.py"
+    },
+    {
+      "order": 73,
+      "npu_order": 17,
+      "kernel": "efficient_entropy_tp_prepare_reduce_kernel",
+      "category": "RL-Entropy",
+      "priority": "P0",
+      "source_repo": "verl",
+      "source_url": "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L502",
+      "desc": "TP reduce 准备（lce_asc NPU 专属）",
+      "device": "npu",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/073_test_efficient_entropy_tp_prepare_reduce_kernel.py",
+      "test_function": "test_efficient_entropy_tp_prepare_reduce_kernel",
+      "variants": 3,
+      "estimated_seconds": 15,
+      "upstream_tests": [
+        "test_npu/upstream/verl__test_linear_cross_entropy_on_gpu.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/verl/tests/utils/kernel/linear_cross_entropy/test_linear_cross_entropy_on_gpu.py"
+      ],
+      "upstream_note": "上游 test_linear_cross_entropy_on_gpu.py 经 linear_cross_entropy(triton backend, NPU) 覆盖。",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_efficient_entropy_tp_prepare_reduce_kernel.py"
+    },
+    {
+      "order": 74,
+      "npu_order": 18,
+      "kernel": "efficient_entropy_tp_finalize_kernel",
+      "category": "RL-Entropy",
+      "priority": "P0",
+      "source_repo": "verl",
+      "source_url": "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L547",
+      "desc": "TP finalize（lce_asc NPU 专属）",
+      "device": "npu",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/074_test_efficient_entropy_tp_finalize_kernel.py",
+      "test_function": "test_efficient_entropy_tp_finalize_kernel",
+      "variants": 3,
+      "estimated_seconds": 15,
+      "upstream_tests": [
+        "test_npu/upstream/verl__test_linear_cross_entropy_on_gpu.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/verl/tests/utils/kernel/linear_cross_entropy/test_linear_cross_entropy_on_gpu.py"
+      ],
+      "upstream_note": "上游 test_linear_cross_entropy_on_gpu.py 经 linear_cross_entropy(triton backend, NPU) 覆盖。",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_efficient_entropy_tp_finalize_kernel.py"
+    },
+    {
+      "order": 88,
+      "npu_order": 19,
+      "kernel": "_pack_qsa_group_indices_and_store_kv_kernel",
+      "category": "QSA-Attn",
+      "priority": "P0",
+      "source_repo": "vllm-ascend",
+      "source_url": "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L860",
+      "desc": "QSA 压缩块索引打包 + KV 行写入融合（NPU 版）",
+      "device": "npu",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/088_test__pack_qsa_group_indices_and_store_kv_kernel.py",
+      "test_function": "test_pack_qsa_group_indices_and_store_kv_kernel",
+      "variants": 3,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/vllm_ascend__test_qsa_packed_cache_store.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/vllm-ascend/tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_qsa_packed_cache_store.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__pack_qsa_group_indices_and_store_kv_kernel.py"
+    },
+    {
+      "order": 89,
+      "npu_order": 20,
+      "kernel": "_compress_qsa_groups_norm_mrope_store_kernel",
+      "category": "QSA-Attn",
+      "priority": "P0",
+      "source_repo": "vllm-ascend",
+      "source_url": "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L981",
+      "desc": "group 压缩 + Gemma RMSNorm + M-RoPE + 写 cache 四合一",
+      "device": "npu",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/089_test__compress_qsa_groups_norm_mrope_store_kernel.py",
+      "test_function": "test_compress_qsa_groups_norm_mrope_store_kernel",
+      "variants": 3,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/vllm_ascend__test_qsa_compress_groups_with_ratio.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/vllm-ascend/tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_qsa_compress_groups_with_ratio.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__compress_qsa_groups_norm_mrope_store_kernel.py"
+    },
+    {
+      "order": 90,
+      "npu_order": 21,
+      "kernel": "_gdn_recoverssm_verify_kernel",
+      "category": "RecoverSSM",
+      "priority": "P0",
+      "source_repo": "vllm-ascend",
+      "source_url": "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/gdn/gdn_recoverssm_verify.py#L16",
+      "desc": "GDN 状态重放 + 草稿 token 验证",
+      "device": "npu",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/090_test__gdn_recoverssm_verify_kernel.py",
+      "test_function": "test_gdn_recoverssm_verify_kernel",
+      "variants": 3,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/vllm_ascend__test_gdn_recoverssm_verify_npu.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/vllm-ascend/tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_gdn_recoverssm_verify_npu.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__gdn_recoverssm_verify_kernel.py"
+    },
+    {
+      "order": 91,
+      "npu_order": 22,
+      "kernel": "_score_paged_pool",
+      "category": "IndexPool",
+      "priority": "P0",
+      "source_repo": "vllm-ascend",
+      "source_url": "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/indexpool_scores.py#L71",
+      "desc": "paged pool 分块打分（indexer 主路径）",
+      "device": "npu",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/091_test__score_paged_pool.py",
+      "test_function": "test_score_paged_pool",
+      "variants": 3,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/vllm_ascend__test_hy4_indexpool_scores.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/vllm-ascend/tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_hy4_indexpool_scores.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__score_paged_pool.py"
+    },
+    {
+      "order": 92,
+      "npu_order": 23,
+      "kernel": "_expand_paged_indexer_groups",
+      "category": "IndexPool",
+      "priority": "P0",
+      "source_repo": "vllm-ascend",
+      "source_url": "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/select_indexpool.py#L371",
+      "desc": "选中 group 按页展开为 token 级稀疏索引",
+      "device": "npu",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/092_test__expand_paged_indexer_groups.py",
+      "test_function": "test_expand_paged_indexer_groups",
+      "variants": 4,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/vllm_ascend__test_hy4_select_indexpool.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/vllm-ascend/tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_hy4_select_indexpool.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__expand_paged_indexer_groups.py"
+    },
+    {
+      "order": 93,
+      "npu_order": 24,
+      "kernel": "_read_c8_rows",
+      "category": "C8-Sparse-Attn",
+      "priority": "P0",
+      "source_repo": "vllm-ascend",
+      "source_url": "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/c8_sparse_attention.py#L144",
+      "desc": "C8 压缩行稀疏读取（注意力 KV 供给主路径）",
+      "device": "npu",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/093_test__read_c8_rows.py",
+      "test_function": "test_read_c8_rows",
+      "variants": 3,
+      "estimated_seconds": 12,
+      "upstream_tests": [
+        "test_npu/upstream/vllm_ascend__test_hy4_c8_sparse_attention.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/vllm-ascend/tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_hy4_c8_sparse_attention.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__read_c8_rows.py"
+    },
+    {
+      "order": 94,
+      "npu_order": 25,
+      "kernel": "_flash_engram_batched_bf16_kernel",
+      "category": "Engram",
+      "priority": "P0",
+      "source_repo": "vllm-ascend",
+      "source_url": "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/engram_lookup.py#L138",
+      "desc": "多头 n-gram hash 批量查表（bf16 快路径）",
+      "device": "npu",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/094_test__flash_engram_batched_bf16_kernel.py",
+      "test_function": "test_flash_engram_batched_bf16_kernel",
+      "variants": 3,
+      "estimated_seconds": 12,
+      "upstream_tests": [
+        "test_npu/upstream/vllm_ascend__test_hy4_engram_lookup.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/vllm-ascend/tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_hy4_engram_lookup.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__flash_engram_batched_bf16_kernel.py"
+    },
+    {
+      "order": 95,
+      "npu_order": 26,
+      "kernel": "_split_qkv_norm_rope_192_kernel",
+      "category": "Step5-Prologue",
+      "priority": "P0",
+      "source_repo": "vllm-ascend",
+      "source_url": "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/step5/fused_qknorm_rope.py#L40",
+      "desc": "QKV 192 维切分 + norm + RoPE 融合",
+      "device": "npu",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/095_test__split_qkv_norm_rope_192_kernel.py",
+      "test_function": "test_split_qkv_norm_rope_192_kernel",
+      "variants": 3,
+      "estimated_seconds": 16,
+      "upstream_tests": [
+        "test_npu/upstream/vllm_ascend__test_step5_fused_qknorm_rope.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/vllm-ascend/tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_step5_fused_qknorm_rope.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__split_qkv_norm_rope_192_kernel.py"
+    },
+    {
+      "order": 96,
+      "npu_order": 27,
+      "kernel": "_indexer_qkz_norm_rope_kernel",
+      "category": "CSA-Indexer",
+      "priority": "P0",
+      "source_repo": "vllm-ascend",
+      "source_url": "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/step5/indexer_qkz_norm_rope.py#L319",
+      "desc": "indexer Q/K/Z norm + RoPE 融合",
+      "device": "npu",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/096_test__indexer_qkz_norm_rope_kernel.py",
+      "test_function": "test_indexer_qkz_norm_rope_kernel",
+      "variants": 3,
+      "estimated_seconds": 40,
+      "upstream_tests": [
+        "test_npu/upstream/vllm_ascend__test_step5_indexer_qkz_norm_rope.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/vllm-ascend/tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_step5_indexer_qkz_norm_rope.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test__indexer_qkz_norm_rope_kernel.py"
+    },
+    {
+      "order": 38,
+      "npu_order": 28,
+      "kernel": "chunk_gdn2_fwd_kernel_wy",
+      "category": "GDN2-WY",
+      "priority": "P0",
+      "source_repo": "fla",
+      "source_url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_wy.py#L52",
+      "desc": "WY 表示前向",
+      "device": "any",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/038_test_chunk_gdn2_fwd_kernel_wy.py",
+      "test_function": "test_chunk_gdn2_fwd_kernel_wy",
+      "variants": 3,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/flash_linear_attention__test_gdn2.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/flash-linear-attention/tests/ops/test_gdn2.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_chunk_gdn2_fwd_kernel_wy.py"
+    },
+    {
+      "order": 39,
+      "npu_order": 29,
+      "kernel": "chunk_gdn2_fwd_kernel_inter_solve",
+      "category": "GDN2-Chunk",
+      "priority": "P0",
+      "source_repo": "fla",
+      "source_url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_intra.py#L152",
+      "desc": "chunk 间状态求解（融合版）",
+      "device": "any",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/039_test_chunk_gdn2_fwd_kernel_inter_solve.py",
+      "test_function": "test_chunk_gdn2_fwd_kernel_inter_solve",
+      "variants": 3,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/flash_linear_attention__test_gdn2.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/flash-linear-attention/tests/ops/test_gdn2.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_chunk_gdn2_fwd_kernel_inter_solve.py"
+    },
+    {
+      "order": 40,
+      "npu_order": 30,
+      "kernel": "chunk_gdn2_fwd_kernel_intra_sub_chunk",
+      "category": "GDN2-Chunk",
+      "priority": "P0",
+      "source_repo": "fla",
+      "source_url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_intra.py#L36",
+      "desc": "子 chunk 内前向",
+      "device": "any",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/040_test_chunk_gdn2_fwd_kernel_intra_sub_chunk.py",
+      "test_function": "test_chunk_gdn2_fwd_kernel_intra_sub_chunk",
+      "variants": 3,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/flash_linear_attention__test_gdn2.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/flash-linear-attention/tests/ops/test_gdn2.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_chunk_gdn2_fwd_kernel_intra_sub_chunk.py"
+    },
+    {
+      "order": 41,
+      "npu_order": 31,
+      "kernel": "chunk_gdn2_fwd_kernel_intra_token_parallel",
+      "category": "GDN2-Chunk",
+      "priority": "P0",
+      "source_repo": "fla",
+      "source_url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_intra.py#L419",
+      "desc": "token 级并行 intra 前向",
+      "device": "any",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/041_test_chunk_gdn2_fwd_kernel_intra_token_parallel.py",
+      "test_function": "test_chunk_gdn2_fwd_kernel_intra_token_parallel",
+      "variants": 3,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/flash_linear_attention__test_gdn2.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/flash-linear-attention/tests/ops/test_gdn2.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_chunk_gdn2_fwd_kernel_intra_token_parallel.py"
+    },
+    {
+      "order": 42,
+      "npu_order": 32,
+      "kernel": "chunk_gdn2_bwd_kernel_wy_dqkg",
+      "category": "GDN2-WY",
+      "priority": "P0",
+      "source_repo": "fla",
+      "source_url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_bwd_wy.py#L40",
+      "desc": "WY 反向 dq/k/g 融合",
+      "device": "any",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/042_test_chunk_gdn2_bwd_kernel_wy_dqkg.py",
+      "test_function": "test_chunk_gdn2_bwd_kernel_wy_dqkg",
+      "variants": 3,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/flash_linear_attention__test_gdn2.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/flash-linear-attention/tests/ops/test_gdn2.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_chunk_gdn2_bwd_kernel_wy_dqkg.py"
+    },
+    {
+      "order": 43,
+      "npu_order": 33,
+      "kernel": "chunk_gdn2_bwd_kernel_intra",
+      "category": "GDN2-Chunk",
+      "priority": "P0",
+      "source_repo": "fla",
+      "source_url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_bwd_intra.py#L35",
+      "desc": "intra 反向",
+      "device": "any",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/043_test_chunk_gdn2_bwd_kernel_intra.py",
+      "test_function": "test_chunk_gdn2_bwd_kernel_intra",
+      "variants": 3,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/flash_linear_attention__test_gdn2.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/flash-linear-attention/tests/ops/test_gdn2.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_chunk_gdn2_bwd_kernel_intra.py"
+    },
+    {
+      "order": 44,
+      "npu_order": 34,
+      "kernel": "fused_recurrent_gdn2_fwd_kernel",
+      "category": "GDN2-Decode",
+      "priority": "P0",
+      "source_repo": "fla",
+      "source_url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/fused_recurrent.py#L62",
+      "desc": "递归解码前向",
+      "device": "any",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/044_test_fused_recurrent_gdn2_fwd_kernel.py",
+      "test_function": "test_fused_recurrent_gdn2_fwd_kernel",
+      "variants": 3,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/flash_linear_attention__test_gdn2.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/flash-linear-attention/tests/ops/test_gdn2.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_fused_recurrent_gdn2_fwd_kernel.py"
+    },
+    {
+      "order": 97,
+      "npu_order": 35,
+      "kernel": "rope_quant_insert",
+      "category": "DS-RoPE-Quant",
+      "priority": "P0",
+      "source_repo": "mojo_opset",
+      "source_url": "https://github.com/XPU-Forces/mojo_opset/pull/550",
+      "desc": "fp8 / mxfp8 / plain 等变体：latent RoPE + 量化 + paged cache 写入",
+      "device": "npu",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/pr550_test_rope_quant_insert.py",
+      "test_function": "test_rope_quant_insert",
+      "variants": 4,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/test_mojo_pr550_rope_quant_insert.py",
+        "test_npu/upstream/test_mojo_pr550_rope_quant_insert.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/mojo_opset_prs/pr550_tests_functions_test_rope_quant_insert.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_rope_quant_insert.py"
+    },
+    {
+      "order": 98,
+      "npu_order": 36,
+      "kernel": "select_candidate_blocks",
+      "category": "DSA-Candidate",
+      "priority": "P0",
+      "source_repo": "mojo_opset",
+      "source_url": "https://github.com/XPU-Forces/mojo_opset/pull/538",
+      "desc": "两级候选块过滤",
+      "device": "npu",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/pr538_test_select_candidate_blocks.py",
+      "test_function": "test_select_candidate_blocks",
+      "variants": 4,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/test_mojo_pr538_candidate_blocks.py",
+        "test_npu/upstream/test_mojo_pr538_candidate_blocks.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/mojo_opset_prs/pr538_tests_functions_test_candidate_blocks.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_select_candidate_blocks.py"
+    },
+    {
+      "order": 99,
+      "npu_order": 37,
+      "kernel": "recurrent_gated_delta_rule",
+      "category": "GDN-Recurrent",
+      "priority": "P0",
+      "source_repo": "mojo_opset",
+      "source_url": "https://github.com/XPU-Forces/mojo_opset/pull/606",
+      "desc": "decode：β/g + QK 乘加 + delta state 递推",
+      "device": "npu",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/pr606_test_recurrent_gated_delta_rule.py",
+      "test_function": "test_recurrent_gated_delta_rule",
+      "variants": 4,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/test_mojo_pr606_recurrent_gated_delta_rule_decode.py",
+        "test_npu/upstream/test_mojo_pr606_recurrent_gated_delta_rule_decode.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/mojo_opset_prs/pr606_tests_functions_test_recurrent_gated_delta_rule_decode.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_recurrent_gated_delta_rule.py"
+    },
+    {
+      "order": 100,
+      "npu_order": 38,
+      "kernel": "moe_router_topk",
+      "category": "MoE-Router",
+      "priority": "P0",
+      "source_repo": "mojo_opset",
+      "source_url": "https://github.com/XPU-Forces/mojo_opset/pull/576",
+      "desc": "路由 GEMM → softmax → top-8 → 再归一化",
+      "device": "npu",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/pr576_test_moe_router_topk.py",
+      "test_function": "test_moe_router_topk",
+      "variants": 4,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/test_mojo_pr576_moe_router_topk.py",
+        "test_npu/upstream/test_mojo_pr576_moe_router_topk.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/mojo_opset_prs/pr576_tests_functions_test_moe_router_topk.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_moe_router_topk.py"
+    },
+    {
+      "order": 101,
+      "npu_order": 39,
+      "kernel": "kpool_decode_update_and_maybe_write_cache_batched",
+      "category": "KPool",
+      "priority": "P0",
+      "source_repo": "mojo_opset",
+      "source_url": "https://github.com/XPU-Forces/mojo_opset/pull/591",
+      "desc": "decode 滚动 tail，满 4 token 写 pool",
+      "device": "npu",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/pr591_test_kpool_decode_update_and_maybe_write_cache_batched.py",
+      "test_function": "test_kpool_decode_update_and_maybe_write_cache_batched",
+      "variants": 3,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/test_mojo_pr591_kpool_decode_update_and_maybe_write_cache_batched.py",
+        "test_npu/upstream/test_mojo_pr591_kpool_decode_update_and_maybe_write_cache_batched.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/mojo_opset_prs/pr591_tests_functions_test_kpool_decode_update_and_maybe_write_cache_batched.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_kpool_decode_update_and_maybe_write_cache_batched.py"
+    },
+    {
+      "order": 102,
+      "npu_order": 40,
+      "kernel": "expand_pools_and_append_tail",
+      "category": "KPool",
+      "priority": "P0",
+      "source_repo": "mojo_opset",
+      "source_url": "https://github.com/XPU-Forces/mojo_opset/pull/571",
+      "desc": "pool id 展开 + 追加 tail",
+      "device": "npu",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/pr571_test_expand_pools_and_append_tail.py",
+      "test_function": "test_expand_pools_and_append_tail",
+      "variants": 3,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/test_mojo_pr571_expand_pools_and_append_tail.py",
+        "test_npu/upstream/test_mojo_pr571_expand_pools_and_append_tail.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/mojo_opset_prs/pr571_tests_functions_test_expand_pools_and_append_tail.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_expand_pools_and_append_tail.py"
+    },
+    {
+      "order": 103,
+      "npu_order": 41,
+      "kernel": "gmm_swiglu_quant",
+      "category": "FFN-ActQuant",
+      "priority": "P0",
+      "source_repo": "mojo_opset",
+      "source_url": "https://github.com/XPU-Forces/mojo_opset/pull/562",
+      "desc": "FFN SwiGLU 乘积（gate/up Linear 在算子外）",
+      "device": "npu",
+      "in_test_npu": true,
+      "generalization_test": "test_npu/pr562_test_gmm_swiglu_quant.py",
+      "test_function": "test_gmm_swiglu_quant",
+      "variants": 4,
+      "estimated_seconds": 20,
+      "upstream_tests": [
+        "test_npu/upstream/test_mojo_pr562_gmm_swiglu_quant.py",
+        "test_npu/upstream/test_mojo_pr562_gmm_swiglu_quant.py"
+      ],
+      "upstream_sources": [
+        "upstream_repos/mojo_opset_prs/pr562_tests_functions_test_gmm_swiglu_quant.py"
+      ],
+      "upstream_note": "",
+      "customer_shape_autotune_test": "customer_shape_autotune/test_gmm_swiglu_quant.py"
+    }
+  ],
+  "kernel_source_package": "q1kernels",
+  "port_tool": "tools/port_upstream.py",
+  "dependency_gate": "wsl python3 tools/check_port_deps.py",
+  "primary_suite": "customer_shape_autotune",
+  "entry": "bash run_all_test.sh",
+  "parse_perf": "pytest -sv parse_perf_npu.py",
+  "format": "tools/Q4_FORMAT.md"
+}

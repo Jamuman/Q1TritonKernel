@@ -1,0 +1,217 @@
+{
+  "group": "G7c",
+  "device": "npu",
+  "budget_seconds": 140,
+  "cases": [
+    {
+      "case_id": "094",
+      "file": "generalization_tests/tests/mojo_opset/pr550_test_rope_quant_insert.py",
+      "test_function": "test_rope_quant_insert",
+      "nodeid": "generalization_tests/tests/mojo_opset/pr550_test_rope_quant_insert.py::test_rope_quant_insert",
+      "kernels": [
+        "rope_quant_insert"
+      ],
+      "source_urls": [
+        "https://github.com/XPU-Forces/mojo_opset/pull/550"
+      ],
+      "local_sources": [
+        "upstream_repos/mojo_opset_prs/pr550_mojo_opset_functions_rope_quant_insert.py",
+        "upstream_repos/mojo_opset_prs/pr550_mojo_opset_kernels_npu_a2_triton_rope_quant_insert.py",
+        "upstream_repos/mojo_opset_prs/pr550_mojo_opset_kernels_npu_a5_triton_rope_quant_insert.py",
+        "upstream_repos/mojo_opset_prs/pr550_mojo_opset_kernels_torch_rope_quant_insert.py",
+        "upstream_repos/mojo_opset_prs/pr550_tests_functions_test_rope_quant_insert.py"
+      ],
+      "table_entries": [],
+      "cat": "",
+      "desc": "",
+      "kind": "mojo_pr",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr550_mojo_opset_functions_rope_quant_insert.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr550_mojo_opset_kernels_npu_a2_triton_rope_quant_insert.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr550_mojo_opset_kernels_npu_a5_triton_rope_quant_insert.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr550_mojo_opset_kernels_torch_rope_quant_insert.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr550_tests_functions_test_rope_quant_insert.py"
+      ]
+    },
+    {
+      "case_id": "095",
+      "file": "generalization_tests/tests/mojo_opset/pr538_test_select_candidate_blocks.py",
+      "test_function": "test_select_candidate_blocks",
+      "nodeid": "generalization_tests/tests/mojo_opset/pr538_test_select_candidate_blocks.py::test_select_candidate_blocks",
+      "kernels": [
+        "select_candidate_blocks"
+      ],
+      "source_urls": [
+        "https://github.com/XPU-Forces/mojo_opset/pull/538"
+      ],
+      "local_sources": [
+        "upstream_repos/mojo_opset_prs/pr538_mojo_opset_functions_candidate_blocks.py",
+        "upstream_repos/mojo_opset_prs/pr538_mojo_opset_kernels_npu_a2_triton_candidate_blocks.py",
+        "upstream_repos/mojo_opset_prs/pr538_mojo_opset_kernels_npu_a5_triton_candidate_blocks.py",
+        "upstream_repos/mojo_opset_prs/pr538_mojo_opset_kernels_torch_candidate_blocks.py",
+        "upstream_repos/mojo_opset_prs/pr538_tests_functions_test_candidate_blocks.py"
+      ],
+      "table_entries": [],
+      "cat": "",
+      "desc": "",
+      "kind": "mojo_pr",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr538_mojo_opset_functions_candidate_blocks.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr538_mojo_opset_kernels_npu_a2_triton_candidate_blocks.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr538_mojo_opset_kernels_npu_a5_triton_candidate_blocks.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr538_mojo_opset_kernels_torch_candidate_blocks.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr538_tests_functions_test_candidate_blocks.py"
+      ]
+    },
+    {
+      "case_id": "096",
+      "file": "generalization_tests/tests/mojo_opset/pr606_test_recurrent_gated_delta_rule.py",
+      "test_function": "test_recurrent_gated_delta_rule",
+      "nodeid": "generalization_tests/tests/mojo_opset/pr606_test_recurrent_gated_delta_rule.py::test_recurrent_gated_delta_rule",
+      "kernels": [
+        "recurrent_gated_delta_rule"
+      ],
+      "source_urls": [
+        "https://github.com/XPU-Forces/mojo_opset/pull/606"
+      ],
+      "local_sources": [
+        "upstream_repos/mojo_opset_prs/pr606_mojo_opset_functions_recurrent_gated_delta_rule_decode.py",
+        "upstream_repos/mojo_opset_prs/pr606_mojo_opset_kernels_npu_a2_triton_recurrent_gated_delta_rule_decode.py",
+        "upstream_repos/mojo_opset_prs/pr606_mojo_opset_kernels_npu_a5_triton_recurrent_gated_delta_rule_decode.py",
+        "upstream_repos/mojo_opset_prs/pr606_mojo_opset_kernels_torch_recurrent_gated_delta_rule_decode.py",
+        "upstream_repos/mojo_opset_prs/pr606_tests_functions_test_recurrent_gated_delta_rule_decode.py"
+      ],
+      "table_entries": [],
+      "cat": "",
+      "desc": "",
+      "kind": "mojo_pr",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr606_mojo_opset_functions_recurrent_gated_delta_rule_decode.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr606_mojo_opset_kernels_npu_a2_triton_recurrent_gated_delta_rule_decode.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr606_mojo_opset_kernels_npu_a5_triton_recurrent_gated_delta_rule_decode.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr606_mojo_opset_kernels_torch_recurrent_gated_delta_rule_decode.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr606_tests_functions_test_recurrent_gated_delta_rule_decode.py"
+      ]
+    },
+    {
+      "case_id": "097",
+      "file": "generalization_tests/tests/mojo_opset/pr576_test_moe_router_topk.py",
+      "test_function": "test_moe_router_topk",
+      "nodeid": "generalization_tests/tests/mojo_opset/pr576_test_moe_router_topk.py::test_moe_router_topk",
+      "kernels": [
+        "moe_router_topk"
+      ],
+      "source_urls": [
+        "https://github.com/XPU-Forces/mojo_opset/pull/576"
+      ],
+      "local_sources": [
+        "upstream_repos/mojo_opset_prs/pr576_mojo_opset_functions_moe_router_topk.py",
+        "upstream_repos/mojo_opset_prs/pr576_mojo_opset_kernels_npu_a2_triton_moe_router_topk.py",
+        "upstream_repos/mojo_opset_prs/pr576_mojo_opset_kernels_npu_a5_triton_moe_router_topk.py",
+        "upstream_repos/mojo_opset_prs/pr576_mojo_opset_kernels_torch_moe_router_topk.py",
+        "upstream_repos/mojo_opset_prs/pr576_tests_functions_test_moe_router_topk.py"
+      ],
+      "table_entries": [],
+      "cat": "",
+      "desc": "",
+      "kind": "mojo_pr",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr576_mojo_opset_functions_moe_router_topk.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr576_mojo_opset_kernels_npu_a2_triton_moe_router_topk.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr576_mojo_opset_kernels_npu_a5_triton_moe_router_topk.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr576_mojo_opset_kernels_torch_moe_router_topk.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr576_tests_functions_test_moe_router_topk.py"
+      ]
+    },
+    {
+      "case_id": "098",
+      "file": "generalization_tests/tests/mojo_opset/pr591_test_kpool_decode_update_and_maybe_write_cache_batched.py",
+      "test_function": "test_kpool_decode_update_and_maybe_write_cache_batched",
+      "nodeid": "generalization_tests/tests/mojo_opset/pr591_test_kpool_decode_update_and_maybe_write_cache_batched.py::test_kpool_decode_update_and_maybe_write_cache_batched",
+      "kernels": [
+        "kpool_decode_update_and_maybe_write_cache_batched"
+      ],
+      "source_urls": [
+        "https://github.com/XPU-Forces/mojo_opset/pull/591"
+      ],
+      "local_sources": [
+        "upstream_repos/mojo_opset_prs/pr591_mojo_opset_functions_kpool_decode_update_and_maybe_write_cache_batched.py",
+        "upstream_repos/mojo_opset_prs/pr591_mojo_opset_kernels_npu_a2_triton_kpool_decode_update_and_maybe_write_cache_batched.py",
+        "upstream_repos/mojo_opset_prs/pr591_mojo_opset_kernels_npu_a5_triton_kpool_decode_update_and_maybe_write_cache_batched.py",
+        "upstream_repos/mojo_opset_prs/pr591_mojo_opset_kernels_torch_kpool_decode_update_and_maybe_write_cache_batched.py",
+        "upstream_repos/mojo_opset_prs/pr591_tests_functions_test_kpool_decode_update_and_maybe_write_cache_batched.py"
+      ],
+      "table_entries": [],
+      "cat": "",
+      "desc": "",
+      "kind": "mojo_pr",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr591_mojo_opset_functions_kpool_decode_update_and_maybe_write_cache_batched.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr591_mojo_opset_kernels_npu_a2_triton_kpool_decode_update_and_maybe_write_cache_batched.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr591_mojo_opset_kernels_npu_a5_triton_kpool_decode_update_and_maybe_write_cache_batched.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr591_mojo_opset_kernels_torch_kpool_decode_update_and_maybe_write_cache_batched.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr591_tests_functions_test_kpool_decode_update_and_maybe_write_cache_batched.py"
+      ]
+    },
+    {
+      "case_id": "099",
+      "file": "generalization_tests/tests/mojo_opset/pr571_test_expand_pools_and_append_tail.py",
+      "test_function": "test_expand_pools_and_append_tail",
+      "nodeid": "generalization_tests/tests/mojo_opset/pr571_test_expand_pools_and_append_tail.py::test_expand_pools_and_append_tail",
+      "kernels": [
+        "expand_pools_and_append_tail"
+      ],
+      "source_urls": [
+        "https://github.com/XPU-Forces/mojo_opset/pull/571"
+      ],
+      "local_sources": [
+        "upstream_repos/mojo_opset_prs/pr571_mojo_opset_functions_expand_pools_and_append_tail.py",
+        "upstream_repos/mojo_opset_prs/pr571_mojo_opset_kernels_npu_a2_triton_expand_pools_and_append_tail.py",
+        "upstream_repos/mojo_opset_prs/pr571_mojo_opset_kernels_npu_a5_triton_expand_pools_and_append_tail.py",
+        "upstream_repos/mojo_opset_prs/pr571_mojo_opset_kernels_torch_expand_pools_and_append_tail.py",
+        "upstream_repos/mojo_opset_prs/pr571_tests_functions_test_expand_pools_and_append_tail.py"
+      ],
+      "table_entries": [],
+      "cat": "",
+      "desc": "",
+      "kind": "mojo_pr",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr571_mojo_opset_functions_expand_pools_and_append_tail.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr571_mojo_opset_kernels_npu_a2_triton_expand_pools_and_append_tail.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr571_mojo_opset_kernels_npu_a5_triton_expand_pools_and_append_tail.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr571_mojo_opset_kernels_torch_expand_pools_and_append_tail.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr571_tests_functions_test_expand_pools_and_append_tail.py"
+      ]
+    },
+    {
+      "case_id": "100",
+      "file": "generalization_tests/tests/mojo_opset/pr562_test_gmm_swiglu_quant.py",
+      "test_function": "test_gmm_swiglu_quant",
+      "nodeid": "generalization_tests/tests/mojo_opset/pr562_test_gmm_swiglu_quant.py::test_gmm_swiglu_quant",
+      "kernels": [
+        "gmm_swiglu_quant"
+      ],
+      "source_urls": [
+        "https://github.com/XPU-Forces/mojo_opset/pull/562"
+      ],
+      "local_sources": [
+        "upstream_repos/mojo_opset_prs/pr562_mojo_opset_functions_gmm_swiglu_quant.py",
+        "upstream_repos/mojo_opset_prs/pr562_mojo_opset_kernels_npu_a5_triton_gmm_swiglu_quant.py",
+        "upstream_repos/mojo_opset_prs/pr562_mojo_opset_kernels_torch_gmm_swiglu_quant.py",
+        "upstream_repos/mojo_opset_prs/pr562_tests_functions_test_gmm_swiglu_quant.py"
+      ],
+      "table_entries": [],
+      "cat": "",
+      "desc": "",
+      "kind": "mojo_pr",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr562_mojo_opset_functions_gmm_swiglu_quant.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr562_mojo_opset_kernels_npu_a5_triton_gmm_swiglu_quant.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr562_mojo_opset_kernels_torch_gmm_swiglu_quant.py",
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\mojo_opset_prs\\pr562_tests_functions_test_gmm_swiglu_quant.py"
+      ]
+    }
+  ],
+  "test_function_count": 7,
+  "kernels_covered": 7
+}

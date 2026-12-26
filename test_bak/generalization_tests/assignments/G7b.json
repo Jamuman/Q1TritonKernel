@@ -1,0 +1,105 @@
+{
+  "group": "G7b",
+  "device": "npu",
+  "budget_seconds": 80,
+  "cases": [
+    {
+      "case_id": "090",
+      "file": "generalization_tests/tests/vllm_ascend/093_test__read_c8_rows.py",
+      "test_function": "test_read_c8_rows",
+      "nodeid": "generalization_tests/tests/vllm_ascend/093_test__read_c8_rows.py::test_read_c8_rows",
+      "kernels": [
+        "_read_c8_rows"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/c8_sparse_attention.py#L144"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/hy_v4_flash/c8_sparse_attention.py#L144"
+      ],
+      "table_entries": [
+        42
+      ],
+      "cat": "C8-Sparse-Attn",
+      "desc": "C8 压缩行稀疏读取（注意力 KV 供给主路径）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm-ascend\\vllm_ascend\\ops\\triton\\hy_v4_flash\\c8_sparse_attention.py#L144"
+      ]
+    },
+    {
+      "case_id": "091",
+      "file": "generalization_tests/tests/vllm_ascend/094_test__flash_engram_batched_bf16_kernel.py",
+      "test_function": "test_flash_engram_batched_bf16_kernel",
+      "nodeid": "generalization_tests/tests/vllm_ascend/094_test__flash_engram_batched_bf16_kernel.py::test_flash_engram_batched_bf16_kernel",
+      "kernels": [
+        "_flash_engram_batched_bf16_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/engram_lookup.py#L138"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/hy_v4_flash/engram_lookup.py#L138"
+      ],
+      "table_entries": [
+        43
+      ],
+      "cat": "Engram",
+      "desc": "多头 n-gram hash 批量查表（bf16 快路径）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm-ascend\\vllm_ascend\\ops\\triton\\hy_v4_flash\\engram_lookup.py#L138"
+      ]
+    },
+    {
+      "case_id": "092",
+      "file": "generalization_tests/tests/vllm_ascend/095_test__split_qkv_norm_rope_192_kernel.py",
+      "test_function": "test_split_qkv_norm_rope_192_kernel",
+      "nodeid": "generalization_tests/tests/vllm_ascend/095_test__split_qkv_norm_rope_192_kernel.py::test_split_qkv_norm_rope_192_kernel",
+      "kernels": [
+        "_split_qkv_norm_rope_192_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/step5/fused_qknorm_rope.py#L40"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/step5/fused_qknorm_rope.py#L40"
+      ],
+      "table_entries": [
+        44
+      ],
+      "cat": "Step5-Prologue",
+      "desc": "QKV 192 维切分 + norm + RoPE 融合",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm-ascend\\vllm_ascend\\ops\\triton\\step5\\fused_qknorm_rope.py#L40"
+      ]
+    },
+    {
+      "case_id": "093",
+      "file": "generalization_tests/tests/vllm_ascend/096_test__indexer_qkz_norm_rope_kernel.py",
+      "test_function": "test_indexer_qkz_norm_rope_kernel",
+      "nodeid": "generalization_tests/tests/vllm_ascend/096_test__indexer_qkz_norm_rope_kernel.py::test_indexer_qkz_norm_rope_kernel",
+      "kernels": [
+        "_indexer_qkz_norm_rope_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/step5/indexer_qkz_norm_rope.py#L319"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm-ascend/vllm_ascend/ops/triton/step5/indexer_qkz_norm_rope.py#L319"
+      ],
+      "table_entries": [
+        45
+      ],
+      "cat": "CSA-Indexer",
+      "desc": "indexer Q/K/Z norm + RoPE 融合",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm-ascend\\vllm_ascend\\ops\\triton\\step5\\indexer_qkz_norm_rope.py#L319"
+      ]
+    }
+  ],
+  "test_function_count": 4,
+  "kernels_covered": 4
+}

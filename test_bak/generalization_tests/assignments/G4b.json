@@ -1,0 +1,201 @@
+{
+  "group": "G4b",
+  "device": "any",
+  "budget_seconds": 160,
+  "cases": [
+    {
+      "case_id": "053",
+      "file": "generalization_tests/tests/sglang/053_test__merge_candidates.py",
+      "test_function": "test_merge_candidates",
+      "nodeid": "generalization_tests/tests/sglang/053_test__merge_candidates.py::test_merge_candidates",
+      "kernels": [
+        "_merge_candidates"
+      ],
+      "source_urls": [
+        "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/attention/minimax_sparse/decode/indexer_cp.py#L257"
+      ],
+      "local_sources": [
+        "upstream_repos/sglang/python/sglang/kernels/ops/attention/minimax_sparse/decode/indexer_cp.py#L257"
+      ],
+      "table_entries": [
+        25
+      ],
+      "cat": "MiniMax-Indexer",
+      "desc": "CP 分片候选合并（NPU 侧 sharded_indexer.py:357 同名核）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\sglang\\python\\sglang\\kernels\\ops\\attention\\minimax_sparse\\decode\\indexer_cp.py#L257"
+      ]
+    },
+    {
+      "case_id": "054",
+      "file": "generalization_tests/tests/sglang/054_test__pack.py",
+      "test_function": "test_pack",
+      "nodeid": "generalization_tests/tests/sglang/054_test__pack.py::test_pack",
+      "kernels": [
+        "_pack"
+      ],
+      "source_urls": [
+        "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/attention/minimax_sparse/decode/indexer_cp.py#L195"
+      ],
+      "local_sources": [
+        "upstream_repos/sglang/python/sglang/kernels/ops/attention/minimax_sparse/decode/indexer_cp.py#L195"
+      ],
+      "table_entries": [
+        25
+      ],
+      "cat": "通用-Pack",
+      "desc": "同名内核 3 处：MiniMax indexer block 打包、Winograd Conv3D 输入重排（winograd_conv3d_triton.py:122）、MoE FP8 打包（moe_fp8_packet.py:13）；NPU 侧 qsa_topk.py:309",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\sglang\\python\\sglang\\kernels\\ops\\attention\\minimax_sparse\\decode\\indexer_cp.py#L195"
+      ]
+    },
+    {
+      "case_id": "055",
+      "file": "generalization_tests/tests/sglang/055_test__rmsnorm_kernel.py",
+      "test_function": "test_rmsnorm_kernel",
+      "nodeid": "generalization_tests/tests/sglang/055_test__rmsnorm_kernel.py::test_rmsnorm_kernel",
+      "kernels": [
+        "_rmsnorm_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/diffusion/norm/h3_vae_fused_norm.py#L24"
+      ],
+      "local_sources": [
+        "upstream_repos/sglang/python/sglang/kernels/ops/diffusion/norm/h3_vae_fused_norm.py#L24"
+      ],
+      "table_entries": [
+        26
+      ],
+      "cat": "Diffusion-Norm",
+      "desc": "H3 VAE 融合 RMSNorm（NPU 侧 rmsnorm_cast_before_weight.py:34）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\sglang\\python\\sglang\\kernels\\ops\\diffusion\\norm\\h3_vae_fused_norm.py#L24"
+      ]
+    },
+    {
+      "case_id": "057",
+      "file": "generalization_tests/tests/sglang/057_test__situ_kernel.py",
+      "test_function": "test_situ_kernel",
+      "nodeid": "generalization_tests/tests/sglang/057_test__situ_kernel.py::test_situ_kernel",
+      "kernels": [
+        "_situ_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/diffusion/activation/situ_softcap_mul_bitexact.py#L100"
+      ],
+      "local_sources": [
+        "upstream_repos/sglang/python/sglang/kernels/ops/diffusion/activation/situ_softcap_mul_bitexact.py#L100"
+      ],
+      "table_entries": [
+        28
+      ],
+      "cat": "Diffusion-Act",
+      "desc": "softcap 乘法 bitexact 核（NPU 侧 situ.py:12）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\sglang\\python\\sglang\\kernels\\ops\\diffusion\\activation\\situ_softcap_mul_bitexact.py#L100"
+      ]
+    },
+    {
+      "case_id": "058",
+      "file": "generalization_tests/tests/vllm/058_test__suffix_local_scan_kernel.py",
+      "test_function": "test_suffix_local_scan_kernel",
+      "nodeid": "generalization_tests/tests/vllm/058_test__suffix_local_scan_kernel.py::test_suffix_local_scan_kernel",
+      "kernels": [
+        "_suffix_local_scan_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L74"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L74"
+      ],
+      "table_entries": [
+        29
+      ],
+      "cat": "SpecDecode-Suffix",
+      "desc": "suffix 草稿局部滑窗扫描（NPU 侧 suffix_local_scan.py:13）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\v1\\worker\\gpu\\spec_decode\\suffix\\speculator.py#L74"
+      ]
+    },
+    {
+      "case_id": "059",
+      "file": "generalization_tests/tests/vllm/059_test__suffix_finalize_kernel.py",
+      "test_function": "test_suffix_finalize_kernel",
+      "nodeid": "generalization_tests/tests/vllm/059_test__suffix_finalize_kernel.py::test_suffix_finalize_kernel",
+      "kernels": [
+        "_suffix_finalize_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L255"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L255"
+      ],
+      "table_entries": [
+        29
+      ],
+      "cat": "SpecDecode-Suffix",
+      "desc": "suffix 结果收敛/提交（NPU 侧 suffix_finalize.py:19）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\v1\\worker\\gpu\\spec_decode\\suffix\\speculator.py#L255"
+      ]
+    },
+    {
+      "case_id": "060",
+      "file": "generalization_tests/tests/vllm/060_test__suffix_observe_kernel.py",
+      "test_function": "test_suffix_observe_kernel",
+      "nodeid": "generalization_tests/tests/vllm/060_test__suffix_observe_kernel.py::test_suffix_observe_kernel",
+      "kernels": [
+        "_suffix_observe_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L358"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L358"
+      ],
+      "table_entries": [
+        29
+      ],
+      "cat": "SpecDecode-Suffix",
+      "desc": "suffix 观测/统计（NPU 侧 suffix_observe.py:36）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\v1\\worker\\gpu\\spec_decode\\suffix\\speculator.py#L358"
+      ]
+    },
+    {
+      "case_id": "061",
+      "file": "generalization_tests/tests/vllm/061_test__suffix_ingest_kernel.py",
+      "test_function": "test_suffix_ingest_kernel",
+      "nodeid": "generalization_tests/tests/vllm/061_test__suffix_ingest_kernel.py::test_suffix_ingest_kernel",
+      "kernels": [
+        "_suffix_ingest_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L397"
+      ],
+      "local_sources": [
+        "upstream_repos/vllm/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L397"
+      ],
+      "table_entries": [
+        29
+      ],
+      "cat": "SpecDecode-Suffix",
+      "desc": "suffix 语料摄入（NPU 侧 suffix_corpus.py:146）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\vllm\\vllm\\v1\\worker\\gpu\\spec_decode\\suffix\\speculator.py#L397"
+      ]
+    }
+  ],
+  "test_function_count": 8,
+  "kernels_covered": 8
+}

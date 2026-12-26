@@ -1,0 +1,11 @@
+[
+    {
+        "module": "vllm_ascend.device.device_config",
+        "replace": [
+            [
+                "    from q1kernels.vllm_ascend import _build_info  # type: ignore\n",
+                "    from q1kernels._support import build_info as _build_info  # type: ignore\n"
+            ]
+        ]
+    }
+]

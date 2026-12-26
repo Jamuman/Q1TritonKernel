@@ -1,0 +1,77 @@
+[
+  {
+    "test_function": "generalization_tests/tests/verl/062_test_efficient_entropy_kernel_general_mainloop.py::test_efficient_entropy_kernel_general_mainloop",
+    "file": "generalization_tests/tests/verl/062_test_efficient_entropy_kernel_general_mainloop.py",
+    "kernels": [
+      "efficient_entropy_kernel_general_mainloop"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L193"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L193",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "TOPK=1, USE_TMA=False, 单一 autotune 配置；_logprobs 置零以定义 label 不在 split 内的 token；fp32 rtol=1e-3（tl.dot 可能走 TF32），bf16 rtol=2e-2；未实跑"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/063_test_efficient_entropy_triton_kernel_epilogue.py::test_efficient_entropy_triton_kernel_epilogue",
+    "file": "generalization_tests/tests/verl/063_test_efficient_entropy_triton_kernel_epilogue.py",
+    "kernels": [
+      "efficient_entropy_triton_kernel_epilogue"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L403"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L403",
+    "variants": 4,
+    "device": "cuda",
+    "estimated_seconds": 20,
+    "notes": "按 mainloop 输出契约用 torch 构造逐 split 统计量（split 宽 37），覆盖 num_splits=1/3/64/65 与 reduction none/sum/mean；默认 fp32 容差 1e-4，另与完整 logits 的 Shannon 熵独立校验；未实跑"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/064_test_efficient_entropy_backward_kernel_general_mainloop_MN.py::test_efficient_entropy_backward_kernel_general_mainloop_MN",
+    "file": "generalization_tests/tests/verl/064_test_efficient_entropy_backward_kernel_general_mainloop_MN.py",
+    "kernels": [
+      "efficient_entropy_backward_kernel_general_mainloop_MN"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L889"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L889",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 25,
+    "notes": "autotune 3 个配置缩为首个（key/reset_to_zero 不变），USE_TMA=False，d_hidden/d_weight 为 fp32；forward 中间量用 torch 复算；fp32 rtol=1e-3（TF32）；本地源码实际切片 L853-L905 与 L908-L1163（分配行号 889 已偏移）；未实跑"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/065_test_efficient_entropy_backward_kernel_general_d_logits_split_N.py::test_efficient_entropy_backward_kernel_general_d_logits_split_N",
+    "file": "generalization_tests/tests/verl/065_test_efficient_entropy_backward_kernel_general_d_logits_split_N.py",
+    "kernels": [
+      "efficient_entropy_backward_kernel_general_d_logits_split_N"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1581"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1581",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 25,
+    "notes": "单一 autotune 配置，USE_TMA=False；按上游 _Split_Dlogits_N 循环启动但 split 取 128/256 以覆盖多段与尾段；forward 中间量用 torch 复算；fp32 rtol=1e-3，bf16 rtol=2e-2；本地源码实际切片 L853-L905 与 L1611-L1785；未实跑"
+  },
+  {
+    "test_function": "generalization_tests/tests/verl/066_test_efficient_entropy_backward_kernel_d_hidden.py::test_efficient_entropy_backward_kernel_d_hidden",
+    "file": "generalization_tests/tests/verl/066_test_efficient_entropy_backward_kernel_d_hidden.py",
+    "kernels": [
+      "efficient_entropy_backward_kernel_d_hidden"
+    ],
+    "source_urls": [
+      "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1136"
+    ],
+    "local_source": "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1136",
+    "variants": 3,
+    "device": "cuda",
+    "estimated_seconds": 25,
+    "notes": "单一 autotune 配置；上游无该 kernel 的 Python launcher，按 pid 分解（pid_m / pid_k）自写最小启动逻辑；golden 在 GEMM 前把 d_logits 转成 weight dtype；fp32 rtol=1e-3，bf16 rtol=2e-2；本地源码实际切片 L1166-L1290；未实跑"
+  }
+]

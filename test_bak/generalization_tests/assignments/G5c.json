@@ -1,0 +1,105 @@
+{
+  "group": "G5c",
+  "device": "any",
+  "budget_seconds": 100,
+  "cases": [
+    {
+      "case_id": "071",
+      "file": "generalization_tests/tests/liger/071_test__score_centering_kernel.py",
+      "test_function": "test_score_centering_kernel",
+      "nodeid": "generalization_tests/tests/liger/071_test__score_centering_kernel.py::test_score_centering_kernel",
+      "kernels": [
+        "_score_centering_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/fused_linear_score_centering.py#L93"
+      ],
+      "local_sources": [
+        "upstream_repos/Liger-Kernel/src/liger_kernel/ops/fused_linear_score_centering.py#L93"
+      ],
+      "table_entries": [
+        31
+      ],
+      "cat": "训练-CE",
+      "desc": "fused linear CE 的 score centering（logits 居中，liger-kernel 新增）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\Liger-Kernel\\src\\liger_kernel\\ops\\fused_linear_score_centering.py#L93"
+      ]
+    },
+    {
+      "case_id": "072",
+      "file": "generalization_tests/tests/verl/072_test_efficient_entropy_local_reduce_kernel.py",
+      "test_function": "test_efficient_entropy_local_reduce_kernel",
+      "nodeid": "generalization_tests/tests/verl/072_test_efficient_entropy_local_reduce_kernel.py::test_efficient_entropy_local_reduce_kernel",
+      "kernels": [
+        "efficient_entropy_local_reduce_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L293"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L293"
+      ],
+      "table_entries": [
+        32
+      ],
+      "cat": "RL-Entropy",
+      "desc": "熵局部归并（lce_asc NPU 专属）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\verl\\verl\\workers\\kernel\\linear_cross_entropy\\triton\\lce_asc.py#L293"
+      ]
+    },
+    {
+      "case_id": "073",
+      "file": "generalization_tests/tests/verl/073_test_efficient_entropy_tp_prepare_reduce_kernel.py",
+      "test_function": "test_efficient_entropy_tp_prepare_reduce_kernel",
+      "nodeid": "generalization_tests/tests/verl/073_test_efficient_entropy_tp_prepare_reduce_kernel.py::test_efficient_entropy_tp_prepare_reduce_kernel",
+      "kernels": [
+        "efficient_entropy_tp_prepare_reduce_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L502"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L502"
+      ],
+      "table_entries": [
+        32
+      ],
+      "cat": "RL-Entropy",
+      "desc": "TP reduce 准备（lce_asc NPU 专属）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\verl\\verl\\workers\\kernel\\linear_cross_entropy\\triton\\lce_asc.py#L502"
+      ]
+    },
+    {
+      "case_id": "074",
+      "file": "generalization_tests/tests/verl/074_test_efficient_entropy_tp_finalize_kernel.py",
+      "test_function": "test_efficient_entropy_tp_finalize_kernel",
+      "nodeid": "generalization_tests/tests/verl/074_test_efficient_entropy_tp_finalize_kernel.py::test_efficient_entropy_tp_finalize_kernel",
+      "kernels": [
+        "efficient_entropy_tp_finalize_kernel"
+      ],
+      "source_urls": [
+        "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L547"
+      ],
+      "local_sources": [
+        "upstream_repos/verl/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L547"
+      ],
+      "table_entries": [
+        32
+      ],
+      "cat": "RL-Entropy",
+      "desc": "TP finalize（lce_asc NPU 专属）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\verl\\verl\\workers\\kernel\\linear_cross_entropy\\triton\\lce_asc.py#L547"
+      ]
+    }
+  ],
+  "test_function_count": 4,
+  "kernels_covered": 4
+}

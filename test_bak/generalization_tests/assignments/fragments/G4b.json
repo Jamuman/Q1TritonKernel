@@ -1,0 +1,122 @@
+[
+  {
+    "test_function": "generalization_tests/tests/sglang/053_test__merge_candidates.py::test_merge_candidates",
+    "file": "generalization_tests/tests/sglang/053_test__merge_candidates.py",
+    "kernels": [
+      "_merge_candidates"
+    ],
+    "source_urls": [
+      "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/attention/minimax_sparse/decode/indexer_cp.py#L257"
+    ],
+    "local_source": "upstream_repos/sglang/python/sglang/kernels/ops/attention/minimax_sparse/decode/indexer_cp.py#L257",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 12,
+    "notes": "Gathered 为 [source, num_heads=WORLD, batch, TOPK] 的 _pack key，按契约用 torch 生成；输出 int32 精确比较。"
+  },
+  {
+    "test_function": "generalization_tests/tests/sglang/054_test__pack.py::test_pack",
+    "file": "generalization_tests/tests/sglang/054_test__pack.py",
+    "kernels": [
+      "_pack"
+    ],
+    "source_urls": [
+      "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/attention/minimax_sparse/decode/indexer_cp.py#L195"
+    ],
+    "local_source": "upstream_repos/sglang/python/sglang/kernels/ops/attention/minimax_sparse/decode/indexer_cp.py#L195",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 10,
+    "notes": "_pack 为 jit helper，测试体内用最小启动壳按 _local_candidates 的实参类型逐元素调用；int64 key 精确比较。"
+  },
+  {
+    "test_function": "generalization_tests/tests/sglang/055_test__rmsnorm_kernel.py::test_rmsnorm_kernel",
+    "file": "generalization_tests/tests/sglang/055_test__rmsnorm_kernel.py",
+    "kernels": [
+      "_rmsnorm_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/diffusion/norm/h3_vae_fused_norm.py#L24"
+    ],
+    "local_source": "upstream_repos/sglang/python/sglang/kernels/ops/diffusion/norm/h3_vae_fused_norm.py#L24",
+    "variants": 4,
+    "device": "any",
+    "estimated_seconds": 15,
+    "notes": "fp32 容差 1e-4（rsqrt ulp 差异），fp16/bf16 输出容差 1e-2/2e-2；覆盖非 2 的幂 D、极小 D 与三种输出 dtype。"
+  },
+  {
+    "test_function": "generalization_tests/tests/sglang/057_test__situ_kernel.py::test_situ_kernel",
+    "file": "generalization_tests/tests/sglang/057_test__situ_kernel.py",
+    "kernels": [
+      "_situ_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/diffusion/activation/situ_softcap_mul_bitexact.py#L100"
+    ],
+    "local_source": "upstream_repos/sglang/python/sglang/kernels/ops/diffusion/activation/situ_softcap_mul_bitexact.py#L100",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 15,
+    "notes": "CUDA 专用（PTX mul.rn.f32 inline asm + libdevice.tanh），无 CUDA 时 pytest.skip；另切片 sglang/kernels/numerics.py 的 mul_rn_f32/round_bf16_to_fp32。输出为 BF16 舍入结果，rtol=1e-2（libdevice 与 torch 的 ulp 差异可能翻转 BF16 边界）。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/058_test__suffix_local_scan_kernel.py::test_suffix_local_scan_kernel",
+    "file": "generalization_tests/tests/vllm/058_test__suffix_local_scan_kernel.py",
+    "kernels": [
+      "_suffix_local_scan_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L74"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L74",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 20,
+    "notes": "用较小的 max_model_len(48/64/128) 与 BLOCK(16/32/64) 控制规模；int64 打包分数精确比较。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/059_test__suffix_finalize_kernel.py::test_suffix_finalize_kernel",
+    "file": "generalization_tests/tests/vllm/059_test__suffix_finalize_kernel.py",
+    "kernels": [
+      "_suffix_finalize_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L255"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L255",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 30,
+    "notes": "一并切片 _corpus_draft/_len_bucket/_bucket 与常量；scratch 按扫描契约构造，语料哈希表按 ingest 语义构造；golden 为纯 Python 复算；整数输出精确比较，conf rtol=1e-5。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/060_test__suffix_observe_kernel.py::test_suffix_observe_kernel",
+    "file": "generalization_tests/tests/vllm/060_test__suffix_observe_kernel.py",
+    "kernels": [
+      "_suffix_observe_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L358"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L358",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 12,
+    "notes": "grid=(B,)、num_warps=1 与上游一致；int64 统计累加与 last_bucket 精确比较。"
+  },
+  {
+    "test_function": "generalization_tests/tests/vllm/061_test__suffix_ingest_kernel.py::test_suffix_ingest_kernel",
+    "file": "generalization_tests/tests/vllm/061_test__suffix_ingest_kernel.py",
+    "kernels": [
+      "_suffix_ingest_kernel"
+    ],
+    "source_urls": [
+      "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L397"
+    ],
+    "local_source": "upstream_repos/vllm/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L397",
+    "variants": 3,
+    "device": "any",
+    "estimated_seconds": 25,
+    "notes": "用 BLOCK=16/32、max_model_len=64 代替上游 1024 以覆盖多 block；语料环、哈希索引、head/doc_seq 输出精确比较。"
+  }
+]

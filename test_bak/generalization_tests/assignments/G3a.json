@@ -1,0 +1,177 @@
+{
+  "group": "G3a",
+  "device": "any",
+  "budget_seconds": 140,
+  "cases": [
+    {
+      "case_id": "026",
+      "file": "generalization_tests/tests/fla/026_test_chunk_oja_fwd_kernel_h_blockdim64.py",
+      "test_function": "test_chunk_oja_fwd_kernel_h_blockdim64",
+      "nodeid": "generalization_tests/tests/fla/026_test_chunk_oja_fwd_kernel_h_blockdim64.py::test_chunk_oja_fwd_kernel_h_blockdim64",
+      "kernels": [
+        "chunk_oja_fwd_kernel_h_blockdim64"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L47"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_h.py#L47"
+      ],
+      "table_entries": [
+        12
+      ],
+      "cat": "Oja2-Chunk",
+      "desc": "chunk 状态前向更新（blockdim64）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\flash-linear-attention\\fla\\ops\\gated_oja_rule\\chunk_h.py#L47"
+      ]
+    },
+    {
+      "case_id": "027",
+      "file": "generalization_tests/tests/fla/027_test_chunk_oja_bwd_kernel_dhu_blockdim64.py",
+      "test_function": "test_chunk_oja_bwd_kernel_dhu_blockdim64",
+      "nodeid": "generalization_tests/tests/fla/027_test_chunk_oja_bwd_kernel_dhu_blockdim64.py::test_chunk_oja_bwd_kernel_dhu_blockdim64",
+      "kernels": [
+        "chunk_oja_bwd_kernel_dhu_blockdim64"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L286"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_h.py#L286"
+      ],
+      "table_entries": [
+        12
+      ],
+      "cat": "Oja2-Chunk",
+      "desc": "chunk 状态反向 dH/dU",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\flash-linear-attention\\fla\\ops\\gated_oja_rule\\chunk_h.py#L286"
+      ]
+    },
+    {
+      "case_id": "028",
+      "file": "generalization_tests/tests/fla/028_test_chunk_gsa_bwd_k_kernel_dqkvg.py",
+      "test_function": "test_chunk_gsa_bwd_k_kernel_dqkvg",
+      "nodeid": "generalization_tests/tests/fla/028_test_chunk_gsa_bwd_k_kernel_dqkvg.py::test_chunk_gsa_bwd_k_kernel_dqkvg",
+      "kernels": [
+        "chunk_gsa_bwd_k_kernel_dqkvg"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L557"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_h.py#L557"
+      ],
+      "table_entries": [
+        12
+      ],
+      "cat": "Oja2-Chunk",
+      "desc": "反向 dq/k/v/g 联合计算",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\flash-linear-attention\\fla\\ops\\gated_oja_rule\\chunk_h.py#L557"
+      ]
+    },
+    {
+      "case_id": "029",
+      "file": "generalization_tests/tests/fla/029_test_chunk_oja_bwd_kernel_dvwg_h.py",
+      "test_function": "test_chunk_oja_bwd_kernel_dvwg_h",
+      "nodeid": "generalization_tests/tests/fla/029_test_chunk_oja_bwd_kernel_dvwg_h.py::test_chunk_oja_bwd_kernel_dvwg_h",
+      "kernels": [
+        "chunk_oja_bwd_kernel_dvwg_h"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L703"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_h.py#L703"
+      ],
+      "table_entries": [
+        12
+      ],
+      "cat": "Oja2-Chunk",
+      "desc": "反向 dv/w/g（含状态）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\flash-linear-attention\\fla\\ops\\gated_oja_rule\\chunk_h.py#L703"
+      ]
+    },
+    {
+      "case_id": "030",
+      "file": "generalization_tests/tests/fla/030_test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter.py",
+      "test_function": "test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter",
+      "nodeid": "generalization_tests/tests/fla/030_test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter.py::test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter",
+      "kernels": [
+        "chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_kkt.py#L98"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_kkt.py#L98"
+      ],
+      "table_entries": [
+        13
+      ],
+      "cat": "Oja2-KKT",
+      "desc": "KKT sub/inter 分块前向",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\flash-linear-attention\\fla\\ops\\gated_oja_rule\\chunk_kkt.py#L98"
+      ]
+    },
+    {
+      "case_id": "031",
+      "file": "generalization_tests/tests/fla/031_test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra.py",
+      "test_function": "test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra",
+      "nodeid": "generalization_tests/tests/fla/031_test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra.py::test_chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra",
+      "kernels": [
+        "chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_kkt.py#L181"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_kkt.py#L181"
+      ],
+      "table_entries": [
+        13
+      ],
+      "cat": "Oja2-KKT",
+      "desc": "KKT sub/intra 分块前向",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\flash-linear-attention\\fla\\ops\\gated_oja_rule\\chunk_kkt.py#L181"
+      ]
+    },
+    {
+      "case_id": "032",
+      "file": "generalization_tests/tests/fla/032_test_chunk_scaled_dot_kkt_bwd_kernel_gk.py",
+      "test_function": "test_chunk_scaled_dot_kkt_bwd_kernel_gk",
+      "nodeid": "generalization_tests/tests/fla/032_test_chunk_scaled_dot_kkt_bwd_kernel_gk.py::test_chunk_scaled_dot_kkt_bwd_kernel_gk",
+      "kernels": [
+        "chunk_scaled_dot_kkt_bwd_kernel_gk"
+      ],
+      "source_urls": [
+        "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_kkt.py#L248"
+      ],
+      "local_sources": [
+        "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_kkt.py#L248"
+      ],
+      "table_entries": [
+        13
+      ],
+      "cat": "Oja2-KKT",
+      "desc": "KKT 反向（门控 k 版）",
+      "kind": "file",
+      "local_source_abs": [
+        "C:\\Users\\li183\\Documents\\Trae-CN\\temp_20261224_01\\upstream_repos\\flash-linear-attention\\fla\\ops\\gated_oja_rule\\chunk_kkt.py#L248"
+      ]
+    }
+  ],
+  "test_function_count": 7,
+  "kernels_covered": 7
+}

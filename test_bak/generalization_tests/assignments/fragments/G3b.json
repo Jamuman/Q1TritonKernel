@@ -1,0 +1,77 @@
+[
+  {
+    "test_function": "generalization_tests/tests/fla/033_test_chunk_oja_fwd_inter.py::test_chunk_oja_fwd_inter",
+    "file": "generalization_tests/tests/fla/033_test_chunk_oja_fwd_inter.py",
+    "kernels": [
+      "chunk_oja_fwd_inter"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L35"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_o.py#L35",
+    "variants": 4,
+    "device": "any",
+    "estimated_seconds": 22,
+    "notes": "autotune 由 72 个配置缩小为 8 个（BK/BV in {32,64}，num_warps in {2,4}，num_stages=2），key 不变。HQ=H（公开接口禁止 GVA）。fp32 容差 1e-3（TF32/reduction），bf16 3e-2，fp16 2e-2。含 varlen。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/034_test_chunk_oja_fwd_intra.py::test_chunk_oja_fwd_intra",
+    "file": "generalization_tests/tests/fla/034_test_chunk_oja_fwd_intra.py",
+    "kernels": [
+      "chunk_oja_fwd_intra"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L120"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_o.py#L120",
+    "variants": 4,
+    "device": "any",
+    "estimated_seconds": 15,
+    "notes": "无 autotune，启动配置沿用上游。输入 A 与 o 的 inter 部分由 torch 按上游 inter kernel 契约构造；kernel 在 o 上原地累加。容差同 033。含 varlen。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/035_test_chunk_oja_bwd_kernel_dA.py::test_chunk_oja_bwd_kernel_dA",
+    "file": "generalization_tests/tests/fla/035_test_chunk_oja_bwd_kernel_dA.py",
+    "kernels": [
+      "chunk_oja_bwd_kernel_dA"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L283"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_o.py#L283",
+    "variants": 4,
+    "device": "any",
+    "estimated_seconds": 18,
+    "notes": "autotune 由 3 个 num_warps 配置缩为 2 个（num_warps in {2,4}），key 不变。输出 [NV,B,T,H,BT] 在 fp32 下对 NV 求和后与 golden 比较。容差同 033。含 varlen。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/036_test_chunk_oja_bwd_kernel_dqk.py::test_chunk_oja_bwd_kernel_dqk",
+    "file": "generalization_tests/tests/fla/036_test_chunk_oja_bwd_kernel_dqk.py",
+    "kernels": [
+      "chunk_oja_bwd_kernel_dqk"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L435"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_o.py#L435",
+    "variants": 4,
+    "device": "any",
+    "estimated_seconds": 22,
+    "notes": "autotune 由 6 个配置缩为 2 个（num_warps in {2,4}，num_stages=2），key 不变。dA 输入按 chunk_oja_bwd_kernel_dA 输出的稀疏结构随机构造；A 在 fp32 下对 NK 求和后比较。容差同 033。含 varlen。"
+  },
+  {
+    "test_function": "generalization_tests/tests/fla/037_test_chunk_oja_bwd_kernel_dv_o.py::test_chunk_oja_bwd_kernel_dv_o",
+    "file": "generalization_tests/tests/fla/037_test_chunk_oja_bwd_kernel_dv_o.py",
+    "kernels": [
+      "chunk_oja_bwd_kernel_dv_o"
+    ],
+    "source_urls": [
+      "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L583"
+    ],
+    "local_source": "upstream_repos/flash-linear-attention/fla/ops/gated_oja_rule/chunk_o.py#L583",
+    "variants": 4,
+    "device": "any",
+    "estimated_seconds": 15,
+    "notes": "无 autotune，启动配置沿用上游。输出为 fp32，但中间量按 kernel 舍入到输入 dtype，容差按输入精度（同 033）。Aqk 按 chunk 内下三角随机构造，dv 输入为 fp32 随机梯度。含 varlen。"
+  }
+]

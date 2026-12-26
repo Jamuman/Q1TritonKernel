@@ -1,0 +1,107 @@
+[
+  {
+    "test_function": "generalization_tests/tests/mojo_opset/pr538_test_select_candidate_blocks.py::test_select_candidate_blocks",
+    "file": "generalization_tests/tests/mojo_opset/pr538_test_select_candidate_blocks.py",
+    "kernels": [
+      "select_candidate_blocks"
+    ],
+    "source_urls": [
+      "https://github.com/XPU-Forces/mojo_opset/pull/538"
+    ],
+    "local_source": "upstream_repos/mojo_opset_prs/pr538_mojo_opset_kernels_npu_a2_triton_candidate_blocks.py#L33",
+    "variants": 4,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "仅取 A2(910B3) 版 _max_with_nan/_block_scores_kernel/_store_candidates_kernel 及 launcher _select_candidate_blocks_impl（按行号切片；A5 文件中的同名 kernel 未放入）。上游 @libentry() 依赖 mojo_opset，已用 drop 删除，不影响计算。4 个变体：fp32 步长 2 的 logits/out 视图 + 尾块 + 空行（STRIDED）；bf16 连续 + row_repeat=2 + topk_blocks>nblocks（PAIR）；fp32 + 非 2 的幂 block_size=3 + 单个 NaN；fp32 + block_size=16 宽行（TILE=128 回退、WIDE_FILL 尾部填充，宽度 4100 为触发该分支的最小合法值）。输出为 int32 块 id，精确比较 rtol=atol=0，未放宽容差；golden 为纯 torch 复算，分数先转成 logits dtype 再 topk（对应上游 scores=logits.new_empty）。kernel 仅用标准 Triton API，无 Ascend 专有扩展；A2 启动阶梯为 910B3 调优；launcher 的 Tensor | None 注解需 Python 3.10+。预计耗时主要是 4 种 constexpr 配置的 JIT。未实跑（本机无加速器，本机亦无 torch，golden 未经本地执行验证）。"
+  },
+  {
+    "test_function": "generalization_tests/tests/mojo_opset/pr550_test_rope_quant_insert.py::test_rope_quant_insert",
+    "file": "generalization_tests/tests/mojo_opset/pr550_test_rope_quant_insert.py",
+    "kernels": [
+      "rope_quant_insert"
+    ],
+    "source_urls": [
+      "https://github.com/XPU-Forces/mojo_opset/pull/550"
+    ],
+    "local_source": "upstream_repos/mojo_opset_prs/pr550_mojo_opset_kernels_npu_a2_triton_rope_quant_insert.py#L18",
+    "variants": 4,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "case 094. Only the a2 kernels are sliced verbatim (a2 file L15-L107: _RPP, _rotated_tail, _insert_plain_tok, _rope_plain_insert and the upstream launcher _rope_quant_insert_impl); the a5 file (pr550_mojo_opset_kernels_npu_a5_triton_rope_quant_insert.py) defines same-named kernels on top of the Ascend-proprietary triton.language.extra.cann extension (insert_slice/extract_slice) and is not included, so only the plain bf16 [pages, block, 512] record is covered (uint8 584/528-byte and float8_e4m3fn records are A5-only and out of scope). a2 kernels use standard Triton only (tl.interleave, tl.pointer_type bitcast), no autotune; on A5 hardware this is not the upstream-selected provider but has no arch-specific ops. Golden is pure torch recomputed from the contract (selection slot >= 0 and (position + 1) % compress_ratio == 0, GPT-J half-rotation of the last 64 dims at the group-start position in fp32, rounded to bf16); untouched slots and the first 448 dims are compared exactly, the bf16 RoPE tail uses rtol = atol = 1e-2 (inside the 3e-2 bf16 default) because fp32 fma contraction on the device may differ from torch by about one bf16 ULP. 4 variants with 2 distinct constexpr configurations (2 JIT compilations). Inputs are built in the test body only; nothing runs at import. Not run locally (no accelerator)."
+  },
+  {
+    "test_function": "generalization_tests/tests/mojo_opset/pr562_test_gmm_swiglu_quant.py::test_gmm_swiglu_quant",
+    "file": "generalization_tests/tests/mojo_opset/pr562_test_gmm_swiglu_quant.py",
+    "kernels": [
+      "gmm_swiglu_quant"
+    ],
+    "source_urls": [
+      "https://github.com/XPU-Forces/mojo_opset/pull/562"
+    ],
+    "local_source": "upstream_repos/mojo_opset_prs/pr562_mojo_opset_kernels_npu_a5_triton_gmm_swiglu_quant.py#L77",
+    "variants": 4,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "该 PR 无 a2 版本，只切 a5 的 _gmm_swiglu_quant_kernel（float8_e4m3fn 为 A5 MX 路径，910b/A2 不支持）；去掉 @libentry() 装饰器（缓存封装，不改数学语义）；kernel 使用 Ascend 专有特性 tl.extra.cann.extension.compile_hint 与 tl.dot_scaled(e4m3+e8m0)，需 triton-ascend；无 autotune；上游 launcher 的 get_num_cores('cube') 属于 mojo_opset，改用假定核数 24，wide_i_band 变体强制 CHUNK_M=8；golden 在 CPU 用 FP32 反量化 GEMM 复算并做同样的 BF16 舍入与 MX 量化；容差：y_scale 逐组精确相等（仅 amax 落在 2 的幂的 2^-7 邻域内允许 ±1 指数步），y 在 scale 相同的组内码字序号差 <=1 LSB（源码语义允许的确定性量化误差），反量化值 rtol=0.25；4 个变体对应 3 种编译配置；未实跑。"
+  },
+  {
+    "test_function": "generalization_tests/tests/mojo_opset/pr571_test_expand_pools_and_append_tail.py::test_expand_pools_and_append_tail",
+    "file": "generalization_tests/tests/mojo_opset/pr571_test_expand_pools_and_append_tail.py",
+    "kernels": [
+      "expand_pools_and_append_tail"
+    ],
+    "source_urls": [
+      "https://github.com/XPU-Forces/mojo_opset/pull/571"
+    ],
+    "local_source": "upstream_repos/mojo_opset_prs/pr571_mojo_opset_kernels_npu_a2_triton_expand_pools_and_append_tail.py#L39",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "Kernels _expand_pools_and_append_tail_kernel / _expand_pools_and_append_tail_1d_kernel and launcher _expand_pools_and_append_tail_impl are sliced verbatim from the PR snapshot npu_a2 Triton file; the npu_a5 file has a same-named _expand_pools_and_append_tail_kernel with a different signature and is not included (a2 only, no duplicate definition). get_num_cores is sliced from the main-branch helper (fb0ff78), caching decorators dropped. The torch.library.custom_op wrapper is omitted; the impl is called directly. No upstream autotune. Ascend-specific: 1D grid from the NPU driver property num_vectorcore, tl.interleave / tl.static_range, tl.range with runtime bounds. Variant 3 uses rows=1024 because the launcher only routes to the 1D kernel at rows >= 1024 (minimum legal size, about 4 MB output). Integer index output: exact comparison (rtol=atol=0), no tolerance relaxed. 3 distinct JIT configurations. Not run locally (no accelerator)."
+  },
+  {
+    "test_function": "generalization_tests/tests/mojo_opset/pr576_test_moe_router_topk.py::test_moe_router_topk",
+    "file": "generalization_tests/tests/mojo_opset/pr576_test_moe_router_topk.py",
+    "kernels": [
+      "moe_router_topk"
+    ],
+    "source_urls": [
+      "https://github.com/XPU-Forces/mojo_opset/pull/576"
+    ],
+    "local_source": "upstream_repos/mojo_opset_prs/pr576_mojo_opset_kernels_npu_a2_triton_moe_router_topk.py#L21",
+    "variants": 4,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "Only the A2 (910B) kernel _moe_router_topk_kernel and its launcher (_rows_per_block, _moe_router_topk_impl) are sliced verbatim; the A5 file has a same-named kernel, so it is not included (one kernel definition in the file). No autotune. libentry and get_num_cores are sliced from the main-branch helper _npu_triton_utils.py (fb0ff78) instead of importing the upstream package; these are Ascend-specific Triton features (triton.runtime.libentry with a no-op fallback, persistent grid sized by the num_vectorcore device property). The torch.library.custom_op wrapper is not copied; the test calls _moe_router_topk_impl directly. Golden: independent torch implementation (fp32 softmax, iterative argmax with first-occurrence ties, fp32 renormalization); indices compared exactly, weights with bf16 rtol=atol=5e-3 and fp16 rtol=atol=1e-3 (fp32 internal math, output error dominated by the final cast). Variants: bf16/int64 with non-pow2 experts (5,100,k10); bf16 row-strided view (33,512,k10); fp16 exact tie groups with top_k == num_experts (7,16,k16); minimum sizes (4,1,k1). The 4 variants use 4 distinct constexpr/dtype configurations, so the first run pays 4 JIT compilations (may exceed 20 s on a cold Triton cache). Not run locally: no accelerator."
+  },
+  {
+    "test_function": "generalization_tests/tests/mojo_opset/pr591_test_kpool_decode_update_and_maybe_write_cache_batched.py::test_kpool_decode_update_and_maybe_write_cache_batched",
+    "file": "generalization_tests/tests/mojo_opset/pr591_test_kpool_decode_update_and_maybe_write_cache_batched.py",
+    "kernels": [
+      "kpool_decode_update_and_maybe_write_cache_batched"
+    ],
+    "source_urls": [
+      "https://github.com/XPU-Forces/mojo_opset/pull/591"
+    ],
+    "local_source": "upstream_repos/mojo_opset_prs/pr591_mojo_opset_kernels_npu_a2_triton_kpool_decode_update_and_maybe_write_cache_batched.py#L20",
+    "variants": 3,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "Triton kernel _kpool_decode_update_kernel + launcher _kpool_decode_update_impl sliced verbatim (L20-L152) from the A2 (910B) PR snapshot; the A5 (950) snapshot has an identical same-named kernel, so only the A2 copy is included. libentry import replaced by an in-file try/except (triton.runtime.libentry or no-op). No autotune. Ascend-specific: libentry decorator, tl.range with runtime bound. 3 variants (bf16/int32 completion at last token; fp16/int64 pool_size=3 head_dim=96 strided two pools with page-boundary rows; tiny head_dim=8 ring=pool_size=2 with positions/tail_slot/slot == -1 flags). Pool rows use SKILL 4.4 default tolerances (bf16 3e-2, fp16 2e-2); tail_cache and never-written pool rows are bit-exact. 20s covers 3 JIT compiles. Not executed locally (no accelerator)."
+  },
+  {
+    "test_function": "generalization_tests/tests/mojo_opset/pr606_test_recurrent_gated_delta_rule.py::test_recurrent_gated_delta_rule",
+    "file": "generalization_tests/tests/mojo_opset/pr606_test_recurrent_gated_delta_rule.py",
+    "kernels": [
+      "recurrent_gated_delta_rule"
+    ],
+    "source_urls": [
+      "https://github.com/XPU-Forces/mojo_opset/pull/606"
+    ],
+    "local_source": "upstream_repos/mojo_opset_prs/pr606_mojo_opset_kernels_npu_a2_triton_recurrent_gated_delta_rule_decode.py#L18",
+    "variants": 4,
+    "device": "npu",
+    "estimated_seconds": 20,
+    "notes": "只切片 A2 快照的 _recurrent_gated_delta_rule_decode_kernel（L18-L605）；A5 快照含同名 kernel，未纳入。launcher 按上游启动逻辑改写（去掉 torch.library.custom_op 包装），constexpr/grid/merge_heads 分派与上游一致（已与上游逻辑逐项比对）。未使用 Ascend 专有 Triton 特性。4 个变体覆盖 MERGE_HEADS=1/2/3/4、bf16/fp16、MHA/GQA、K 尾块与 K/V 同时尾块、零状态、非连续输入、softplus 阈值分支；MERGE_HEADS=5（需 batch*num_v_heads>=4096）和 64x128 的双 V chunk 路径未覆盖。容差：output fp16 2e-2 / bf16 3e-2，final_state FP32 默认 1e-4；beta 在 b.dtype 下舍入，舍入边界处可能偶发 1 ULP 差异。每个变体各触发一次 JIT，冷缓存下耗时可能接近 20 秒。"
+  }
+]

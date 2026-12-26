@@ -1,0 +1,10 @@
+[
+    {
+        "module": "verl.workers.kernel.linear_cross_entropy",
+        "drop_lines_starting_with": [
+            "if impl_backend == \"auto\":",
+            "from q1kernels.verl.workers.config.model import resolve_fused_kernel_backend",
+            "impl_backend = resolve_fused_kernel_backend(impl_backend)"
+        ]
+    }
+]

@@ -1,0 +1,1277 @@
+[
+ {
+  "repo": "vllm-project/vllm",
+  "ref": "main",
+  "path": "vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+  "kernels": [
+   {
+    "name": "_qsa_mqa_paged_uniform_kernel",
+    "line": 20,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L20",
+    "prio": "P0",
+    "cat": "QSA-Indexer",
+    "desc": "Decode 侧 paged MQA：对压缩 key block 打分",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_qsa_mqa_paged_prefill_kernel",
+    "line": 112,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L112",
+    "prio": "P0",
+    "cat": "QSA-Indexer",
+    "desc": "Prefill 侧 paged MQA indexer 打分",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_expand_qsa_indices_kernel",
+    "line": 223,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py#L223",
+    "prio": "P0",
+    "cat": "QSA-Indexer",
+    "desc": "将选中的 micro-block 展开为 token 级索引",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "ref": "main",
+  "path": "vllm/models/qwen4_exp/common/qsa_indexer.py",
+  "kernels": [
+   {
+    "name": "_build_qsa_metadata_kernel",
+    "line": 210,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/common/qsa_indexer.py#L210",
+    "prio": "P0",
+    "cat": "QSA-Indexer",
+    "desc": "构造 QSA 请求/槽位/block table 元数据",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "ref": "main",
+  "path": "vllm/models/qwen4_exp/nvidia/ops/qsa.py",
+  "kernels": [
+   {
+    "name": "_qsa_sparse_paged_gqa_splitk_kernel",
+    "line": 75,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa.py#L75",
+    "prio": "P0",
+    "cat": "QSA-Attn",
+    "desc": "稀疏 paged GQA 注意力（split-K）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "ref": "main",
+  "path": "vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py",
+  "kernels": [
+   {
+    "name": "_qsa_sparse_paged_decode_kernel",
+    "line": 124,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py#L124",
+    "prio": "P0",
+    "cat": "QSA-Attn-FP8",
+    "desc": "FP8 路径下的稀疏 paged decode 注意力",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_qsa_physical_slots_kernel",
+    "line": 29,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py#L29",
+    "prio": "P0",
+    "cat": "QSA-Attn-FP8",
+    "desc": "逻辑索引映射到物理 KV slot",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "ref": "main",
+  "path": "vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py",
+  "kernels": [
+   {
+    "name": "_indexer_k_norm_quant_insert_kernel",
+    "line": 83,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L83",
+    "prio": "P0",
+    "cat": "DSA-Indexer",
+    "desc": "indexer K 的 RMSNorm + FP8 量化 + 插入 KV cache",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_indexer_q_quant_fold_weights_kernel",
+    "line": 179,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L179",
+    "prio": "P0",
+    "cat": "DSA-Indexer",
+    "desc": "indexer Q 量化，fold 进 RoPE 权重",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_dsa_fused_prologue_kernel",
+    "line": 265,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer.py#L265",
+    "prio": "P0",
+    "cat": "DSA-Indexer",
+    "desc": "Q 的 norm+RoPE+量化融合 prologue",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "ref": "main",
+  "path": "vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py",
+  "kernels": [
+   {
+    "name": "_mxfp4_k_norm_quant_insert_kernel",
+    "line": 118,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L118",
+    "prio": "P0",
+    "cat": "DSA-Indexer-MXFP4",
+    "desc": "MXFP4 路径 K 的 norm+量化+插入",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_mxfp4_q_quant_kernel",
+    "line": 211,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L211",
+    "prio": "P0",
+    "cat": "DSA-Indexer-MXFP4",
+    "desc": "MXFP4 路径 Q 量化（fp32x2→fp4x2 打包）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_mxfp4_fused_prologue_kernel",
+    "line": 317,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/dsa_indexer_mxfp4.py#L317",
+    "prio": "P0",
+    "cat": "DSA-Indexer-MXFP4",
+    "desc": "MXFP4 路径 Q 侧融合 prologue",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "ref": "main",
+  "path": "vllm/models/kimi_k3/nvidia/specialized_decode/drafter/markov.py",
+  "kernels": [
+   {
+    "name": "_markov_step_kernel",
+    "line": 125,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/specialized_decode/drafter/markov.py#L125",
+    "prio": "P0",
+    "cat": "DSpark-Markov",
+    "desc": "Markov 链单步转移（嵌入×权重，tl.dot）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_markov_shard_step_kernel",
+    "line": 585,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/specialized_decode/drafter/markov.py#L585",
+    "prio": "P0",
+    "cat": "DSpark-Markov",
+    "desc": "分片版 Markov 步进",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "ref": "main",
+  "path": "vllm/models/kimi_k3/nvidia/ops/recoverssm.py",
+  "kernels": [
+   {
+    "name": "_kda_recoverssm_verify_kernel",
+    "line": 64,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/kimi_k3/nvidia/ops/recoverssm.py#L64",
+    "prio": "P0",
+    "cat": "RecoverSSM",
+    "desc": "递归重放 KDA 状态并验证草稿 token",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "ref": "main",
+  "path": "vllm/models/hy_v4_flash/nvidia/indexpool_ops.py",
+  "kernels": [
+   {
+    "name": "_quantize_query_kernel",
+    "line": 130,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L130",
+    "prio": "P0",
+    "cat": "IndexPool",
+    "desc": "indexer Q 的 RoPE+FWHT 旋转+MXFP8 量化",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_pool_quantize_write_kernel",
+    "line": 199,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L199",
+    "prio": "P0",
+    "cat": "IndexPool",
+    "desc": "门控选择 lane、池化、量化并写回 pool",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_expand_groups_kernel",
+    "line": 427,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_ops.py#L427",
+    "prio": "P0",
+    "cat": "IndexPool",
+    "desc": "将选中 group 展开为 token 级稀疏索引",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "ref": "main",
+  "path": "vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py",
+  "kernels": [
+   {
+    "name": "_group_prefix",
+    "line": 13,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L13",
+    "prio": "P0",
+    "cat": "IndexPool-Prep",
+    "desc": "按 group 起止计算前缀布局",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_gather_groups",
+    "line": 25,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L25",
+    "prio": "P0",
+    "cat": "IndexPool-Prep",
+    "desc": "按门控结果 gather 选中 group 的 KV",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_query_metadata",
+    "line": 118,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L118",
+    "prio": "P0",
+    "cat": "IndexPool-Prep",
+    "desc": "查询请求/槽位稀疏元数据",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_write_tails",
+    "line": 169,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4_flash/nvidia/indexpool_prepare.py#L169",
+    "prio": "P0",
+    "cat": "IndexPool-Prep",
+    "desc": "追加写各 group 的尾部 KV",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "ref": "main",
+  "path": "vllm/models/hy_v4/nvidia/indexer_fusion.py",
+  "kernels": [
+   {
+    "name": "_fused_indexer_q_rope_quant_kernel",
+    "line": 18,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4/nvidia/indexer_fusion.py#L18",
+    "prio": "P0",
+    "cat": "Indexer-Fusion",
+    "desc": "Q 的 RoPE+量化融合（压缩 indexer 路径）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_k_norm_rope",
+    "line": 168,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/hy_v4/nvidia/indexer_fusion.py#L168",
+    "prio": "P0",
+    "cat": "Indexer-Fusion",
+    "desc": "indexer K 的 norm+RoPE 融合",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "fla-org/flash-linear-attention",
+  "ref": "main",
+  "path": "fla/ops/gated_oja_rule/chunk_h.py",
+  "kernels": [
+   {
+    "name": "chunk_oja_fwd_kernel_h_blockdim64",
+    "line": 47,
+    "url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L47",
+    "prio": "P0",
+    "cat": "Oja2-Chunk",
+    "desc": "chunk 状态前向更新（blockdim64）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "chunk_oja_bwd_kernel_dhu_blockdim64",
+    "line": 286,
+    "url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L286",
+    "prio": "P0",
+    "cat": "Oja2-Chunk",
+    "desc": "chunk 状态反向 dH/dU",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "chunk_gsa_bwd_k_kernel_dqkvg",
+    "line": 557,
+    "url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L557",
+    "prio": "P0",
+    "cat": "Oja2-Chunk",
+    "desc": "反向 dq/k/v/g 联合计算",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "chunk_oja_bwd_kernel_dvwg_h",
+    "line": 703,
+    "url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_h.py#L703",
+    "prio": "P0",
+    "cat": "Oja2-Chunk",
+    "desc": "反向 dv/w/g（含状态）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "fla-org/flash-linear-attention",
+  "ref": "main",
+  "path": "fla/ops/gated_oja_rule/chunk_kkt.py",
+  "kernels": [
+   {
+    "name": "chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter",
+    "line": 98,
+    "url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_kkt.py#L98",
+    "prio": "P0",
+    "cat": "Oja2-KKT",
+    "desc": "KKT sub/inter 分块前向",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra",
+    "line": 181,
+    "url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_kkt.py#L181",
+    "prio": "P0",
+    "cat": "Oja2-KKT",
+    "desc": "KKT sub/intra 分块前向",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "chunk_scaled_dot_kkt_bwd_kernel_gk",
+    "line": 248,
+    "url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_kkt.py#L248",
+    "prio": "P0",
+    "cat": "Oja2-KKT",
+    "desc": "KKT 反向（门控 k 版）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "fla-org/flash-linear-attention",
+  "ref": "main",
+  "path": "fla/ops/gated_oja_rule/chunk_o.py",
+  "kernels": [
+   {
+    "name": "chunk_oja_fwd_inter",
+    "line": 35,
+    "url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L35",
+    "prio": "P0",
+    "cat": "Oja2-Out",
+    "desc": "chunk 输出 inter 部分",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "chunk_oja_fwd_intra",
+    "line": 120,
+    "url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L120",
+    "prio": "P0",
+    "cat": "Oja2-Out",
+    "desc": "chunk 输出 intra 部分",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "chunk_oja_bwd_kernel_dA",
+    "line": 283,
+    "url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L283",
+    "prio": "P0",
+    "cat": "Oja2-Out",
+    "desc": "chunk attention 矩阵反向",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "chunk_oja_bwd_kernel_dqk",
+    "line": 435,
+    "url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L435",
+    "prio": "P0",
+    "cat": "Oja2-Out",
+    "desc": "反向 dq/dk",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "chunk_oja_bwd_kernel_dv_o",
+    "line": 583,
+    "url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_oja_rule/chunk_o.py#L583",
+    "prio": "P0",
+    "cat": "Oja2-Out",
+    "desc": "反向 dv/do",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "fla-org/flash-linear-attention",
+  "ref": "main",
+  "path": "fla/ops/gdn2/chunk_fwd_wy.py",
+  "kernels": [
+   {
+    "name": "chunk_gdn2_fwd_kernel_wy",
+    "line": 52,
+    "url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_wy.py#L52",
+    "prio": "P0",
+    "cat": "GDN2-WY",
+    "desc": "WY 表示前向",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "fla-org/flash-linear-attention",
+  "ref": "main",
+  "path": "fla/ops/gdn2/chunk_fwd_intra.py",
+  "kernels": [
+   {
+    "name": "chunk_gdn2_fwd_kernel_inter_solve",
+    "line": 152,
+    "url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_intra.py#L152",
+    "prio": "P0",
+    "cat": "GDN2-Chunk",
+    "desc": "chunk 间状态求解（融合版）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "chunk_gdn2_fwd_kernel_intra_sub_chunk",
+    "line": 36,
+    "url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_intra.py#L36",
+    "prio": "P0",
+    "cat": "GDN2-Chunk",
+    "desc": "子 chunk 内前向",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "chunk_gdn2_fwd_kernel_intra_token_parallel",
+    "line": 419,
+    "url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_fwd_intra.py#L419",
+    "prio": "P0",
+    "cat": "GDN2-Chunk",
+    "desc": "token 级并行 intra 前向",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "fla-org/flash-linear-attention",
+  "ref": "main",
+  "path": "fla/ops/gdn2/chunk_bwd_wy.py",
+  "kernels": [
+   {
+    "name": "chunk_gdn2_bwd_kernel_wy_dqkg",
+    "line": 40,
+    "url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_bwd_wy.py#L40",
+    "prio": "P0",
+    "cat": "GDN2-WY",
+    "desc": "WY 反向 dq/k/g 融合",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "fla-org/flash-linear-attention",
+  "ref": "main",
+  "path": "fla/ops/gdn2/chunk_bwd_intra.py",
+  "kernels": [
+   {
+    "name": "chunk_gdn2_bwd_kernel_intra",
+    "line": 35,
+    "url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/chunk_bwd_intra.py#L35",
+    "prio": "P0",
+    "cat": "GDN2-Chunk",
+    "desc": "intra 反向",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "fla-org/flash-linear-attention",
+  "ref": "main",
+  "path": "fla/ops/gdn2/fused_recurrent.py",
+  "kernels": [
+   {
+    "name": "fused_recurrent_gdn2_fwd_kernel",
+    "line": 62,
+    "url": "https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gdn2/fused_recurrent.py#L62",
+    "prio": "P0",
+    "cat": "GDN2-Decode",
+    "desc": "递归解码前向",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "ref": "main",
+  "path": "vllm/models/step5/common/ops/sparse_indexer_scores.py",
+  "kernels": [
+   {
+    "name": "_direct_scores",
+    "line": 13,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_indexer_scores.py#L13",
+    "prio": "P0",
+    "cat": "CSA-Indexer",
+    "desc": "FP8 index keys 直接打分（含 tl.dot）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_paged_scores_sm90",
+    "line": 195,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_indexer_scores.py#L195",
+    "prio": "P0",
+    "cat": "CSA-Indexer",
+    "desc": "paged summary keys 打分（SM90 路径）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "ref": "main",
+  "path": "vllm/models/step5/common/ops/sparse_indexer.py",
+  "kernels": [
+   {
+    "name": "_stable_topk_regions",
+    "line": 493,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_indexer.py#L493",
+    "prio": "P0",
+    "cat": "CSA-Indexer",
+    "desc": "稳定排序的 region top-k 选择",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "ref": "main",
+  "path": "vllm/models/step5/common/ops/sparse_decode_attention.py",
+  "kernels": [
+   {
+    "name": "_sparse_decode_split",
+    "line": 24,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/sparse_decode_attention.py#L24",
+    "prio": "P0",
+    "cat": "CSA-Attn",
+    "desc": "按 region 直接读 paged KV 的 split 解码（免 gather）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "ref": "main",
+  "path": "vllm/models/step5/common/ops/summary_update.py",
+  "kernels": [
+   {
+    "name": "_update_decode",
+    "line": 104,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/summary_update.py#L104",
+    "prio": "P0",
+    "cat": "CSA-Summary",
+    "desc": "decode 步 region 摘要在线 softmax 更新",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_update_verify",
+    "line": 163,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/summary_update.py#L163",
+    "prio": "P0",
+    "cat": "CSA-Summary",
+    "desc": "投机解码 verify 步摘要更新",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_update_prefill",
+    "line": 286,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/common/ops/summary_update.py#L286",
+    "prio": "P0",
+    "cat": "CSA-Summary",
+    "desc": "prefill 步摘要更新（八行一压缩）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "ref": "main",
+  "path": "vllm/models/step5/nvidia/ops/qkv_indexer_norm_rope.py",
+  "kernels": [
+   {
+    "name": "_joint_prepare",
+    "line": 136,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/step5/nvidia/ops/qkv_indexer_norm_rope.py#L136",
+    "prio": "P0",
+    "cat": "Step5-Prologue",
+    "desc": "attention QKV 与 indexer Q/K 联合准备（一次 launch）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "sgl-project/sglang",
+  "ref": "main",
+  "path": "python/sglang/kernels/ops/attention/minimax_sparse/decode/indexer_cp.py",
+  "kernels": [
+   {
+    "name": "_merge_candidates",
+    "line": 257,
+    "url": "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/attention/minimax_sparse/decode/indexer_cp.py#L257",
+    "prio": "P0",
+    "cat": "MiniMax-Indexer",
+    "desc": "CP 分片候选合并（NPU 侧 sharded_indexer.py:357 同名核）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_pack",
+    "line": 195,
+    "url": "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/attention/minimax_sparse/decode/indexer_cp.py#L195",
+    "prio": "P0",
+    "cat": "通用-Pack",
+    "desc": "同名内核 3 处：MiniMax indexer block 打包、Winograd Conv3D 输入重排（winograd_conv3d_triton.py:122）、MoE FP8 打包（moe_fp8_packet.py:13）；NPU 侧 qsa_topk.py:309",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "sgl-project/sglang",
+  "ref": "main",
+  "path": "python/sglang/kernels/ops/diffusion/norm/h3_vae_fused_norm.py",
+  "kernels": [
+   {
+    "name": "_rmsnorm_kernel",
+    "line": 24,
+    "url": "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/diffusion/norm/h3_vae_fused_norm.py#L24",
+    "prio": "P0",
+    "cat": "Diffusion-Norm",
+    "desc": "H3 VAE 融合 RMSNorm（NPU 侧 rmsnorm_cast_before_weight.py:34）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "ref": "main",
+  "path": "vllm/models/beam/nvidia/activation.py",
+  "kernels": [
+   {
+    "name": "_silu_mul_kernel",
+    "line": 11,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/models/beam/nvidia/activation.py#L11",
+    "prio": "P0",
+    "cat": "Activation",
+    "desc": "SiLU×mul 逐元素核（nvidia/amd beam 各一份；NPU 侧 silu_mul.py:25）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "sgl-project/sglang",
+  "ref": "main",
+  "path": "python/sglang/kernels/ops/diffusion/activation/situ_softcap_mul_bitexact.py",
+  "kernels": [
+   {
+    "name": "_situ_kernel",
+    "line": 100,
+    "url": "https://github.com/sgl-project/sglang/blob/main/python/sglang/kernels/ops/diffusion/activation/situ_softcap_mul_bitexact.py#L100",
+    "prio": "P0",
+    "cat": "Diffusion-Act",
+    "desc": "softcap 乘法 bitexact 核（NPU 侧 situ.py:12）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "ref": "main",
+  "path": "vllm/v1/worker/gpu/spec_decode/suffix/speculator.py",
+  "kernels": [
+   {
+    "name": "_suffix_local_scan_kernel",
+    "line": 74,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L74",
+    "prio": "P0",
+    "cat": "SpecDecode-Suffix",
+    "desc": "suffix 草稿局部滑窗扫描（NPU 侧 suffix_local_scan.py:13）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_suffix_finalize_kernel",
+    "line": 255,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L255",
+    "prio": "P0",
+    "cat": "SpecDecode-Suffix",
+    "desc": "suffix 结果收敛/提交（NPU 侧 suffix_finalize.py:19）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_suffix_observe_kernel",
+    "line": 358,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L358",
+    "prio": "P0",
+    "cat": "SpecDecode-Suffix",
+    "desc": "suffix 观测/统计（NPU 侧 suffix_observe.py:36）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_suffix_ingest_kernel",
+    "line": 397,
+    "url": "https://github.com/vllm-project/vllm/blob/main/vllm/v1/worker/gpu/spec_decode/suffix/speculator.py#L397",
+    "prio": "P0",
+    "cat": "SpecDecode-Suffix",
+    "desc": "suffix 语料摄入（NPU 侧 suffix_corpus.py:146）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "volcengine/verl",
+  "ref": "main",
+  "path": "verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py",
+  "kernels": [
+   {
+    "name": "efficient_entropy_kernel_general_mainloop",
+    "line": 193,
+    "url": "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L193",
+    "prio": "P0",
+    "cat": "RL-Entropy",
+    "desc": "线性交叉熵高效熵主循环（NPU 版 lce_asc.py:161，两表共有）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "efficient_entropy_triton_kernel_epilogue",
+    "line": 403,
+    "url": "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L403",
+    "prio": "P0",
+    "cat": "RL-Entropy",
+    "desc": "熵 kernel epilogue（NPU 版 lce_asc.py:404）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "efficient_entropy_backward_kernel_general_mainloop_MN",
+    "line": 889,
+    "url": "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L889",
+    "prio": "P0",
+    "cat": "RL-Entropy",
+    "desc": "熵反向主循环 MN（NPU 版 lce_asc.py:1039）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "efficient_entropy_backward_kernel_general_d_logits_split_N",
+    "line": 1581,
+    "url": "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1581",
+    "prio": "P0",
+    "cat": "RL-Entropy",
+    "desc": "熵反向 d_logits split-N（NPU 版 lce_asc.py:887）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "efficient_entropy_backward_kernel_d_hidden",
+    "line": 1136,
+    "url": "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1136",
+    "prio": "P0",
+    "cat": "RL-Entropy",
+    "desc": "熵反向 hidden 梯度",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "efficient_entropy_backward_kernel_d_weight",
+    "line": 1263,
+    "url": "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1263",
+    "prio": "P0",
+    "cat": "RL-Entropy",
+    "desc": "熵反向 weight 梯度",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "efficient_entropy_backward_kernel_general_d_logits",
+    "line": 1384,
+    "url": "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L1384",
+    "prio": "P0",
+    "cat": "RL-Entropy",
+    "desc": "熵反向 d_logits（通用版）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "efficient_entropy_triton_kernel_epilogue_tp",
+    "line": 496,
+    "url": "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L496",
+    "prio": "P0",
+    "cat": "RL-Entropy",
+    "desc": "熵 epilogue TP 分片版",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "efficient_entropy_triton_epilogue_tp_update",
+    "line": 572,
+    "url": "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_cuda.py#L572",
+    "prio": "P0",
+    "cat": "RL-Entropy",
+    "desc": "熵 epilogue TP 更新",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "linkedin/Liger-Kernel",
+  "ref": "main",
+  "path": "src/liger_kernel/ops/fused_linear_score_centering.py",
+  "kernels": [
+   {
+    "name": "_score_centering_kernel",
+    "line": 93,
+    "url": "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/fused_linear_score_centering.py#L93",
+    "prio": "P0",
+    "cat": "训练-CE",
+    "desc": "fused linear CE 的 score centering（logits 居中，liger-kernel 新增）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "volcengine/verl",
+  "ref": "main",
+  "path": "verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py",
+  "kernels": [
+   {
+    "name": "efficient_entropy_local_reduce_kernel",
+    "line": 293,
+    "url": "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L293",
+    "prio": "P0",
+    "cat": "RL-Entropy",
+    "desc": "熵局部归并（lce_asc NPU 专属）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "efficient_entropy_tp_prepare_reduce_kernel",
+    "line": 502,
+    "url": "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L502",
+    "prio": "P0",
+    "cat": "RL-Entropy",
+    "desc": "TP reduce 准备（lce_asc NPU 专属）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "efficient_entropy_tp_finalize_kernel",
+    "line": 547,
+    "url": "https://github.com/volcengine/verl/blob/main/verl/workers/kernel/linear_cross_entropy/triton/lce_asc.py#L547",
+    "prio": "P0",
+    "cat": "RL-Entropy",
+    "desc": "TP finalize（lce_asc NPU 专属）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "linkedin/Liger-Kernel",
+  "ref": "main",
+  "path": "src/liger_kernel/ops/fused_ce_tvd.py",
+  "kernels": [
+   {
+    "name": "_fused_ce_tvd_forward_kernel",
+    "line": 46,
+    "url": "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/fused_ce_tvd.py#L46",
+    "prio": "P0",
+    "cat": "训练-CE",
+    "desc": "fused CE + TVD 正则前向（GRPO/RL 损失，Q3 新增）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_fused_ce_tvd_backward_kernel",
+    "line": 152,
+    "url": "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/fused_ce_tvd.py#L152",
+    "prio": "P0",
+    "cat": "训练-CE",
+    "desc": "fused CE + TVD 反向",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "linkedin/Liger-Kernel",
+  "ref": "main",
+  "path": "src/liger_kernel/ops/mlp.py",
+  "kernels": [
+   {
+    "name": "_swiglu_kernel_forward",
+    "line": 81,
+    "url": "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/mlp.py#L81",
+    "prio": "P0",
+    "cat": "SwiGLU-MLP",
+    "desc": "LigerMLP SwiGLU 前向（MLP 主路径重写版）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_swiglu_kernel_forward_inference",
+    "line": 175,
+    "url": "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/mlp.py#L175",
+    "prio": "P0",
+    "cat": "SwiGLU-MLP",
+    "desc": "SwiGLU 推理前向",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "linkedin/Liger-Kernel",
+  "ref": "main",
+  "path": "src/liger_kernel/ops/swiglu.py",
+  "kernels": [
+   {
+    "name": "_swiglu_fused_gate_up_forward_kernel",
+    "line": 325,
+    "url": "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/swiglu.py#L325",
+    "prio": "P0",
+    "cat": "SwiGLU-MLP",
+    "desc": "gate_up 投影 + SwiGLU 融合前向",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_swiglu_fused_gate_up_backward_kernel",
+    "line": 347,
+    "url": "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/swiglu.py#L347",
+    "prio": "P0",
+    "cat": "SwiGLU-MLP",
+    "desc": "gate_up + SwiGLU 融合反向",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "linkedin/Liger-Kernel",
+  "ref": "main",
+  "path": "src/liger_kernel/ops/backends/_ascend/ops/rope.py",
+  "kernels": [
+   {
+    "name": "_triton_rope_bnsd",
+    "line": 233,
+    "url": "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L233",
+    "prio": "P0",
+    "cat": "RoPE",
+    "desc": "RoPE BNSD 布局主入口（Ascend）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_triton_rope_bnsd_qk",
+    "line": 294,
+    "url": "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L294",
+    "prio": "P0",
+    "cat": "RoPE",
+    "desc": "RoPE BNSD QK 独立（Ascend）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_triton_rope_bsnd",
+    "line": 394,
+    "url": "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L394",
+    "prio": "P0",
+    "cat": "RoPE",
+    "desc": "RoPE BSND 布局（Ascend）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_triton_rope_bsnd_qk",
+    "line": 498,
+    "url": "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rope.py#L498",
+    "prio": "P0",
+    "cat": "RoPE",
+    "desc": "RoPE BSND QK 独立（Ascend）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "linkedin/Liger-Kernel",
+  "ref": "main",
+  "path": "src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py",
+  "kernels": [
+   {
+    "name": "_rms_norm_forward_row",
+    "line": 42,
+    "url": "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L42",
+    "prio": "P0",
+    "cat": "RMSNorm",
+    "desc": "RMSNorm 前向行切分（Ascend）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_rms_norm_forward_fused_2d",
+    "line": 110,
+    "url": "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L110",
+    "prio": "P0",
+    "cat": "RMSNorm",
+    "desc": "RMSNorm 前向 2D 融合（Ascend）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_rms_norm_forward_tiled",
+    "line": 190,
+    "url": "https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py#L190",
+    "prio": "P0",
+    "cat": "RMSNorm",
+    "desc": "RMSNorm 前向 tiled（Ascend）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm-ascend",
+  "ref": "main",
+  "path": "vllm_ascend/ops/triton/qwen4_exp/qsa.py",
+  "kernels": [
+   {
+    "name": "_pack_qsa_group_indices_and_store_kv_kernel",
+    "line": 860,
+    "url": "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L860",
+    "prio": "P0",
+    "cat": "QSA-Attn",
+    "desc": "QSA 压缩块索引打包 + KV 行写入融合（NPU 版）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   },
+   {
+    "name": "_compress_qsa_groups_norm_mrope_store_kernel",
+    "line": 981,
+    "url": "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/qwen4_exp/qsa.py#L981",
+    "prio": "P0",
+    "cat": "QSA-Attn",
+    "desc": "group 压缩 + Gemma RMSNorm + M-RoPE + 写 cache 四合一",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm-ascend",
+  "ref": "main",
+  "path": "vllm_ascend/ops/triton/gdn/gdn_recoverssm_verify.py",
+  "kernels": [
+   {
+    "name": "_gdn_recoverssm_verify_kernel",
+    "line": 16,
+    "url": "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/gdn/gdn_recoverssm_verify.py#L16",
+    "prio": "P0",
+    "cat": "RecoverSSM",
+    "desc": "GDN 状态重放 + 草稿 token 验证",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm-ascend",
+  "ref": "main",
+  "path": "vllm_ascend/ops/triton/hy_v4_flash/indexpool_scores.py",
+  "kernels": [
+   {
+    "name": "_score_paged_pool",
+    "line": 71,
+    "url": "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/indexpool_scores.py#L71",
+    "prio": "P0",
+    "cat": "IndexPool",
+    "desc": "paged pool 分块打分（indexer 主路径）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm-ascend",
+  "ref": "main",
+  "path": "vllm_ascend/ops/triton/hy_v4_flash/select_indexpool.py",
+  "kernels": [
+   {
+    "name": "_expand_paged_indexer_groups",
+    "line": 371,
+    "url": "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/select_indexpool.py#L371",
+    "prio": "P0",
+    "cat": "IndexPool",
+    "desc": "选中 group 按页展开为 token 级稀疏索引",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm-ascend",
+  "ref": "main",
+  "path": "vllm_ascend/ops/triton/hy_v4_flash/c8_sparse_attention.py",
+  "kernels": [
+   {
+    "name": "_read_c8_rows",
+    "line": 144,
+    "url": "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/c8_sparse_attention.py#L144",
+    "prio": "P0",
+    "cat": "C8-Sparse-Attn",
+    "desc": "C8 压缩行稀疏读取（注意力 KV 供给主路径）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm-ascend",
+  "ref": "main",
+  "path": "vllm_ascend/ops/triton/hy_v4_flash/engram_lookup.py",
+  "kernels": [
+   {
+    "name": "_flash_engram_batched_bf16_kernel",
+    "line": 138,
+    "url": "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/hy_v4_flash/engram_lookup.py#L138",
+    "prio": "P0",
+    "cat": "Engram",
+    "desc": "多头 n-gram hash 批量查表（bf16 快路径）",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm-ascend",
+  "ref": "main",
+  "path": "vllm_ascend/ops/triton/step5/fused_qknorm_rope.py",
+  "kernels": [
+   {
+    "name": "_split_qkv_norm_rope_192_kernel",
+    "line": 40,
+    "url": "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/step5/fused_qknorm_rope.py#L40",
+    "prio": "P0",
+    "cat": "Step5-Prologue",
+    "desc": "QKV 192 维切分 + norm + RoPE 融合",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm-ascend",
+  "ref": "main",
+  "path": "vllm_ascend/ops/triton/step5/indexer_qkz_norm_rope.py",
+  "kernels": [
+   {
+    "name": "_indexer_qkz_norm_rope_kernel",
+    "line": 319,
+    "url": "https://github.com/vllm-project/vllm-ascend/blob/main/vllm_ascend/ops/triton/step5/indexer_qkz_norm_rope.py#L319",
+    "prio": "P0",
+    "cat": "CSA-Indexer",
+    "desc": "indexer Q/K/Z norm + RoPE 融合",
+    "sheet_gpu": "",
+    "sheet_npu": ""
+   }
+  ]
+ }
+]
